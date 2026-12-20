@@ -57,7 +57,6 @@ export const chaosBuilds:CharacterBuild[] = [{
   rows:[
     {label:"Fragments",value:"4 Veiled Radiance + 2 Executioner’s Tool",detail:"4: Crit · 5: Justice DMG or ATK% · 6: ATK%."},
     {label:"Partner",value:"Edelyn / Carroty"},
-    {label:"Chaos Equipment",value:"Celestial Bulwark",detail:"Condensed Radiance, Crown of Corruption, Overloaded Power Engine."},
   ],
   uses:[
     {mode:"Dahlia carry",names:["Dahlia + Blazebell + Orlea"],

@@ -1,6 +1,7 @@
 ---
 import AtlasHero from "./AtlasHero.astro";
 import DahliaDeck from "../chaoszero/DahliaDeck.astro";
+import DahliaEquipment from "../chaoszero/DahliaEquipment.astro";
 import type { CharacterBuild } from "../../data/character-builds";
 const {build, back}: {build:CharacterBuild;back:string} = Astro.props;
 const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(build.reviewed));
@@ -16,6 +17,7 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
         {build.rows.map(row=><div><dt>{row.label}</dt><dd><strong>{row.value}</strong>{row.detail&&<span>{row.detail}</span>}</dd></div>)}
       </dl>
       <p class="build-note">{build.note}</p>
+      {build.slug==="dahlia"&&<DahliaEquipment />}
       {build.uses&&<section class="build-uses" aria-labelledby="build-uses-title">
         <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":"Where to use her"}</h2>
         <div class="use-grid">{build.uses.map(use=><article class="use-card">
@@ -43,7 +45,7 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
 .build-label strong{color:var(--ink);font-size:1.06rem}
 .build-label span{color:var(--accent-strong);font-size:.75rem}
 .build-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem .78rem;margin:.5rem 0 .65rem}
-@media(min-width:800px){.deck-shell .build-facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:800px){.deck-shell .build-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .build-facts div{background:var(--surface-1);border:1px solid var(--line);border-radius:.48rem;padding:.38rem .56rem;min-width:0}
 .build-facts dt{color:var(--text-soft);font-size:.7rem}
 .build-facts dd{color:var(--ink);font-size:.92rem;margin:.08rem 0 0}

@@ -7,7 +7,7 @@ const words=(value)=>value.trim().split(/\s+/u).filter(token=>/[\p{L}\p{N}]/u.te
 const all=[...epicBuilds,...chaosBuilds];
 for (const card of all) {
   test(`${card.name}: one short, attributed card with its own portrait`,()=>{
-    assert.ok(card.rows.length>=3 && card.rows.length<=4,"Keep three or four essential rows");
+    assert.ok(card.rows.length>=(card.slug==="dahlia"?2:3) && card.rows.length<=4,"Keep the overview to essential rows");
     const text=[card.name,card.archetype,card.patch,card.context,card.confidence,card.note,...card.rows.flatMap(row=>[row.label,row.value,row.detail??""])].join(" ");
     assert.ok(words(text)<=85,`The whole card has ${words(text)} words; cut rather than hiding excess detail`);
     for(const row of card.rows) assert.ok(words([row.label,row.value,row.detail??""].join(" "))<=25,`Too long: ${row.label}`);
@@ -76,4 +76,15 @@ test("Dahlia separates this preset's carry team, Justice trio, older flex and up
   assert.deepEqual(dahlia.uses.map(use=>use.mode),["Dahlia carry","Season 5 Justice trio","Older-unit alternative","Upcoming · not tested"]);
   assert.match(dahlia.uses[1].reason,/instead of this LUV preset/);
   assert.match(dahlia.uses[3].reason,/Not a confirmed upgrade/);
+});
+
+test("Dahlia equipment has three scannable picks per slot, best first",async ()=>{
+  const {dahliaEquipment}=await import("../src/data/dahlia-equipment.ts");
+  assert.deepEqual(dahliaEquipment.map(group=>group.slot),["Weapon","Armor","Accessory"]);
+  assert.deepEqual(dahliaEquipment.map(group=>group.picks[0].name),["Fragment of Condensed Radiance","Crown of Corruption","Overloaded Power Engine"]);
+  for(const group of dahliaEquipment){
+    assert.equal(group.picks.length,3);
+    assert.equal(group.picks[0].where,"Celestial Bulwark");
+    assert.ok(group.picks.every(pick=>words(pick.effect)<=16));
+  }
 });

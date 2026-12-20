@@ -1,0 +1,37 @@
+---
+import {dahliaEquipment} from "../../data/dahlia-equipment";
+---
+<section class="equipment-ladder" id="chaos-equipment" aria-labelledby="dahlia-equip-title">
+  <header><h2 id="dahlia-equip-title">Chaos Equipment</h2><span>All #1 picks: <strong>Celestial Bulwark</strong></span></header>
+  <div class="equipment-slots">
+    {dahliaEquipment.map(group=><section class="equipment-slot">
+      <h3>{group.slot}</h3>
+      <ol aria-label={`${group.slot} priority, best first`}>
+        {group.picks.map((pick,i)=><li>
+          <div class="rank-icon" aria-hidden="true">{i+1}</div>
+          <div class="equipment-pick"><strong>{pick.name}</strong><p>{pick.effect}</p>{i>0&&<small>{pick.where}</small>}</div>
+        </li>)}
+      </ol>
+    </section>)}
+  </div>
+  <p class="equipment-sources"><a href="https://www.prydwen.gg/chaos-zero-nightmare/equipment">Item effects ↗</a> <a href="https://www.prydwen.gg/chaos-zero-nightmare/characters/dahlia">Build reference ↗</a></p>
+</section>
+<style>
+.equipment-ladder{scroll-margin-top:9.3rem;border-top:1px solid var(--line);padding-top:.55rem;margin:.62rem 0}
+.equipment-ladder header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.16rem .5rem;margin-bottom:.38rem}
+.equipment-ladder h2{font-size:1rem;color:var(--ink);font-weight:750;margin:0}
+.equipment-ladder header span{color:var(--text-soft);font-size:.72rem}
+.equipment-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem}
+.equipment-slot{background:var(--surface-1);border:1px solid var(--line);border-radius:.48rem;min-width:0}
+.equipment-slot h3{font-size:.81rem;color:var(--accent-strong);margin:0;padding:.3rem .5rem;border-bottom:1px solid var(--line)}
+.equipment-slot ol{list-style:none;padding:0;margin:0}
+.equipment-slot li{display:grid;grid-template-columns:1.02rem minmax(0,1fr);gap:.32rem;padding:.34rem .45rem;margin:0}
+.equipment-slot li+li{border-top:1px solid var(--line)}
+.rank-icon{display:grid;place-items:center;width:1.02rem;height:1.02rem;margin-top:.1rem;border:1px solid var(--line);border-radius:.24rem;font-size:.65rem;color:var(--text-soft)}
+.equipment-slot li:first-child .rank-icon{background:var(--surface-2);color:var(--accent-strong);font-weight:800}
+.equipment-pick strong{display:block;color:var(--ink);font-size:.81rem;line-height:1.3}
+.equipment-pick p{font-size:.73rem;line-height:1.32;color:var(--text-soft);margin:.08rem 0 0}
+.equipment-pick small{display:block;font-size:.65rem;color:var(--text-soft);margin-top:.1rem}
+.equipment-ladder .equipment-sources{display:flex;flex-wrap:wrap;gap:.55rem;font-size:.69rem;margin:.27rem 0 0}
+@media(max-width:670px){.equipment-slots{grid-template-columns:1fr;gap:.32rem}.equipment-pick small{display:inline;margin-left:.16rem}.equipment-pick small::before{content:" · "}.equipment-pick p{display:inline}.equipment-slot h3{padding:.24rem .5rem}.equipment-slot li{padding:.27rem .43rem}}
+</style>
