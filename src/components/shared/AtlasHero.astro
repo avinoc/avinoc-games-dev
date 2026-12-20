@@ -4,13 +4,14 @@ interface Props {
   title: string;
   summary: string;
   art?: string;
+  compact?: boolean;
   tone?: "hub" | "epic" | "chaos" | "osrs";
 }
-const {eyebrow,title,summary,art,tone="hub"}=Astro.props;
+const {eyebrow,title,summary,art,tone="hub",compact=false}=Astro.props;
 const base=import.meta.env.BASE_URL;
 ---
 <div class="container atlas-frame">
-  <header class:list={["atlas-hero", `atlas-${tone}`]} style={art ? `--art:url('${base}${art}')` : undefined}>
+  <header class:list={["atlas-hero", `atlas-${tone}`, compact && "atlas-compact"]} style={art ? `--art:url('${base}${art}')` : undefined}>
     <div class="atlas-copy">
       <p class="atlas-index">{eyebrow}</p>
       <h1>{title}</h1>
@@ -22,11 +23,16 @@ const base=import.meta.env.BASE_URL;
 <style>
 .atlas-frame{max-width:1190px;margin:1.55rem auto 1.35rem}
 .atlas-hero{--hud:#9dd5ec;--shade:#091926;min-height:clamp(15rem,25vw,21rem);position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;border-radius:1rem;border:1px solid color-mix(in srgb,var(--hud) 58%,transparent);background:var(--shade);padding:clamp(1.25rem,5vw,3.5rem);color:#f4f0ed;box-shadow:0 14px 32px #0003}
+.atlas-compact{min-height:clamp(9rem,16vw,12rem);padding:clamp(.95rem,3vw,1.65rem)}
+.atlas-hero.atlas-compact .atlas-copy h1{font-size:clamp(1.85rem,5vw,3.3rem);line-height:1.03}
+.atlas-hero.atlas-compact .atlas-desc{margin:.4rem 0 0;font-size:.92rem}
+.atlas-hero.atlas-compact .atlas-index{margin-bottom:.3rem}
 .atlas-osrs{--hud:#eed194;--shade:#20261a}.atlas-osrs h1{font-family:Georgia,serif}.atlas-epic{--hud:#e2c5fc;--shade:#1e142e}.atlas-chaos{--hud:#ffb2db;--shade:#200f24}
 .atlas-hero::before,.atlas-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .atlas-hero::before{background:linear-gradient(90deg,var(--shade) 3%,color-mix(in srgb,var(--shade) 94%,transparent) 29%,color-mix(in srgb,var(--shade) 36%,transparent) 74%,color-mix(in srgb,var(--shade) 15%,transparent)),var(--art,linear-gradient(135deg,var(--shade),var(--hud))) center 45%/cover no-repeat}
 .atlas-epic::before,.atlas-chaos::before{background-position:center,right 36%;background-size:auto,auto 150%}
 .atlas-hero::after{inset:.55rem;border:1px solid color-mix(in srgb,var(--hud) 42%,transparent);border-radius:.65rem;background:repeating-linear-gradient(90deg,#d6edff07 0 1px,transparent 1px 4rem)}
+.atlas-hero.atlas-compact::before{background-image:linear-gradient(90deg,var(--shade) 5%,color-mix(in srgb,var(--shade) 93%,transparent) 39%,color-mix(in srgb,var(--shade) 25%,transparent) 100%),var(--art,none);background-position:center,right 43%;background-size:auto,cover}
 .atlas-index{font:700 .75rem/1.3 "Space Grotesk",sans-serif;color:var(--hud);letter-spacing:.18em;text-transform:uppercase;margin:0 0 .55rem}
 .atlas-copy{max-width:43rem}
 .atlas-copy h1{font:700 clamp(2.2rem,6vw,4.65rem)/.97 "Space Grotesk",sans-serif;margin:0;letter-spacing:-.06em;color:#fff7ee;text-wrap:balance}

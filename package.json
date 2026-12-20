@@ -12,7 +12,8 @@
     "new-game": "node ./scripts/new-game.mjs",
     "postbuild": "pagefind --site dist",
     "test:osrs": "node --test tests/osrs-*.test.mjs",
-    "prebuild": "npm run test:osrs"
+    "test:content": "node --test tests/site-content.test.mjs",
+    "prebuild": "npm run test:osrs && npm run test:content"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
