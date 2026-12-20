@@ -49,7 +49,7 @@ const symbols: Record<string, string> = {
         {stages.map(stage => (
           <section data-stage-section={stage.id} class="board-stage" aria-labelledby={`stage-${snapshot.id}-${stage.id}`}>
             <h3 class="board-stage-title" id={`stage-${snapshot.id}-${stage.id}`}>{stage.label} picks</h3>
-            {stage.id === "endgame" && <p class="board-bar">To qualify: a pinnacle clear and a heavily juiced map on the same setup. A single showcase doesn’t prove farm speed or consistency.</p>}
+            {stage.id === "endgame" && <p class="board-bar">To qualify: a pinnacle clear and 200% Delirium or comparably hard content, such as wave 7 Simulacrum, on the same setup. Showcase footage doesn’t establish repeatable farm speed.</p>}
             <ul class="board-grid">
               {stageChoices(snapshot, stage.id).map(({ type, build, step, caution, proof, both }) => (
                 <li id={`${snapshot.id}-${stage.id}-${type.id}`} tabindex="-1" class="board-card" data-build data-art={type.icon}>

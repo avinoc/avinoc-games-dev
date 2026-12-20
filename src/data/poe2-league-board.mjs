@@ -26,7 +26,7 @@ export const snapshots = [{
   label: "Week 2 · Dec 20",
   patch: "1.0.0c",
   patchSource: "https://pathofexile2.com/br/community/post/12865",
-  change: "Plant Oracle moves to budget reroll. Endgame now requires a pinnacle clear and a heavily juiced map on the same setup.",
+  change: "Explosive Concoction and Vaal Guard / Wasp Infernalist replace the two provisional endgame picks. Both have timestamped boss and hard-content showcases.",
   stagePicks: {
     starter: {
       melee: { build: "charged-slash", step: "Start with Bloodied Blade into Charged Slash.", caution: "Upgrade your weapon as you go; don’t wait for Cyclone." },
@@ -47,18 +47,24 @@ export const snapshots = [{
           pinnacle: { text: "Bodach and Raven Trickster clears (creator’s showcase)", url: "https://www.youtube.com/watch?v=qjxL_h0ah8o" },
           juice: { text: "200% Delirium Abyss · 10:59", url: "https://www.youtube.com/watch?v=qjxL_h0ah8o&t=659s" },
         } },
-      ranged: { build: "incendiary-gemling", step: "Incendiary Shot and Oil Grenade are worth watching for dense maps.",
-        caution: "The 200% Delirium footage predates 1.0.0c. No matching current-patch pinnacle kill confirmed.",
-        proof: { juice: { text: "200% Delirium T15 showcase · Dec 14", url: "https://www.youtube.com/watch?v=3LyR1r8Qao4&t=94s", older: true } } },
+      ranged: { build: "explosive-concoction", step: "A ranged flask-throwing attack. Use the showcased banner and mana-flask sustain setup.",
+        caution: "The footage is for the configured Pathfinder, not an entry-budget variant.",
+        proof: {
+          pinnacle: { text: "Pinnacle boss montage · opening", url: "https://www.youtube.com/watch?v=hIBrgN2Fon4&t=0s" },
+          juice: { text: "200% Delirious T16 · 5:45", url: "https://www.youtube.com/watch?v=hIBrgN2Fon4&t=345s" },
+        } },
       magic: { build: "spark-comet", step: "Use Bigdaddy’s endgame Spark/Comet setup as the reference, not its budget variant.",
         caution: "The clips establish the content it can tackle, not how cheaply or consistently it farms it.",
         proof: {
           pinnacle: { text: "Uber boss clips · video opening", url: "https://www.youtube.com/watch?v=56zsTAX5Ahc" },
           juice: { text: "Live 200% Delirium map · 3:12", url: "https://www.youtube.com/watch?v=56zsTAX5Ahc&t=192s" },
         } },
-      summoning: { build: "life-squire", step: "A life-stacking Knight lets the Squire do the damage.",
-        caution: "A 200% map showcase is available. I haven’t found a pinnacle clear on that same setup.",
-        proof: { juice: { text: "200% Delirium T15 showcase", url: "https://pobarchives.com/build/rhcpe6Fy" } } },
+      summoning: { build: "lugohq-spectres", step: "Use LugoHQ’s Vaal Guard and Gargantuan Wasp setup from the showcase.",
+        caution: "The hard-content evidence is final-wave Simulacrum, not a measured 200% Delirium mapping run.",
+        proof: {
+          pinnacle: { text: "Raven Trickster · 6:34", url: "https://www.youtube.com/watch?v=ZfNQ4_jUk38&t=394s" },
+          juice: { text: "Wave 7 Simulacrum · 5:05", url: "https://www.youtube.com/watch?v=ZfNQ4_jUk38&t=305s" },
+        } },
     },
   },
   builds: [
@@ -141,10 +147,10 @@ export const snapshots = [{
       sources: [{ label: "Lazy Exile’s filmed setup", url: "https://www.youtube.com/watch?v=qjxL_h0ah8o&t=357s" }],
     },
     {
-      id: "incendiary-gemling", name: "Incendiary Gemling", className: "Mercenary · Gemling Legionnaire",
-      role: "Crossbow mapping", evidence: "Pre-1.0.0c creator footage",
-      reviewed: "2026-12-14",
-      sources: [{ label: "josiahyeet’s gear and skill setup", url: "https://www.youtube.com/watch?v=3LyR1r8Qao4&t=174s" }],
+      id: "explosive-concoction", name: "Explosive Concoction Pathfinder", className: "Ranger · Pathfinder",
+      role: "Ranged projectile attacks", evidence: "Dec 20 boss footage, T16 Delirium and the matching gear setup",
+      reviewed: "2026-12-20",
+      sources: [{ label: "TheMehmetBozlak’s gear and gems", url: "https://www.youtube.com/watch?v=hIBrgN2Fon4&t=84s" }],
     },
     {
       id: "spark-comet", name: "Spark / Comet Varashta", className: "Sorceress · Disciple of Varashta",
@@ -153,10 +159,10 @@ export const snapshots = [{
       sources: [{ label: "Bigdaddy’s endgame guide", url: "https://mobalytics.gg/poe-2/builds/crit-spark-starter-bigdaddy" }],
     },
     {
-      id: "life-squire", name: "Life-Stacking Squire Knight", className: "Duelist · Knight",
-      role: "Summoned Squire", evidence: "Creator’s 1.0 map showcase and PoB",
+      id: "lugohq-spectres", name: "Vaal Guard / Wasp Infernalist", className: "Witch · Infernalist",
+      role: "Spectre army", evidence: "Dec 19 showcase and linked build planner",
       reviewed: "2026-12-19",
-      sources: [{ label: "Trần Bần Huy’s setup", url: "https://pobarchives.com/build/rhcpe6Fy" }],
+      sources: [{ label: "LugoHQ’s build and full showcase", url: "https://www.youtube.com/watch?v=ZfNQ4_jUk38" }],
     },
   ],
 }];

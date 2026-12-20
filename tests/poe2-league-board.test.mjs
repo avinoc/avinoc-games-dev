@@ -48,14 +48,17 @@ test("PoE hub links to the board, while the next-item beta stays on dev", () => 
 
 test("endgame qualifies only when both current-setup checks are documented", () => {
   const snapshot = snapshots[0], picks = stageChoices(snapshot, "endgame");
-  assert.deepEqual(picks.filter(p=>p.both).map(p=>p.type.id), ["melee","magic"]);
+  assert.deepEqual(picks.filter(p=>p.both).map(p=>p.type.id), ["melee","ranged","magic","summoning"]);
   for (const pick of picks) {
     assert.ok(pick.proof?.juice || pick.proof?.pinnacle);
     for (const proof of Object.values(pick.proof)) {
       assert.ok(proof.text && new URL(proof.url).protocol === "https:");
     }
   }
-  assert.equal(picks.find(p=>p.type.id==="ranged").proof.juice.older, true);
-  assert.equal(picks.find(p=>p.type.id==="summoning").both, false);
+  const ranged = picks.find(p=>p.type.id==="ranged");
+  const summons = picks.find(p=>p.type.id==="summoning");
+  assert.match(ranged.proof.juice.text, /200% Delirious T16/);
+  assert.match(summons.proof.juice.text, /Wave 7 Simulacrum/);
+  assert.match(summons.proof.pinnacle.text, /Raven Trickster/);
   assert.equal(stageChoices(snapshot,"reroll").find(x=>x.type.id==="magic").build.id,"plant-oracle");
 });
