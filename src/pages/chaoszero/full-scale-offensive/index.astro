@@ -9,13 +9,13 @@ const base = import.meta.env.BASE_URL;
   description="Full Scale Offensive is a 6-week cyclical game mode in Chaos Zero Nightmare featuring 3 past Great Rift bosses."
   game="chaoszero"
 >
-  <AtlasHero tone="chaos" eyebrow="CHAOS ZERO NIGHTMARE / MODE REFERENCE" art="assets/chaoszero/hero-story.webp"
+  <AtlasHero tone="chaos" compact eyebrow="CHAOS ZERO NIGHTMARE / MODE REFERENCE"
     title="Full Scale Offensive"
     summary="A cyclical game mode introduced in the Death Note pre-season. Form 3 teams to tackle 3 past Great Rift bosses across 6-week seasons."
   />
 
-  <section class="container stack">
-    <div class="panel" style="padding: 1.4rem;">
+  <section class="container stack cz-reference">
+    <div class="panel cz-reference-panel">
       <div class="section-heading">
         <div>
           <p class="eyebrow">New Game Mode</p>
@@ -36,7 +36,7 @@ const base = import.meta.env.BASE_URL;
       </article>
     </div>
 
-    <div class="panel" style="padding: 1.4rem;">
+    <div class="panel cz-reference-panel">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Key Features</p>
@@ -80,7 +80,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </div>
 
-    <div class="panel" style="padding: 1.4rem;">
+    <div class="panel cz-reference-panel">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Persona Cards</p>
@@ -105,7 +105,7 @@ const base = import.meta.env.BASE_URL;
       </article>
     </div>
 
-    <div class="panel" style="padding: 1.4rem;">
+    <div class="panel cz-reference-panel">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Release Timeline</p>
@@ -133,7 +133,7 @@ const base = import.meta.env.BASE_URL;
       </table>
     </div>
 
-    <div class="panel" style="padding: 1.4rem;">
+    <div class="panel cz-reference-panel">
       <div class="section-heading">
         <div>
           <p class="eyebrow">Balance Changes</p>
@@ -181,4 +181,11 @@ const base = import.meta.env.BASE_URL;
   .event-table tbody tr:hover {
     background: var(--surface-3);
   }
+
+  .cz-reference {max-width:1190px;gap:1rem;padding-bottom:2.5rem;}
+  .cz-reference-panel {min-width:0;background:linear-gradient(135deg,var(--edition-sheen),transparent 55%),var(--panel);border-left:4px solid var(--accent);padding:clamp(.9rem,3vw,1.65rem);}
+  .cz-reference-panel .event-table th{background:var(--surface-2);color:var(--accent-strong);}
+  .event-table td{overflow-wrap:anywhere;}
+  @media(max-width:600px){.event-table th,.event-table td{padding:.55rem .35rem;}}
+
 </style>

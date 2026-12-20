@@ -86,7 +86,7 @@ function formatScore(score: number): string {
   game="chaoszero"
   hideSubnav={true}
 >
-  <AtlasHero tone="chaos" eyebrow="CHAOS ZERO NIGHTMARE / COMBAT LAB" title="Stay ahead of the reset" summary="See what closes next, then dig into builds and past Great Rift runs." art="assets/chaoszero/hero-story.webp">
+  <AtlasHero tone="chaos" eyebrow="COMBAT LAB" title="Chaos Zero Nightmare" summary="Combatant builds, event deadlines, and the Great Rift archive." portrait={{src:"assets/builds/dahlia.webp",alt:"Dahlia from Chaos Zero Nightmare",width:804,height:924}}>
     <a href={`${base}chaoszero/builds/dahlia/`}>New build: Dahlia →</a>
     <a href="#event-deadlines">Check event deadlines ↓</a>
     <a href={`${base}chaoszero/event-scores/`}>Browse the score archive →</a>
@@ -99,7 +99,7 @@ function formatScore(score: number): string {
       <a class="cz-fso-banner" href={`${base}chaoszero/full-scale-offensive/`}>
         <span class="cz-fso-banner__tag">MODE GUIDE</span>
         <strong>Full Scale Offensive reference</strong>
-        <span>3 teams, 3 bosses, score-based ranking across 6-week seasons. Plus Persona Cards in Season 3.</span>
+        <span>Three teams, three bosses, and Season 3 Persona Cards.</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14" />
           <path d="m12 5 7 7-7 7" />
@@ -120,7 +120,7 @@ function formatScore(score: number): string {
               height="92"
               loading="eager"
             />
-            <h2>Ultimate Great Rift Team Builds</h2>
+            <h2>Great Rift team builds</h2>
             <p>{currentEvent.summary}</p>
 
             <div class="cz-metric-row">
@@ -130,7 +130,7 @@ function formatScore(score: number): string {
             </div>
 
             <a class="cz-cta" href={`${base}chaoszero/event-scores/`}>
-              Open leaderboards
+              Open score archive
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14" />
                 <path d="m12 5 7 7-7 7" />
@@ -171,7 +171,7 @@ function formatScore(score: number): string {
           <a class="cz-side-card" href="#strategy-notes">
             <span class="cz-side-card__label">Notes</span>
             <strong>Tactical notes</strong>
-            <p>Jump to the strategy section for the real high-level takeaways from this pack.</p>
+            <p>See what the archived decks have in common.</p>
           </a>
         </aside>
       </div>
@@ -182,7 +182,7 @@ function formatScore(score: number): string {
         <div class="cz-panel__header">
           <div>
             <span class="cz-panel__eyebrow">Archived Build Breakdown</span>
-            <h2>Build datalist</h2>
+            <h2>Archived runs</h2>
           </div>
         </div>
 
@@ -200,9 +200,9 @@ function formatScore(score: number): string {
                 <strong>{build.label}</strong>
                 <p>{build.focus}</p>
               </div>
-              <span>{build.teamLabel}</span>
-              <span>{build.cardCount}</span>
-              <strong>{formatScore(build.score)} TB</strong>
+              <span data-label="Team">{build.teamLabel}</span>
+              <span data-label="Cards">{build.cardCount}</span>
+              <strong data-label="Score">{formatScore(build.score)} TB</strong>
             </a>
           ))}
         </div>
@@ -252,7 +252,7 @@ function formatScore(score: number): string {
               <strong>{build.teamLabel} {build.label}</strong>
               {featuredCards.map((card) => {
                 const match = build.cards.find((entry) => entry.name === card.name);
-                return <span>{match ? `×${match.count}` : "-"}</span>;
+                return <span data-label={card.name}>{match ? `×${match.count}` : "-"}</span>;
               })}
             </div>
           ))}
@@ -770,4 +770,13 @@ function formatScore(score: number): string {
       padding: 1rem;
     }
   }
+
+  .cz-hub{min-height:0}
+  .cz-stage{padding-top:clamp(1rem,3vw,2rem);}
+  .cz-title{margin:0 0 .8rem;}
+  @media(max-width:900px){
+    :is(.cz-data-row,.cz-matrix__row) [data-label]{display:flex;justify-content:space-between;gap:.5rem;}
+    :is(.cz-data-row,.cz-matrix__row) [data-label]::before{content:attr(data-label);color:var(--text-soft);font-size:.78rem;font-weight:600;}
+  }
+
 </style>

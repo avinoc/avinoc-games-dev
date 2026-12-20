@@ -10,16 +10,28 @@ const base = import.meta.env.BASE_URL;
   description="Guides and resources for Epic Seven."
   game="epicseven"
 >
-  <AtlasHero tone="epic" eyebrow="EPIC SEVEN / GUIDE LIBRARY" title="Adventurer’s archive" summary="Reference guides for the modes and decisions that matter." art="assets/home/epicseven-key-art.webp" />
-  <section class="container stack">
+  <AtlasHero tone="epic" compact eyebrow="EPIC SEVEN" title="Guide library" summary="Find a guide by game mode." art="assets/home/epicseven-key-art.webp" />
+  <section class="container guide-library">
     <div class="card-grid">
       {guides.map((guide) => (
-        <a class="content-card" href={`${base}epicseven/guides/${guide.slug}/`}>
-          <h3>{guide.title}</h3>
+        <a class="content-card library-entry" href={`${base}epicseven/guides/${guide.slug}/`}>
+          <span class="eyebrow">Field guide</span><h2>{guide.title}</h2>
           <p>{guide.summary}</p>
-          <span class="tag">Updated {guide.updatedAt}</span>
+          <div class="library-meta"><time datetime={guide.updatedAt}>Updated {guide.updatedAt}</time><strong>Read guide →</strong></div>
         </a>
       ))}
     </div>
   </section>
 </GameLayout>
+
+<style>
+
+  .guide-library {max-width:1190px;padding-bottom:3rem}
+  .library-entry {padding:clamp(1rem,3vw,1.6rem);border-top:3px solid var(--accent)}
+  .library-entry h2 {font:700 clamp(1.3rem,3vw,1.8rem)/1.14 Fraunces,Georgia,serif;margin:.35rem 0}
+  .library-entry p {max-width:60ch}
+  .library-meta {display:flex;flex-wrap:wrap;gap:.55rem 1rem;align-items:baseline;margin-top:.8rem;font-size:.85rem}
+  .library-meta time {color:var(--text-soft)}
+  .library-meta strong {color:var(--accent-strong)}
+
+</style>

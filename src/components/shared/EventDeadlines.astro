@@ -45,17 +45,17 @@ const utc=new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",
   window.setInterval(refresh,20000);
 </script>
 <style>
-.deadlines{max-width:1190px;margin:0 auto 1.1rem;scroll-margin-top:8rem;padding:1rem;background:linear-gradient(125deg,#23162b,#151426);border:1px solid #87577d;border-radius:.8rem;color:#f1e6ef}
+.deadlines{max-width:1190px;margin:0 auto 1.1rem;scroll-margin-top:8rem;padding:1rem;background:linear-gradient(128deg,var(--edition-sheen),var(--edition-flare)),var(--panel);border:1px solid var(--line);border-radius:.8rem;color:var(--ink)}
 .deadlines header{display:flex;align-items:end;justify-content:space-between;gap:.65rem;margin-bottom:.65rem}
-.deadlines header p,.event-action{margin:0;color:#ffb2da;font-size:.7rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
-.deadlines h2{margin:.1rem 0 0;font:700 clamp(1.55rem,4vw,2.35rem)/1 "Space Grotesk",sans-serif;color:#fff4fe}
-.deadlines a{color:#fbd9fe;text-decoration:underline;text-underline-offset:.18em;font-size:.8rem}
+.deadlines header p,.event-action{margin:0;color:var(--accent-strong);font-size:.7rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+.deadlines h2{margin:.1rem 0 0;font:700 clamp(1.55rem,4vw,2.35rem)/1 "Space Grotesk",sans-serif;color:var(--ink)}
+.deadlines a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:.18em;font-size:.8rem}
 .deadline-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-.deadline-grid article{background:#20172b;border:1px solid #80547c;border-left:3px solid #d987c8;border-radius:.4rem;padding:.75rem}
-.deadline-grid h3{margin:.2rem 0 .3rem;font-size:1.02rem;color:#fff4fe}
+.deadline-grid article{background:var(--surface-1);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:.4rem;padding:.75rem}
+.deadline-grid h3{margin:.2rem 0 .3rem;font-size:1.02rem;color:var(--ink)}
 .deadline-grid article time,.deadline-grid strong{font-size:.86rem;font-weight:700}
-.event-detail,.deadline-foot{font-size:.8rem;color:#e0c8df;margin:.35rem 0 0}
+.event-detail,.deadline-foot{font-size:.8rem;color:var(--text-soft);margin:.35rem 0 0}
 .deadline-actions{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.45rem}
-.deadline-actions span:not(:empty){font-size:.75rem;color:#cbeef7;background:#183044;padding:.14rem .3rem;border-radius:.2rem}
+.deadline-actions span:not(:empty){font-size:.75rem;color:var(--accent-strong);background:var(--surface-3);padding:.14rem .3rem;border-radius:.2rem}
 @media(max-width:620px){.deadline-grid{grid-template-columns:1fr}}
 </style>

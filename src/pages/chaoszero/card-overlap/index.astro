@@ -9,35 +9,26 @@ const base = import.meta.env.BASE_URL;
   description="Compare card overlap between builds to optimize shared resources."
   game="chaoszero"
 >
-  <AtlasHero tone="chaos" eyebrow="CHAOS ZERO NIGHTMARE / CARD LAB" art="assets/chaoszero/hero-story.webp"
-    title="Card Overlap Analysis"
-    summary="See which cards are shared across your teams so you can optimize resource allocation and avoid conflicts."
+  <AtlasHero tone="chaos" compact eyebrow="CHAOS ZERO NIGHTMARE / CARD LAB"
+    title="Card overlap"
+    summary="A planned comparison tool for cards shared across builds."
   />
 
-  <section class="container stack">
-    <div class="panel" style="padding: 1.4rem;">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Coming Soon</p>
-          <h2>Card overlap tool is under construction</h2>
-        </div>
-      </div>
-      <article class="prose">
-        <p>
-          The card overlap tool will let you compare builds side-by-side and see which cards
-          are used across multiple teams. This helps you prioritize which cards to upgrade first
-          and identify resource conflicts.
-        </p>
-        <p>
-          <strong>What's planned:</strong>
-        </p>
-        <ul>
-          <li>Side-by-side build comparison</li>
-          <li>Shared card highlight matrix</li>
-          <li>Priority recommendations based on overlap</li>
-          <li>Resource conflict warnings</li>
-        </ul>
-      </article>
-    </div>
+  <section class="container stack overlap-page">
+    <article class="panel overlap-note">
+      <p class="eyebrow">In development</p>
+      <h2>Compare decks side by side</h2>
+      <p>There’s no live comparator yet. The archive has the original card stacks.</p>
+      <a href={`${base}chaoszero/event-scores/`}>Browse archived card stacks →</a>
+    </article>
   </section>
 </GameLayout>
+
+<style>
+
+  .overlap-page {max-width:1190px;padding-bottom:3rem;}
+  .overlap-note {padding:clamp(1rem,4vw,2rem);max-width:48rem;background:linear-gradient(135deg,var(--edition-sheen),var(--edition-flare)),var(--panel);border-left:4px solid var(--accent);}
+  .overlap-note h2 {margin:.3rem 0;font:700 clamp(1.6rem,4vw,2.15rem)/1.1 Rajdhani,sans-serif;}
+  .overlap-note a {color:var(--accent-strong);font-weight:700;text-decoration:underline;text-underline-offset:.18em;}
+
+</style>

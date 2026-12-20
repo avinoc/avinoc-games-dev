@@ -6,7 +6,7 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <GameLayout title="Epic Seven" description="Epic Seven guides and character build notes." game="epicseven" hideSubnav>
-  <AtlasHero tone="epic" eyebrow="EPIC SEVEN / ADVENTURER’S ARCHIVE" title="Epic Seven" summary="A place to find the next upgrade worth making, not another list of heroes." art="assets/home/epicseven-key-art.webp">
+  <AtlasHero tone="epic" eyebrow="ADVENTURER’S ARCHIVE" title="Epic Seven" summary="New hero builds and guides for your next run." art="assets/home/epicseven-key-art.webp">
     <a href={`${base}epicseven/builds/`}>Character builds →</a>
     <a href={`${base}epicseven/guides/`}>Browse guide library →</a>
   </AtlasHero>
@@ -14,16 +14,17 @@ const base = import.meta.env.BASE_URL;
   <section class="container game-shelf" aria-label="Epic Seven resources">
     {guides.map((guide) => (
       <a class="content-card epic-card" href={`${base}epicseven/guides/${guide.slug}/`}>
-        <span class="eyebrow">Guide</span>
+        <span class="eyebrow">Field guide</span>
         <h2>{guide.title}</h2>
-        <p>{guide.summary}</p>
+        <p>{guide.slug==="ancient-inheritance-primer"?"First-day priorities, relics, and team planning for Season 16.":guide.summary}</p>
         <strong>Read guide →</strong>
       </a>
     ))}
-    <a class="content-card epic-card" href={`${base}epicseven/builds/nil/`}>
+    <a class="content-card epic-card epic-nil" href={`${base}epicseven/builds/nil/`}>
+      <img src={`${base}assets/builds/nil.webp`} width="870" height="940" alt="" decoding="async" />
       <span class="eyebrow">Latest hero build</span>
       <h2>Nil</h2>
-      <p>Start with 3 Molagora. See where to spend next, what stats to prioritize, and where Nil fits in PvP.</p>
+      <p>Start with 3 Molagora. See her gear and where to draft her in PvP.</p>
       <strong>Open Nil’s build →</strong>
     </a>
   </section>
@@ -57,4 +58,14 @@ const base = import.meta.env.BASE_URL;
   @media (max-width: 680px) {
     .game-shelf { grid-template-columns: minmax(0, 1fr); }
   }
+
+  .epic-card {position:relative;isolation:isolate;overflow:hidden;padding:clamp(.95rem,3vw,1.45rem);border-top:3px solid var(--accent)}
+  .epic-card:first-child::after {
+    content:"✦";position:absolute;z-index:-1;right:3.5%;bottom:-.55rem;
+    font:700 clamp(4.8rem,12vw,10rem)/1 Georgia,serif;color:var(--edition-flare);
+  }
+  .epic-card h2 {font-size:clamp(1.22rem,2.6vw,1.7rem)}
+  .epic-nil {padding-right:40%;}
+  .epic-nil img {position:absolute;z-index:-1;right:1%;top:1%;width:39%;height:133%;object-fit:contain;object-position:top right;filter:drop-shadow(0 .35rem .65rem var(--edition-shadow))}
+
 </style>

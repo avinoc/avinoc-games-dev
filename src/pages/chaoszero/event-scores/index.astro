@@ -65,7 +65,7 @@ function formatScore(score: number): string {
       <p class="cz-kicker">Great Rift top-score viewer</p>
       <h1>{currentEvent.name}</h1>
       <p class="cz-overview__summary">
-        Imported from your six build screenshots. Select any build below to inspect the original sheet, card counts, and team totals without placeholder event data.
+        Select a build to inspect its screenshot, card stacks, and team totals.
       </p>
 
       <div class="cz-overview__totals">
@@ -163,7 +163,7 @@ function formatScore(score: number): string {
       <article class="cz-panel">
         <div class="cz-panel__header">
           <div>
-            <span class="cz-kicker">Current Meta Breakdown</span>
+            <span class="cz-kicker">Archived teams</span>
             <h2>Build selector</h2>
           </div>
         </div>
@@ -809,4 +809,9 @@ function formatScore(score: number): string {
       padding: 1rem;
     }
   }
+
+  .cz-page{min-height:0;}
+  .cz-overview{padding-top:clamp(1.25rem,4vw,2.8rem);}
+  @media(max-width:760px){.cz-overview__totals{gap:.4rem}.cz-feature-card{min-height:0}.cz-sheet__cards,.cz-stat-grid,.cz-sheet__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>

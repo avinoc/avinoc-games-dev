@@ -28,37 +28,26 @@ const relatedBuilds = getRelatedBuildsForGuide(guide.slug);
   description={guide.summary}
   game="epicseven"
 >
-  <AtlasHero tone="epic" eyebrow="EPIC SEVEN / FIELD GUIDE" art="assets/home/epicseven-key-art.webp"
+  <AtlasHero tone="epic" compact eyebrow="EPIC SEVEN / FIELD GUIDE" art="assets/home/epicseven-key-art.webp"
     title={guide.title}
     summary={guide.summary}
   />
 
-  <section class="container stack">
+  <section class="container stack field-guide">
     <DraftBadge status={guide.status} placement="inline" />
 
     <CitationBanner sourceTabs={guide.sourceTabs} updatedAt={guide.updatedAt} />
 
-    <nav class="guide-toc" aria-label="Guide sections">
-      {guide.sections.map((section) => (
-        <a href={`#${section.id}`} class="guide-toc-link">{section.title}</a>
-      ))}
-    </nav>
-
-    <div class="split-layout">
-      <article class="panel prose" style="padding: 1.5rem;">
+    <div class="field-guide-grid">
+      <nav class="aside-card field-guide-nav" aria-label="Guide sections">
+        <h2>On this page</h2>
+        <ol>
+          {guide.sections.map((section) => <li><a href={`#${section.id}`}>{section.title}</a></li>)}
+        </ol>
+      </nav>
+      <article class="panel prose field-guide-content">
         <Content />
       </article>
-
-      <aside class="aside-card">
-        <h3>On this page</h3>
-        <ul>
-          {guide.sections.map((section) => (
-            <li>
-              <a href={`#${section.id}`}>{section.title}</a>
-            </li>
-          ))}
-        </ul>
-      </aside>
     </div>
 
     {relatedBuilds.length > 0 && (
@@ -81,3 +70,18 @@ const relatedBuilds = getRelatedBuildsForGuide(guide.slug);
     )}
   </section>
 </GameLayout>
+
+<style>
+
+  .field-guide {max-width:1190px;padding-bottom:3rem;}
+  .field-guide-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,16rem);grid-template-areas:"content nav";align-items:start;gap:clamp(.75rem,3vw,1.5rem);}
+  .field-guide-content {grid-area:content;min-width:0;padding:clamp(1rem,3.5vw,2.3rem);}
+  .field-guide-content :global(h2) {border-bottom:1px solid var(--line);padding-bottom:.3rem;scroll-margin-top:10rem;}
+  .field-guide-nav {grid-area:nav;position:sticky;top:8rem;border-top:3px solid var(--accent);background:linear-gradient(150deg,var(--edition-sheen),transparent 65%),var(--surface-1);}
+  .field-guide-nav h2 {font:700 1.18rem Fraunces,Georgia,serif;margin:0 0 .5rem;}
+  .field-guide-nav ol {padding-left:1.1rem;margin:0;}
+  .field-guide-nav a {text-decoration:underline;text-underline-offset:.18em;}
+  .field-guide-nav li {margin:.35rem 0;}
+  @media(max-width:760px){.field-guide-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "content";}.field-guide-nav{position:static;}.field-guide-nav ol{display:flex;flex-wrap:wrap;column-gap:1.6rem;}}
+
+</style>

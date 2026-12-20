@@ -5,7 +5,7 @@ export const dahliaPreset = {
   name:"Promise LUV",
   code:"v6l8cOviNqfdzwd5bz8N5GD2ReyrtB0z4iRbEmZCVx1JgIGrv_Gzaw6kB-8CqFl8FD1n00kZudTGx9zJxQRXMxuIlxzMvlvFEHr0XPewwtqC_2Nqe9dmq975Yy3mZImS8TBqMA",
   points:180,
-  verification:"Builder-verified; not tested in-game.",
+  verification:"In-game import confirmed; performance not independently tested.",
   builder:"https://tlnd.cc/czn/characters/30138/?lang=en",
   guide:"https://tlnd.cc/czn/guide/?lang=en",
   picks:[
