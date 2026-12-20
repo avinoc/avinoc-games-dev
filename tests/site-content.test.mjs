@@ -57,6 +57,22 @@ test("the Dahlia preset shows exact variants and copyable code without adding a 
   assert.match(rendered,/Preset only, not Save Data or gear/);
 });
 
+test("Nil gives final skill levels, Mola cost, gear pieces and Guild War targets",()=>{
+  const nil=epicBuilds.find(card=>card.slug==="nil");
+  assert.equal(nil.cardLabel,"Finished build");
+  const [mola,gear,stats]=nil.rows;
+  assert.match(mola.value,/S1 \+5 \/ S2 \+5 \/ S3 \+5/);
+  assert.match(mola.value, new RegExp(3*11+" Mola"));
+  assert.match(mola.detail,/11 per skill/);
+  assert.match(gear.value,/4 Speed pieces \+ 2 Health pieces/);
+  assert.match(gear.detail,/Speed boots.*HP% necklace.*HP% ring/);
+  assert.match(stats.value,/Speed.*HP.*DEF/);
+  assert.match(stats.detail,/Effectiveness before S3 buff/);
+  assert.ok(nil.uses.slice(0,2).every(use=>use.mode.startsWith("Guild War offense")));
+  const hub=readFileSync(new URL("../src/pages/epicseven/index.astro",import.meta.url),"utf8");
+  assert.doesNotMatch(hub,/Start with 3 Molagora/);
+});
+
 test("Nil mode notes stay compact and distinguish examples from farm advice",()=>{
   const nil=epicBuilds.find(card=>card.slug==="nil");
   assert.equal(nil.uses.length,4);

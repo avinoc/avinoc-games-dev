@@ -1,7 +1,8 @@
 ---
 import AtlasHero from "./AtlasHero.astro";
 import type { CharacterBuild } from "../../data/character-builds";
-const {builds,root,hub}: {builds:CharacterBuild[];root:string;hub:string} = Astro.props;
+interface Props { builds: CharacterBuild[]; root: string; hub: string; }
+const { builds, root, hub } = Astro.props;
 const lead=builds[0];
 const epic=lead.tone==="epic";
 const art=epic?"assets/home/epicseven-key-art.webp":undefined;

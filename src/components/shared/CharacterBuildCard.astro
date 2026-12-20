@@ -3,7 +3,8 @@ import AtlasHero from "./AtlasHero.astro";
 import DahliaDeck from "../chaoszero/DahliaDeck.astro";
 import DahliaEquipment from "../chaoszero/DahliaEquipment.astro";
 import type { CharacterBuild } from "../../data/character-builds";
-const {build, back}: {build:CharacterBuild;back:string} = Astro.props;
+interface Props { build: CharacterBuild; back: string; }
+const { build, back } = Astro.props;
 const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(build.reviewed));
 ---
 <section class:list={["container","build-shell", build.slug==="dahlia"&&"deck-shell"]} data-build={build.slug} aria-label={`${build.name} build`}>
@@ -12,7 +13,7 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
       eyebrow={`${build.archetype} / ${build.patch}`} title={build.name} summary={build.context} />
     {build.slug==="dahlia"&&<DahliaDeck />}
     <div class="build-body">
-      <div class="build-label"><strong>{build.slug==="dahlia"?"Gear & partner":"Starter build"}</strong><span>{build.confidence}</span></div>
+      <div class="build-label"><strong>{build.cardLabel ?? (build.slug==="dahlia"?"Gear & partner":"Build")}</strong><span>{build.confidence}</span></div>
       <dl class="build-facts">
         {build.rows.map((row,i)=><div>
           <dt>

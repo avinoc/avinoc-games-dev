@@ -1,6 +1,6 @@
 export type CharacterBuild = {
   slug:string; name:string; tone:"epic"|"chaos"; gameName:string; archetype:string; context:string; patch:string;
-  reviewed:string; confidence:string; note:string;
+  reviewed:string; confidence:string; note:string; cardLabel?:string;
   portrait:{src:string;alt:string;width:number;height:number;credit:string;source:string;officialReference:string};
   rows:{label:string;value:string;detail?:string}[];
   uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]}[];
@@ -10,7 +10,7 @@ export type CharacterBuild = {
 export const epicBuilds:CharacterBuild[] = [{
   slug:"nil",name:"Nil",tone:"epic",gameName:"Epic Seven",
   archetype:"Earth Soul Weaver",context:"PvP attrition",patch:"8.8",
-  reviewed:"2026-12-20",confidence:"Early build",
+  reviewed:"2026-12-20",confidence:"Guild War offense",cardLabel:"Finished build",
   note:"Mist hits allies too. Bring sustain.",
   portrait:{
     src:"assets/builds/nil.webp",alt:"Nil from Epic Seven",width:870,height:940,
@@ -19,16 +19,16 @@ export const epicBuilds:CharacterBuild[] = [{
     officialReference:"https://www.youtube.com/watch?v=AQveoHJNWR0",
   },
   rows:[
-    {label:"Molagora",value:"S3 +3 first · 3 Mola",detail:"5 → 4 turn cooldown. Damage setup: S1 +0 / S2 +5 / S3 +3 · 14 Mola total."},
-    {label:"Gear",value:"Speed + Health",detail:"Speed boots · HP%/DEF% neck · HP% or Effectiveness ring."},
-    {label:"Stats",value:"Speed and bulk, no crit",detail:"20,200+ HP showed up in early RTA builds; not a minimum."},
+    {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"11 per skill before Friendship points. S3 cooldown: 4 turns."},
+    {label:"Gear sets",value:"4 Speed pieces + 2 Health pieces",detail:"Speed boots · HP% necklace · HP% ring. Effectiveness ring if short."},
+    {label:"Target stats",value:"200–220 Speed · 20–23k HP · 1.5–1.8k DEF",detail:"40–60% Effectiveness before S3 buff. Skip crit stats."},
     {label:"Artifact",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},
   ],
   uses:[
-    {mode:"Guild War · with Lisette",names:["Nil + Lisette + Estelle"],
+    {mode:"Guild War offense · with Lisette",names:["Nil + Lisette + Estelle"],
       reason:"Round 1 win vs Aube / Frieren / Psyche. Lisette heals; Estelle shares damage.",
       source:[{label:"1:30 replay",url:"https://www.youtube.com/watch?v=O5ImPGTBvBQ&t=90s"}]},
-    {mode:"Guild War · no Lisette",names:["Nil + Mort + Perfumer Byblis"],
+    {mode:"Guild War offense · no Lisette",names:["Nil + Mort + Perfumer Byblis"],
       reason:"Round 1 win into Psyche and Frieren. Matchup example, not win-rate data.",
       source:[{label:"11:20 replay",url:"https://www.youtube.com/watch?v=O5ImPGTBvBQ&t=680s"},{label:"Nil’s GW data",url:"https://e7gw.xyz/hero/nil#guild-war"}]},
     {mode:"RTA · situational late pick",names:["Nil + Shepherd of the Dark Diene + Bunny Girl Mafia Yufine"],
@@ -40,8 +40,8 @@ export const epicBuilds:CharacterBuild[] = [{
   ],
   sources:[
     {label:"Official kit",url:"https://www.youtube.com/watch?v=AQveoHJNWR0"},
-    {label:"Skill costs",url:"https://epic7tools.dev/heroes/nil/"},
-    {label:"RTA gear",url:"https://e7rtabot.com/stats/nil"},
+    {label:"Skill costs & gear sets",url:"https://epic7tools.dev/heroes/nil/"},
+    {label:"RTA gear & stat reference",url:"https://e7rtabot.com/stats/nil"},
     {label:"PvP example",url:"https://www.youtube.com/watch?v=ni8VHovUyOY"},
   ],
 }];
