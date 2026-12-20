@@ -64,10 +64,12 @@ test("Nil gives final skill levels, Mola cost, gear pieces and Guild War targets
   assert.match(mola.value,/S1 \+5 \/ S2 \+5 \/ S3 \+5/);
   assert.match(mola.value, new RegExp(3*11+" Mola"));
   assert.match(mola.detail,/11 per skill/);
-  assert.match(gear.value,/4 Speed pieces \+ 2 Health pieces/);
-  assert.match(gear.detail,/Speed boots.*HP% necklace.*HP% ring/);
-  assert.match(stats.value,/Speed.*HP.*DEF/);
-  assert.match(stats.detail,/Effectiveness before S3 buff/);
+  assert.match(gear.value,/2 Hit sets \(4 pieces\) \+ 2 flex pieces/);
+  assert.match(gear.detail,/Effectiveness ring.*DEF% necklace.*HP% boots/);
+  assert.match(stats.value,/300% Effectiveness.*125 Speed/);
+  assert.match(stats.detail,/2,000 ATK.*1,800 DEF.*12,000 HP/);
+  assert.equal(nil.confidence,"Guild War defense");
+  assert.equal(nil.reference.url,"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s");
   assert.ok(nil.uses.slice(0,2).every(use=>use.mode.startsWith("Guild War offense")));
   const hub=readFileSync(new URL("../src/pages/epicseven/index.astro",import.meta.url),"utf8");
   assert.doesNotMatch(hub,/Start with 3 Molagora/);

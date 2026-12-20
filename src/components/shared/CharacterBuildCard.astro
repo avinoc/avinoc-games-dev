@@ -28,10 +28,10 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
           <dd><strong>{row.value}</strong>{row.detail&&<span>{row.detail}</span>}</dd>
         </div>)}
       </dl>
-      <p class="build-note">{build.note}</p>
+      <p class="build-note">{build.note}{build.reference&&<> <a href={build.reference.url}>{build.reference.label} ↗</a></>}</p>
       {build.slug==="dahlia"&&<DahliaEquipment />}
       {build.uses&&<section class="build-uses" aria-labelledby="build-uses-title">
-        <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":"Where to use her"}</h2>
+        <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":build.slug==="nil"?"Offense teams & other modes":"Where to use her"}</h2>
         <div class="use-grid">{build.uses.map((use,i)=><article class:list={["use-card",build.slug==="nil" && i<2 && "nil-war"]}>
           <h3>{use.mode}</h3>
           {use.names.length>0&&<ul>{use.names.map(team=><li>{team}</li>)}</ul>}

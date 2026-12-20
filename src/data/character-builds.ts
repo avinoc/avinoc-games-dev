@@ -1,6 +1,7 @@
 export type CharacterBuild = {
   slug:string; name:string; tone:"epic"|"chaos"; gameName:string; archetype:string; context:string; patch:string;
   reviewed:string; confidence:string; note:string; cardLabel?:string;
+  reference?:{label:string;url:string};
   portrait:{src:string;alt:string;width:number;height:number;credit:string;source:string;officialReference:string};
   rows:{label:string;value:string;detail?:string}[];
   uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]}[];
@@ -10,8 +11,9 @@ export type CharacterBuild = {
 export const epicBuilds:CharacterBuild[] = [{
   slug:"nil",name:"Nil",tone:"epic",gameName:"Epic Seven",
   archetype:"Earth Soul Weaver",context:"PvP attrition",patch:"8.8",
-  reviewed:"2026-12-20",confidence:"Guild War offense",cardLabel:"Finished build",
-  note:"Mist hits allies too. Bring sustain.",
+  reviewed:"2026-12-20",confidence:"Guild War defense",cardLabel:"Finished build",
+  note:"Rounded targets. Prioritize Effectiveness rolls.",
+  reference:{label:"Vikchun’s defense build at 2:42",url:"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s"},
   portrait:{
     src:"assets/builds/nil.webp",alt:"Nil from Epic Seven",width:870,height:940,
     credit:"Smilegate / Super Creative, via Epic7Tools",
@@ -20,9 +22,9 @@ export const epicBuilds:CharacterBuild[] = [{
   },
   rows:[
     {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"11 per skill before Friendship points. S3 cooldown: 4 turns."},
-    {label:"Gear sets",value:"4 Speed pieces + 2 Health pieces",detail:"Speed boots · HP% necklace · HP% ring. Effectiveness ring if short."},
-    {label:"Target stats",value:"200–220 Speed · 20–23k HP · 1.5–1.8k DEF",detail:"40–60% Effectiveness before S3 buff. Skip crit stats."},
-    {label:"Artifact",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},
+    {label:"Gear sets",value:"2 Hit sets (4 pieces) + 2 flex pieces",detail:"Suggested mains: Effectiveness ring · DEF% necklace · HP% boots."},
+    {label:"Target stats",value:"300% Effectiveness · 125 Speed",detail:"2,000 ATK · 1,800 DEF · 12,000 HP. Skip crit."},
+    {label:"Artifact option",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},
   ],
   uses:[
     {mode:"Guild War offense · with Lisette",names:["Nil + Lisette + Estelle"],
@@ -40,8 +42,8 @@ export const epicBuilds:CharacterBuild[] = [{
   ],
   sources:[
     {label:"Official kit",url:"https://www.youtube.com/watch?v=AQveoHJNWR0"},
-    {label:"Skill costs & gear sets",url:"https://epic7tools.dev/heroes/nil/"},
-    {label:"RTA gear & stat reference",url:"https://e7rtabot.com/stats/nil"},
+    {label:"Skill costs",url:"https://epic7tools.dev/heroes/nil/"},
+    {label:"RTA gear reference",url:"https://e7rtabot.com/stats/nil"},
     {label:"PvP example",url:"https://www.youtube.com/watch?v=ni8VHovUyOY"},
   ],
 }];

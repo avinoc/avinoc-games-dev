@@ -3,7 +3,7 @@
 ## Staging · 2026-12-20
 
 - **Navigation:** Replaced the top Tools and Archive links with direct game links. Added landing pages for OSRS and PoE 2; moved Archive to the footer. Centered the homepage game cards when a row isn’t full.
-- **Epic Seven:** Archived the Season 16 Ancient Inheritance primer without changing its URL, corrected the source credit, and updated Nil’s Guild War build with final Molagora, set piece counts, main stats, and stat targets.
+- **Epic Seven:** Archived the Season 16 Ancient Inheritance primer without changing its URL, corrected the source credit, and updated Nil’s Guild War build with final Molagora costs and a Hit-set defense build with stat targets.
 - **Chaos Zero Nightmare:** Removed build score comparisons from the game hub and kept the original deck screenshots in the Archive.
 - **Path of Exile 2:** Added a League Build Board with one melee, ranged, magic, and summoning pick for each stage: fresh start, budget reroll, and endgame. Endgame cards separate pinnacle and high-difficulty gameplay footage, and link to the relevant footage. Added Explosive Concoction Pathfinder and Vaal Guard / Wasp Infernalist to the endgame lineup. Dated item estimates appear beside the items they refer to.
 - **Path of Exile 2:** The standalone Plant Oracle guide and tracker were removed. The League Build Board and crafting reference remain.
