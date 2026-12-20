@@ -1,0 +1,108 @@
+import type { CharacterBuild } from "./character-builds.ts";
+
+const you=(id:string,t?:number)=>`https://www.youtube.com/watch?v=${id}${t===undefined?"":`&t=${t}s`}`;
+const tools=(hero:string)=>`https://epic7tools.dev/heroes/${hero}/`;
+const rta=(hero:string)=>`https://e7rtabot.com/stats/${hero}`;
+const build=(meta:{slug:string;name:string;official:string;className:string;patch:string;size:[number,number]}, data:Pick<CharacterBuild,"context"|"confidence"|"note"|"rows"|"playTips"|"uses"|"samples"|"sources"|"notice">):CharacterBuild=>({
+  slug:meta.slug,name:meta.name,tone:"epic",gameName:"Epic Seven",archetype:meta.className,patch:meta.patch,
+  reviewed:"2026-12-20",cardLabel:"Build to try",...data,
+  portrait:{src:`assets/builds/${meta.slug}.webp`,alt:`${meta.name} from Epic Seven`,width:meta.size[0],height:meta.size[1],
+    credit:"Smilegate / Super Creative, via Epic7Tools",source:tools(meta.slug),officialReference:meta.official},
+  sources:[{label:"Official kit",url:meta.official},...data.sources],
+});
+const psyche="psyche", cecilia="bunny-girl-maid-cecilia", yufine="bunny-girl-mafia-yufine", moro="bunny-girl-great-detective-moro";
+
+export const recentEpicBuilds = [
+  build({slug:psyche,name:"Psyche",className:"Aether Knight",patch:"8.8",size:[800,957],official:"https://newsroom.smilegate.com/eng/1796975802"},{
+    context:"Turn-two front line · DEF scaling",confidence:"Guild War & RTA",note:"Survive until transformation.",
+    rows:[
+      {label:"Final Molagora",value:"S1 +8 / S2 — / S3 +7 · 33 Mola",detail:"S3 +7 makes its debuff chance 100%. S2 is unenhanceable."},
+      {label:"Gear sets",value:"2 Defense + 2 Health + 2 Immunity",detail:"HP% neck/ring · DEF% boots. Swap a main stat to meet your weaker target."},
+      {label:"Target stats",value:"2,100 DEF · 20k HP",detail:"Skip crit; Transcendent maxes it."},
+      {label:"Artifact",value:"Elbris Ritual Sword",detail:"+15: 15% counter chance when an ally is attacked. +30: 20%."},
+    ],
+    playTips:["Don’t rely on allied turn-meter pushes before she transforms; her passive suppresses them.",
+      "Stay alive until Mana fills. S3 heals, strips buffs and transforms her; transformed S2 hits AoE and heals."],
+    notice:{label:"Psyche’s Revelation",detail:"Six-star awakening rewards 35 MolaGora. Ends Jan 7, 02:59 UTC.",url:"https://page.onstove.com/epicseven/global/view/14670033",end:"2027-01-07T02:59:00Z"},
+    uses:[
+      {mode:"Guild War defense · recorded",names:["Aube + Frieren + Psyche"],reason:"Vikchun’s opposing defense. Nil / Lisette / Estelle beat it in this round.",
+       source:[{label:"Vikchun · matchup at 1:30",url:you("O5ImPGTBvBQ",90)}]},
+      {mode:"Guild War offense · experiment",names:[],reason:"Grass Angel tests Lifesteal; it’s an alternate approach, not the default.",
+       source:[{label:"Grass Angel · GW replay",url:you("RCpFoZHpViA")}]},
+    ],
+    samples:[
+      {name:"azallea",mode:"RTA",detail:"2 Defense / 2 Health / 2 Immunity. 31,100 HP · 2,428 DEF · 107 Speed · 172% ER (SSS imprint). Noble Oath +30.",label:"Build at 1:26",url:you("AJlG-hnkRXU",86)},
+      {name:"Grass Angel",mode:"Faster variant",detail:"Speed with A Precious Connection instead of Elbris.",label:"Speed showcase",url:you("7CBXKlzaZFQ")},
+      {name:"Gear usage",mode:"RTA sample",detail:"Defense/Health/Immunity and Counter/Immunity both appear with Elbris.",label:"RTA gear data",url:rta(psyche)},
+    ],
+    sources:[{label:"Skill costs",url:tools(psyche)},{label:"Elbris upgrade rates",url:"https://epic7db.com/artifacts/elbris-ritual-sword"},{label:"RTA gear",url:rta(psyche)}],
+  }),
+  build({slug:cecilia,name:"Bunny Girl Maid Cecilia",className:"Earth Soul Weaver",patch:"8.7",size:[728,1040],official:you("W-CFllmdJrc")},{
+    context:"Reactive sustain · turn two",confidence:"RTA & Arena",note:"Prioritize bulk. Pursuit boosts her additional damage.",
+    rows:[
+      {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"11 each. S2 self-push reaches 50%; S3 cooldown drops to 4 turns."},
+      {label:"Gear sets",value:"2 Pursuit + 2 Health + 2 Immunity",detail:"HP% neck/ring · HP% or Speed boots."},
+      {label:"Target stats",value:"24–28k HP · 1.6–1.9k DEF",detail:"150–175 Speed; bulk first."},
+      {label:"Artifact",value:"Covert Service",detail:"10% HP. Soulburn pushes 12% at +15; 16% after 5 limit breaks."},
+    ],
+    playTips:["At 50 Fighting Spirit, Soulburn S1 for a free team heal and cleanse; it also triggers Covert Service.",
+      "If you don’t need the cleanse, bank Fighting Spirit for S3’s extra damage and two-buff strip."],
+    uses:[
+      {mode:"RTA · recorded pairing",names:["Maid Cecilia + School Nurse Yulha"],reason:"Grass Angel pairs them in RTA. This isn’t a Guild War trio.",
+       source:[{label:"Grass Angel · RTA replay",url:you("2dGw8F-2rZQ")}]},
+      {mode:"Arena offense · recorded",names:[],reason:"See how a slower Cecilia plays through the opener in azallea’s Arena run.",
+       source:[{label:"azallea · match at 10:46",url:you("JUdFNLCEJG8",646)}]},
+    ],
+    samples:[
+      {name:"Grass Angel",mode:"Speed variant",detail:"4 Speed / 2 Pursuit. 27,676 HP · 1,550 DEF · 232 Speed · 37% ER. Covert Service +15.",label:"Gear at 9:22",url:you("rhhIvo_Zw2E",562)},
+      {name:"azallea",mode:"Arena offense",detail:"A bulk-first alternative to the Speed setup.",label:"Gear at 5:41",url:you("JUdFNLCEJG8",341)},
+      {name:"Gear usage",mode:"RTA sample",detail:"Pursuit pairs with both Speed and two defensive sets.",label:"RTA gear data",url:rta(cecilia)},
+    ],
+    sources:[{label:"Skill costs",url:tools(cecilia)},{label:"Covert Service upgrade rates",url:"https://epic7tools.dev/artifacts/covert-service/"},{label:"RTA gear",url:rta(cecilia)}],
+  }),
+  build({slug:yufine,name:"Bunny Girl Mafia Yufine",className:"Ice Knight",patch:"8.7",size:[597,943],official:you("nnn3L8gc3w0")},{
+    context:"Protect and push your carry",confidence:"Turn-two PvP",note:"Counter trades Speed for return hits.",
+    rows:[
+      {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"Starts at 60 Spirit. S3 pushes 50%."},
+      {label:"Gear sets",value:"4 Speed + 2 Immunity",detail:"HP% neck/ring · Speed boots. ER ring if needed."},
+      {label:"Target stats",value:"24–28k HP · 1.4–1.7k DEF",detail:"165–185 Speed; tune ahead of carry. Skip crit."},
+      {label:"Artifact",value:"A Boss’s Dignity",detail:"+15: 37.5% ER, 75% push proc. +30: 50% ER, 100% when debuff-free."},
+    ],
+    playTips:["Hold S3 if your carry is about to need the cleanse; use it to remove two debuffs from both and push the carry.",
+      "Counterattacks don’t trigger Settlement. Use S1 on her own turn while she has Determination."],
+    uses:[
+      {mode:"RTA · recorded showcase",names:[],reason:"See azallea’s turn-two matches, then compare the equipped build.",
+       source:[{label:"azallea · games and gear",url:you("9q5_Fd0IHus")}]},
+      {mode:"Arena offense · Counter test",names:[],reason:"Grass Angel tests Counter in Arena, not Guild War.",
+       source:[{label:"Grass Angel · Arena replay",url:you("-4HUcVm5mVU")}]},
+    ],
+    samples:[
+      {name:"azallea",mode:"RTA build",detail:"4 Speed / 2 Immunity. 28,908 HP · 1,347 DEF · 184 Speed · 191% ER (SSS imprint). Artifact +18.",label:"Gear at 26:43",url:you("9q5_Fd0IHus",1603)},
+      {name:"azallea",mode:"Build examples",detail:"Speed/Immunity to cycle faster, Counter/Immunity for return hits.",label:"Counter example at 17:16",url:you("O4CAij1kfAE",1036)},
+      {name:"Gear usage",mode:"RTA sample",detail:"Both Speed and Counter appear with Immunity and A Boss’s Dignity.",label:"RTA gear data",url:rta(yufine)},
+    ],
+    sources:[{label:"Skill costs",url:tools(yufine)},{label:"Artifact upgrade rates",url:"https://epic7tools.dev/artifacts/a-bosss-dignity/"},{label:"RTA gear",url:rta(yufine)}],
+  }),
+  build({slug:moro,name:"Bunny Girl Great Detective Moro",className:"Light Thief",patch:"8.7",size:[800,974],official:you("hQhtAoHaQy0")},{
+    context:"Fast opener · class-based buffs",confidence:"Scout the speed matchup",note:"Speed first; break Hit if faster.",
+    rows:[
+      {label:"Final utility Mola",value:"S1 +4 / S2 +5 / S3 +3 · 20 Mola",detail:"Full +15: 33 Mola; extra damage only."},
+      {label:"Gear sets",value:"4 Speed + 2 Hit",detail:"HP% neck · EFF% ring · Speed boots."},
+      {label:"Target stats",value:"270–285 Speed · 100–130% EFF",detail:"~12k HP / 1k DEF. Scout slower defenses."},
+      {label:"Artifact",value:"Shadow Winds 7",detail:"75% at +15; 100% at +30 (5 limit breaks)."},
+    ],
+    playTips:["Pick the S2 target for the buff: Warrior/Thief → Evasion, Ranger/Mage → Swift Attack, Knight/Weaver → Penetration.",
+      "Use S3 when you need to strip and disable one target. Goblet of Oath is the cooldown alternative."],
+    uses:[
+      {mode:"Guild War offense · recorded",names:["Moro + Frida + Aubade Ludwig"],reason:"Vikchun targets Genesis Ras with Moro’s Soulburn S2, then uses Frida to set up Ludwig.",
+       source:[{label:"Vikchun · battle at 4:50",url:you("6HQRHixBC4Q",290)}]},
+      {mode:"RTA · draft reference",names:[],reason:"Pick around your turn order and the enemy class; don’t assume you outspeed their opener.",
+       source:[{label:"RTA gear and pick data",url:rta(moro)}]},
+    ],
+    samples:[
+      {name:"vikchun",mode:"High-rank Guild War",detail:"4 Speed, two unmatched pieces. 327 Speed · 48% EFF · 12,569 HP · 862 DEF · 100% Crit. Shadow Winds 7.",label:"Gear at 1:29",url:you("6HQRHixBC4Q",89)},
+      {name:"Community builds",mode:"Optimizer data",detail:"Speed is common with both Hit and unmatched off-set pieces.",label:"Fribbels Hero Library",url:"https://fribbels.github.io/e7/hero-library.html?hero=Bunny+Girl+Great+Detective+Moro"},
+    ],
+    sources:[{label:"Skill costs",url:tools(moro)},{label:"Shadow Winds 7 rates",url:"https://epic7tools.dev/artifacts/shadow-winds-7/"},{label:"Goblet of Oath",url:"https://epic7tools.dev/artifacts/goblet-of-oath/"},{label:"RTA gear",url:rta(moro)}],
+  }),
+];

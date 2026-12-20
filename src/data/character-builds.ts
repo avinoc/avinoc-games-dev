@@ -1,7 +1,11 @@
+import { recentEpicBuilds } from "./epic-seven-builds.ts";
+
 export type CharacterBuild = {
   slug:string; name:string; tone:"epic"|"chaos"; gameName:string; archetype:string; context:string; patch:string;
   reviewed:string; confidence:string; note:string; cardLabel?:string;
   playTips?:string[];
+  notice?:{label:string;detail:string;url:string;end:string};
+  samples?:{name:string;mode:string;detail:string;label:string;url:string}[];
   portrait:{src:string;alt:string;width:number;height:number;credit:string;source:string;officialReference:string};
   rows:{label:string;value:string;detail?:string}[];
   uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]}[];
@@ -50,7 +54,7 @@ export const epicBuilds:CharacterBuild[] = [{
     {label:"RTA gear reference",url:"https://e7rtabot.com/stats/nil"},
     {label:"PvP example",url:"https://www.youtube.com/watch?v=ni8VHovUyOY"},
   ],
-}];
+}, ...recentEpicBuilds];
 
 export const chaosBuilds:CharacterBuild[] = [{
   slug:"dahlia",name:"Dahlia",tone:"chaos",gameName:"Chaos Zero Nightmare",

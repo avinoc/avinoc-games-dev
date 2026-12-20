@@ -6,6 +6,6 @@ export function getStaticPaths(){return epicBuilds.map(build=>({params:{slug:bui
 const {build}=Astro.props;
 const base=import.meta.env.BASE_URL;
 ---
-<GameLayout title={`${build.name} Build · Epic Seven`} description={`${build.name} starter build: ${build.context}. ${build.rows[0].value}.`} game="epicseven" hideSubnav>
+<GameLayout title={`${build.name} Build · Epic Seven`} description={`${build.name} build: ${build.context}. ${build.rows[0].value}.`} game="epicseven" hideSubnav>
   <CharacterBuildCard build={build} back={`${base}epicseven/builds/`}/>
 </GameLayout>

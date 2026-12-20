@@ -18,7 +18,7 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
       <dl class="build-facts">
         {build.rows.map((row,i)=><div>
           <dt>
-            {build.slug==="nil"&&<svg class="nil-stat-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            {build.tone==="epic"&&<svg class="nil-stat-icon" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               {i===0&&<><path d="M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13Z"/><path d="M8 15c0 2 1.5 3.3 3 3.6"/></>}
               {i===1&&<><path d="m4 9 4-5h8l4 5-8 11Z"/><path d="M4 9h16m-11 0 3 11 3-11"/></>}
               {i===2&&<><path d="M4 17a8 8 0 1 1 16 0M12 16l4-5"/><circle cx="12" cy="16" r="1"/></>}
@@ -30,13 +30,14 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
         </div>)}
       </dl>
       <p class="build-note">{build.note}</p>
+      {build.notice&&<p class="build-note build-event" data-build-expiry={build.notice.end}><a href={build.notice.url}>{build.notice.label} ↗</a> · {build.notice.detail}</p>}
       {build.playTips&&<section class="build-play" aria-labelledby="build-play-title">
         <h2 id="build-play-title">How to play</h2>
         <ul>{build.playTips.map(tip=><li>{tip}</li>)}</ul>
       </section>}
       {build.slug==="dahlia"&&<DahliaEquipment />}
       {build.uses&&<section class="build-uses" aria-labelledby="build-uses-title">
-        <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":build.slug==="nil"?"Teams to try":"Where to use her"}</h2>
+        <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":build.slug==="nil"?"Teams to try":"Matchups & teams"}</h2>
         {build.slug==="nil"&&<p class="build-team-note">The Guild War replays show matchups and teammates, not proof of this exact Counter setup.</p>}
         <div class="use-grid">{build.uses.map((use,i)=><article class:list={["use-card",build.slug==="nil" && i<2 && "nil-war"]}>
           <h3>{use.mode}</h3>
@@ -46,6 +47,13 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
         </article>)}</div>
       </section>}
       {build.slug==="nil"&&<NilCreatorComparison />}
+      {build.samples&&<section class="build-uses" aria-labelledby="build-samples-title">
+        <h2 id="build-samples-title">Build references</h2>
+        <div class="use-grid">{build.samples.map(sample=><article class="use-card">
+          <h3>{sample.name} · {sample.mode}</h3><p>{sample.detail}</p>
+          <div><a href={sample.url}>{sample.label} ↗</a></div>
+        </article>)}</div>
+      </section>}
       <footer class="build-credits">
         <div class="build-sources" aria-label="Build sources">
           {build.sources.map(source=><a href={source.url}>{source.label} ↗</a>)}
@@ -56,6 +64,11 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
   </article>
   <a class="build-back" href={back}>← {build.gameName} builds</a>
 </section>
+<script>
+  for(const note of document.querySelectorAll<HTMLElement>("[data-build-expiry]")){
+    if(Date.now()>=Date.parse(note.dataset.buildExpiry??"")) note.remove();
+  }
+</script>
 <style>
 .build-shell{max-width:945px;padding-block:1.2rem 2rem}
 .build-shell.deck-shell{max-width:1050px}.build-card{padding:0;border-radius:.84rem}

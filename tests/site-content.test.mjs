@@ -156,3 +156,16 @@ test("Dahlia equipment has three scannable picks per slot, best first",async ()=
     assert.ok(group.picks.every(pick=>words(pick.effect)<=16));
   }
 });
+
+test("four recent E7 cards have practical gear, uses, and attributed build references",()=>{
+ const added=epicBuilds.filter(card=>card.slug!=="nil");
+ assert.deepEqual(added.map(card=>card.slug),["psyche","bunny-girl-maid-cecilia","bunny-girl-mafia-yufine","bunny-girl-great-detective-moro"]);
+ for(const card of added){
+   assert.equal(card.rows.length,4);
+   assert.ok(card.rows[0].value.includes("Mola"));
+   assert.ok(card.playTips.length>=2);
+   assert.ok(card.uses.length>=2);
+   assert.ok(card.samples.length>=2);
+   assert.ok(card.samples.every(s=>new URL(s.url).protocol==="https:"));
+ }
+});
