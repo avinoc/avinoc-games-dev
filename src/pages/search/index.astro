@@ -1,6 +1,7 @@
 ---
 import AtlasHero from "../../components/shared/AtlasHero.astro";
 import HubLayout from "../../layouts/HubLayout.astro";
+import { currentGames } from "../../data/current-games";
 const base = import.meta.env.BASE_URL;
 const initialQuery = Astro.url.searchParams.get("q")?.trim() ?? "";
 ---
@@ -22,10 +23,7 @@ const initialQuery = Astro.url.searchParams.get("q")?.trim() ?? "";
     </div>
 
     <div class="page-chips">
-      <a class="page-chip" href={`${base}tools/`}>All tools</a>
-      <a class="page-chip" href={`${base}osrs/quest-planner/`}>OSRS quest planner</a>
-      <a class="page-chip" href={`${base}epicseven/guides/`}>Epic Seven guides</a>
-      <a class="page-chip" href={`${base}lagrange/fleet-builder`}>Fleet Builder</a>
+      {currentGames.map(game => <a class="page-chip" href={`${base}${game.slug}/`}>{game.name}</a>)}
     </div>
   </section>
 

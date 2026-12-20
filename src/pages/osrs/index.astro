@@ -1,0 +1,11 @@
+---
+import HubLayout from "../../layouts/HubLayout.astro";
+import GameLanding from "../../components/shared/GameLanding.astro";
+const items=[
+  {href:"osrs/quest-planner/",label:"QUESTING",title:"Quest & AFK Grind Planner",summary:"Plan around completed quests, skill goals, and Ironman supply runs.",action:"Open planner"},
+  {href:"osrs/workbench/",label:"CHARACTER TOOLS",title:"Combat & bank tools",summary:"Find your next Combat Achievements and estimate bank value.",action:"Open workbench"},
+];
+---
+<HubLayout game="osrs" title="Old School RuneScape | Project Avinoc" description="OSRS quest planning, Combat Achievement routes, and bank valuation tools.">
+  <GameLanding eyebrow="OSRS / FIELD ATLAS" title="Old School RuneScape" summary="Plan your next quest, Combat Achievement, or bank cleanup." tone="osrs" art="assets/osrs/field-atlas.svg" items={items} accent="#c49b55" wash="#a58e4e26" />
+</HubLayout>

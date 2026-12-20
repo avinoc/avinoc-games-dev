@@ -1,0 +1,17 @@
+---
+import HubLayout from "../../layouts/HubLayout.astro";
+import AtlasHero from "../../components/shared/AtlasHero.astro";
+const base=import.meta.env.BASE_URL;
+---
+<HubLayout title="Path of Exile 2 | Project Avinoc" description="Seasonal Path of Exile 2 build guides and upgrade tracking in development.">
+  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="Seasonal build guides and upgrade tracking are in development." />
+  <section class="container poe-reference" aria-labelledby="poe-reference-title">
+    <h2 id="poe-reference-title">Crafting reference</h2>
+    <a href={`${base}poe2/crafting-notes/`}>Craft-or-buy calculator →</a>
+  </section>
+</HubLayout>
+<style>
+.poe-reference{max-width:1190px;padding-bottom:2rem}
+.poe-reference h2{font-size:1.13rem;margin:0 0 .4rem;color:var(--ink)}
+.poe-reference a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.2em}
+</style>

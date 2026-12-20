@@ -2,13 +2,12 @@
 import HubLayout from "../layouts/HubLayout.astro";
 const base=import.meta.env.BASE_URL;
 const books=[
-  {id:"osrs",name:"Old School RuneScape",type:"Character planner",text:"Turn your quest queue into training goals and an Ironman supply run.",href:"osrs/quest-planner/",action:"Open planner",art:"assets/home/workbench-key-art.webp"},
+  {id:"osrs",name:"Old School RuneScape",type:"Character planner",text:"Turn your quest queue into training goals and an Ironman supply run.",href:"osrs/",action:"Explore OSRS",art:"assets/home/workbench-key-art.webp"},
   {id:"epic",name:"Epic Seven",type:"Hero builds",text:"Find Molagora priorities, gear, and tested PvP lineups.",href:"epicseven/",action:"Explore Epic Seven",art:"assets/home/epicseven-key-art.webp"},
   {id:"chaos",name:"Chaos Zero Nightmare",type:"Cards & builds",text:"Compare card overlap, review event scores, and browse saved build packs.",href:"chaoszero/",action:"Explore tools",art:"assets/chaoszero/portraits/sereniel.webp"},
-  {id:"eft",name:"Escape from Tarkov",type:"PvE pilot",text:"Ground Zero exit requirements, with a map link.",href:"eft/extract-finder/",action:"Check extracts",art:""},
-  {id:"poe2",name:"Path of Exile 2",type:"Crafting tool",text:"Compare your crafting odds and costs with a trade quote.",href:"poe2/crafting-notes/",action:"Compare costs",art:""},
+  {id:"eft",name:"Escape from Tarkov",type:"PvE pilot",text:"Ground Zero exit requirements, with a map link.",href:"eft/",action:"Explore Tarkov",art:""},
+  {id:"poe2",name:"Path of Exile 2",type:"Build planning",text:"Seasonal build guides and upgrade tracking are planned.",href:"poe2/",action:"Explore PoE 2",art:""},
 ];
-const watch=["Star Citizen","Warframe"];
 ---
 <HubLayout title="Project Avinoc | Gaming Workbench" description="Game-specific tools and reference guides, starting with the OSRS Ironman quest planner.">
   <div class="av-home">
@@ -27,7 +26,6 @@ const watch=["Star Citizen","Warframe"];
       <section class="av-games" id="game-sections" aria-labelledby="av-games-title">
         <header class="av-heading">
           <div><p class="av-eyebrow">PICK A GAME</p><h2 id="av-games-title">Tools &amp; guides</h2></div>
-          <a href={`${base}tools/`}>All tools <span aria-hidden="true">↗</span></a>
         </header>
         <div class="av-cards">
           {books.map(g=><a class:list={["av-game",g.id]} href={`${base}${g.href}`}>
@@ -39,14 +37,7 @@ const watch=["Star Citizen","Warframe"];
         </div>
       </section>
 
-      <section class="av-lower" aria-label="Other games and archive">
-        <div><p class="av-eyebrow">GAMES WE’RE FOLLOWING</p><h2>On the radar</h2><p class="av-muted">No dedicated tools yet.</p><ul class="av-watch">{watch.map(game=><li>{game}</li>)}</ul></div>
-        <div id="archive"><p class="av-eyebrow">PRESERVED, NOT ACTIVELY UPDATED</p><h2>Archive</h2><ul class="av-archive">
-          <li><a href={`${base}lagrange/fleet-builder/`}>Infinite Lagrange Fleet Builder →</a></li>
-          <li><a href={`${base}starsavior/`}>Star Savior guides →</a></li>
-          <li><a href={`${base}epicseven/guides/ancient-inheritance-primer/`}>Ancient Inheritance · Season 16 →</a></li>
-        </ul></div>
-      </section>
+
     </div>
   </div>
 </HubLayout>
@@ -67,8 +58,7 @@ const watch=["Star Citizen","Warframe"];
 .av-content{max-width:1190px}
 .av-games{scroll-margin-top:9rem;margin:1.6rem 0 2.2rem}
 .av-heading{display:flex;align-items:end;justify-content:space-between;gap:.8rem;margin-bottom:.85rem}
-.av-heading h2,.av-lower h2{margin:0;color:var(--ink);font:700 clamp(1.35rem,4vw,2rem)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.03em}
-.av-heading>a,.av-archive a{text-decoration:underline;text-underline-offset:.22em;font-size:.91rem}
+.av-heading h2{margin:0;color:var(--ink);font:700 clamp(1.35rem,4vw,2rem)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.03em}
 .av-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .av-game{display:flex;align-items:end;position:relative;isolation:isolate;overflow:hidden;min-height:17rem;outline-offset:4px;border:1px solid var(--tint);border-radius:.85rem;background:#0e1825;color:#f8fafb;box-shadow:0 12px 28px #0005}
 .av-game.osrs{--tint:#bb904a;--accent-card:#fbd499}
@@ -89,12 +79,6 @@ const watch=["Star Citizen","Warframe"];
 .av-game h3{margin:.28rem 0;font:700 clamp(1.22rem,2.5vw,1.65rem)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff8eb}
 .av-game p{font-size:.93rem;color:#e2e5ed;margin:.45rem 0 .55rem;max-width:32ch}
 .av-game strong{color:var(--accent-card);font-size:.89rem}
-.av-lower{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;border-top:1px solid var(--line);padding-top:1.1rem}
-.av-watch{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0}
-.av-watch li{border:1px solid var(--line);background:var(--surface-1);border-radius:.3rem;padding:.26rem .5rem;font-size:.86rem}
-.av-muted{color:var(--text-soft);margin:.3rem 0;font-size:.88rem}
-.av-archive{display:grid;gap:.45rem;margin-top:.65rem}
-#archive{scroll-margin-top:9rem}
-@media(max-width:760px){.av-hero{min-height:24rem}.av-hero-frame{inset:10px}.av-hero-copy{padding:3.6rem 1rem}.av-hero:before{background-position:52% 48%}.av-cards{grid-template-columns:1fr}.av-game{min-height:13rem}.av-lower{grid-template-columns:1fr}.av-game.chaos .av-game-art{background-size:auto 125%}}
+@media(max-width:760px){.av-hero{min-height:24rem}.av-hero-frame{inset:10px}.av-hero-copy{padding:3.6rem 1rem}.av-hero:before{background-position:52% 48%}.av-cards{grid-template-columns:1fr}.av-game{min-height:13rem}.av-game.chaos .av-game-art{background-size:auto 125%}}
 @media(prefers-reduced-motion:reduce){.av-game-art{transition:none}}
 </style>

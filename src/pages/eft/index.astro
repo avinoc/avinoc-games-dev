@@ -1,0 +1,10 @@
+---
+import HubLayout from "../../layouts/HubLayout.astro";
+import GameLanding from "../../components/shared/GameLanding.astro";
+const items=[
+  {href:"eft/extract-finder/",label:"PVE PMC PILOT",title:"Ground Zero extracts",summary:"Check exit requirements against the list shown in your raid.",action:"Check extracts"},
+];
+---
+<HubLayout title="Escape from Tarkov | Project Avinoc" description="Escape from Tarkov PvE reference tools, starting with Ground Zero extracts.">
+  <GameLanding eyebrow="TARKOV / RAID NOTES" title="Escape from Tarkov" summary="Field references you can check without connecting to the game." items={items} accent="#a2ad5e" wash="#96a65b33" />
+</HubLayout>

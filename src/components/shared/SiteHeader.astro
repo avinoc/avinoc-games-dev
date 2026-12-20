@@ -1,5 +1,6 @@
 ---
 import { games } from "../../data/games";
+import { currentGames } from "../../data/current-games";
 
 interface Props {
   currentPath: string;
@@ -16,12 +17,11 @@ const activeGameSlug = games.find((g) =>
 )?.slug;
 
 const activeGame = games.find((g) => g.slug === activeGameSlug);
-const navLinks = [
-  { label: "Tools", href: `${base}tools/`, active: normalizedCurrentPath.startsWith(`${base}tools/`) },
-  { label: "OSRS Planner", href: `${base}osrs/quest-planner/`, active: normalizedCurrentPath.startsWith(`${base}osrs/`) },
-  { label: "Archive", href: `${base}#archive`, active: ["starsavior", "lagrange"].includes(activeGameSlug ?? "") },
-  { label: "About", href: `${base}about/`, active: normalizedCurrentPath.startsWith(`${base}about/`) },
-];
+const navLinks = currentGames.map((game) => {
+  const href = `${base}${game.slug}/`;
+  return {...game,href,active:normalizedCurrentPath.startsWith(href),exact:normalizedCurrentPath===href};
+});
+const archivedNav = activeGame && ["starsavior", "lagrange"].includes(activeGame.slug);
 ---
 
 <header class="site-header">
@@ -38,14 +38,15 @@ const navLinks = [
       <strong>Project Avinoc</strong>
     </a>
 
-    <nav class="primary-nav" aria-label="Primary">
+    <nav class="primary-nav" aria-label="Games">
       {navLinks.map((link) => (
         <a
           class:list={["primary-nav__link", { active: link.active }]}
           href={link.href}
-          aria-current={link.active ? "page" : undefined}
+          aria-label={link.name}
+          aria-current={link.exact ? "page" : link.active ? "location" : undefined}
         >
-          {link.label}
+          {link.short}
         </a>
       ))}
     </nav>
@@ -69,7 +70,7 @@ const navLinks = [
     </div>
   </div>
 
-  {!hideSubnav && activeGame && (
+  {!hideSubnav && archivedNav && activeGame && (
     <div class="sub-nav-bar">
       <div class="container">
         <nav class="sub-nav" aria-label={`${activeGame.name} navigation`}>
@@ -151,7 +152,7 @@ const navLinks = [
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 1.5rem;
+    gap: clamp(.7rem, 2vw, 1.5rem);
     flex: 1 1 auto;
   }
 
@@ -162,8 +163,9 @@ const navLinks = [
     min-height: 40px;
     padding: 0.35rem 0;
     border-radius: 0;
-    font-size: 1.02rem;
-    font-weight: 500;
+    font-size: .99rem;
+    font-weight: 600;
+    white-space: nowrap;
     color: rgba(229, 239, 255, 0.84);
     text-decoration: none;
     transition: color 160ms ease, opacity 160ms ease;
@@ -320,7 +322,13 @@ const navLinks = [
   :global(html[data-theme="light"]) .header-icon-link,
   :global(html[data-theme="light"]) .theme-toggle {
     background: rgba(255, 255, 255, 0.8);
-    border-color: rgba(28, 57, 95, 0.1);
+    border-color: rgba(28, 57, 95, 0.16);
+    color: #304669;
+  }
+  :global(html[data-theme="light"]) .theme-toggle__icon { color: #465977; }
+  :global(html[data-theme="light"]) .theme-toggle[aria-pressed="true"] .theme-toggle__icon:first-child {
+    color: #172942;
+    background: #dfeaf7;
   }
 
   :global(html[data-theme="light"]) .primary-nav__link {
@@ -338,31 +346,40 @@ const navLinks = [
     color: #102037;
   }
 
-  @media (max-width: 780px) {
+  @media (max-width: 820px) {
     .header-row {
-      flex-wrap: wrap;
-      padding-bottom: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: .45rem;
+      row-gap: .2rem;
+      padding: .42rem 0 .35rem;
     }
+
+    .brand { min-width: 0; gap: .46rem; }
+    .brand-mark { width: 2.05rem; height: 2.05rem; flex: none; }
+    .brand strong { font-size: clamp(1.06rem, 4.4vw, 1.5rem); white-space: nowrap; }
+
+    .header-actions { gap: .35rem; grid-column: 2; grid-row: 1; }
+    .header-icon-link { width: 2.75rem; height: 2.75rem; min-height: 2.75rem; }
 
     .primary-nav {
-      order: 3;
-      width: 100%;
-      justify-content: flex-start;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 0.45rem;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: .83fr 1.22fr .7fr 1fr .85fr;
+      gap: .17rem;
+      padding: .25rem 0 0;
+      border-top: 1px solid var(--line);
     }
 
-    .primary-nav::-webkit-scrollbar {
-      display: none;
+    .primary-nav__link {
+      justify-content: center;
+      font-size: clamp(.71rem, 3.3vw, .91rem);
+      min-height: 44px;
+      padding: .2rem .14rem .27rem;
+      border-radius: .45rem;
     }
-
-    .brand strong {
-      font-size: 1.45rem;
-    }
-
-    .primary-nav__link::after {
-      bottom: -0.55rem;
-    }
+    .primary-nav__link.active { background: var(--nav-hover-bg); }
+    .primary-nav__link::after { bottom: .12rem; left: .32rem; right: .32rem; }
   }
 </style>

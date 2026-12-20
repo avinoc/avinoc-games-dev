@@ -1,4 +1,5 @@
 ---
+import { currentGames } from "../../data/current-games";
 
 const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL;
@@ -27,19 +28,18 @@ const base = import.meta.env.BASE_URL;
       </p>
     </div>
 
-    <div><p class="eyebrow">Workbench</p><div class="footer-links">
-      <a href={`${base}tools/`}>Tools directory</a>
+    <div><p class="eyebrow">Site</p><div class="footer-links">
       <a href={`${base}search/`}>Search</a>
       <a href={`${base}about/`}>About</a>
+      <a href={`${base}changelog/`}>Changelog</a>
     </div></div>
-    <div><p class="eyebrow">In rotation</p><div class="footer-links">
-      <a href={`${base}osrs/quest-planner/`}>OSRS planner</a>
-      <a href={`${base}epicseven/`}>Epic Seven</a>
-      <a href={`${base}chaoszero/`}>Chaos Zero Nightmare</a>
+    <div><p class="eyebrow">Games</p><div class="footer-links">
+      {currentGames.map(game => <a href={`${base}${game.slug}/`}>{game.name}</a>)}
     </div></div>
-    <div><p class="eyebrow">Archive</p><div class="footer-links">
+    <div id="archive"><p class="eyebrow">Archive</p><div class="footer-links">
       <a href={`${base}lagrange/fleet-builder/`}>Infinite Lagrange</a>
       <a href={`${base}starsavior/`}>Star Savior</a>
+      <a href={`${base}epicseven/guides/ancient-inheritance-primer/`}>Ancient Inheritance · Season 16</a>
     </div></div>
   </div>
 
@@ -110,6 +110,7 @@ const base = import.meta.env.BASE_URL;
     line-height: 1.7;
   }
 
+  #archive {scroll-margin-top:8rem;}
   .footer-links {
     display: grid;
     gap: 0.5rem;

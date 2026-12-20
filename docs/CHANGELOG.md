@@ -2,9 +2,10 @@
 
 ## Staging · 2026-12-20
 
+- **Navigation:** Replaced the top Tools and Archive links with direct game links. Added landing pages for OSRS, Tarkov, and PoE 2; moved Archive to the footer.
 - **Epic Seven:** Archived the Season 16 Ancient Inheritance primer without changing its URL, corrected the source credit, and clarified Nil’s Molagora costs.
 - **Escape from Tarkov:** Added a Ground Zero PvE extract checklist with five exit notes and a map link.
-- **Path of Exile 2:** Added a craft-or-buy calculator for costs, odds, and attempt limits.
+- **Path of Exile 2:** Added a craft-or-buy calculator as an optional reference.
 - **Site:** Added a sitemap and crawler settings.
 
 ## Production · 2026-12-20
