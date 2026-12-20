@@ -2,21 +2,59 @@
 import GameLayout from "../../layouts/GameLayout.astro";
 import AtlasHero from "../../components/shared/AtlasHero.astro";
 import { guides } from "../../data/epicseven/content";
-const base=import.meta.env.BASE_URL;
+const base = import.meta.env.BASE_URL;
 ---
+
 <GameLayout title="Epic Seven" description="Epic Seven guides and character build notes." game="epicseven" hideSubnav>
   <AtlasHero tone="epic" eyebrow="EPIC SEVEN / ADVENTURER’S ARCHIVE" title="Epic Seven" summary="A place to find the next upgrade worth making, not another list of heroes." art="assets/home/epicseven-key-art.webp">
     <a href={`${base}epicseven/builds/`}>Character builds →</a>
     <a href={`${base}epicseven/guides/`}>Browse guide library →</a>
   </AtlasHero>
+
   <section class="container game-shelf" aria-label="Epic Seven resources">
-    <div><p class="eyebrow">THE GUIDE SHELF</p><h2>Ready to read</h2>
-      {guides.map(g=><a class="content-card epic-guide" href={`${base}epicseven/guides/${g.slug}/`}><span class="eyebrow">GUIDE</span><h3>{g.title}</h3><p>{g.summary}</p><strong>Read guide →</strong></a>)}
-    </div>
-    <aside class="content-card"><p class="eyebrow">LATEST HERO BUILD</p><h2>Nil</h2><p>Start with 3 Molagora. See where to spend next, what stats to prioritize, and where Nil fits in PvP.</p><a href={`${base}epicseven/builds/nil/`}>Open Nil’s build →</a></aside>
+    {guides.map((guide) => (
+      <a class="content-card epic-card" href={`${base}epicseven/guides/${guide.slug}/`}>
+        <span class="eyebrow">Guide</span>
+        <h2>{guide.title}</h2>
+        <p>{guide.summary}</p>
+        <strong>Read guide →</strong>
+      </a>
+    ))}
+    <a class="content-card epic-card" href={`${base}epicseven/builds/nil/`}>
+      <span class="eyebrow">Latest hero build</span>
+      <h2>Nil</h2>
+      <p>Start with 3 Molagora. See where to spend next, what stats to prioritize, and where Nil fits in PvP.</p>
+      <strong>Open Nil’s build →</strong>
+    </a>
   </section>
 </GameLayout>
+
 <style>
-.game-shelf{max-width:1190px;display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;padding-bottom:3rem}.game-shelf h2{font-family:Georgia,serif;margin:.4rem 0 .65rem}.game-shelf aside{align-self:start}.epic-guide{display:block}.epic-guide strong{display:block;color:var(--accent-strong);margin-top:.8rem}
-@media(max-width:680px){.game-shelf{grid-template-columns:1fr}}
+  .game-shelf {
+    max-width: 1190px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 1rem;
+    padding-bottom: 3rem;
+  }
+
+  .epic-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .epic-card h2 {
+    font: 700 1.3rem/1.2 Georgia, serif;
+    margin: .4rem 0 .55rem;
+  }
+
+  .epic-card p { margin: 0 0 .8rem; }
+  .epic-card strong { color: var(--accent-strong); margin-top: auto; }
+  .epic-card:hover strong { text-decoration: underline; }
+
+  @media (max-width: 680px) {
+    .game-shelf { grid-template-columns: minmax(0, 1fr); }
+  }
 </style>
