@@ -3,8 +3,8 @@ import { nilCreatorBuilds as builds } from "../../data/nil-creator-builds";
 const numbers=new Intl.NumberFormat("en-US");
 const stats=[
   {id:"atk", label:"Attack"}, {id:"def", label:"Defense"}, {id:"hp", label:"Health"},
-  {id:"speed", label:"Speed"}, {id:"eff", label:"Effectiveness", unit:"%"},
-  {id:"res", label:"Resistance", unit:"%"}, {id:"crit", label:"Crit Chance", unit:"%"},
+  {id:"speed", label:"Speed"}, {id:"eff", label:"Effectiveness", short:"EFF", unit:"%"},
+  {id:"res", label:"Resistance", short:"ER", unit:"%"}, {id:"crit", label:"Crit Chance", unit:"%"},
 ] as const;
 ---
 <section class="creator-compare" id="compare-builds" aria-labelledby="nil-compare-heading">
@@ -12,11 +12,11 @@ const stats=[
   <p><strong>Arena and RTA:</strong> Counter, 28–29k HP, and 0% sheet Effectiveness. Light adds Speed; Grass Angel favors Resistance and Immunity. <strong>Guild War defense:</strong> Vikchun stacks Effectiveness for Fear.</p>
   <table aria-label="Nil’s exact stats from creator footage">
     <thead><tr><th scope="col">Gear &amp; stats</th>{builds.map(build=><th scope="col">
-      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url}>{build.linkLabel} ↗</a>
+      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url} aria-label={build.linkLabel}>{build.mode==="RTA"?"Replay":build.linkLabel.replace("Gear at ","")}</a>
     </th>)}</tr></thead>
     <tbody>
       <tr><th scope="row">Sets</th>{builds.map(build=><td>{build.sets}</td>)}</tr>
-      {stats.map(s=><tr><th scope="row">{s.label}</th>{builds.map(build=><td>{numbers.format(build.stats[s.id])}{"unit" in s?s.unit:""}</td>)}</tr>)}
+      {stats.map(s=><tr><th scope="row">{"short" in s?<><span class="full-stat">{s.label}</span><abbr class="short-stat" title={s.label} aria-label={s.label}>{s.short}</abbr></>:s.label}</th>{builds.map(build=><td>{numbers.format(build.stats[s.id])}{"unit" in s?s.unit:""}</td>)}</tr>)}
     </tbody>
   </table>
 </section>
@@ -34,5 +34,6 @@ const stats=[
 .creator-compare thead a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:.18em}
 .creator-compare tbody th{font-weight:600;color:var(--text-soft);overflow-wrap:anywhere}
 .creator-compare tbody tr:last-child>*{border-block-end:none}
-@media(max-width:470px){.creator-compare table{font-size:.74rem}.creator-compare th,.creator-compare td{padding:.24rem .2rem}.creator-compare thead a,.creator-compare thead span{font-size:.69rem}}
+.short-stat{display:none;text-decoration:none}
+@media(max-width:470px){.short-stat{display:inline}.full-stat{display:none}.creator-compare table{font-size:.74rem}.creator-compare th,.creator-compare td{padding:.24rem .2rem}.creator-compare thead a,.creator-compare thead span{font-size:.69rem}}
 </style>
