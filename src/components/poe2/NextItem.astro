@@ -1,0 +1,183 @@
+<section class="panel goal-tool" id="next-item" data-next-item aria-labelledby="next-item-title">
+  <header class="goal-head">
+    <div>
+      <p class="eyebrow">POE 2 / PLANT ORACLE</p>
+      <h2 id="next-item-title">Next item goal</h2>
+      <p>Import your build, set a budget, and see what to shop for next.</p>
+    </div>
+    <span class="goal-tag">PoB2 import</span>
+  </header>
+  <form data-goal-form autocomplete="off">
+    <label>Current PoB2 code
+      <textarea data-goal-code rows="2" maxlength="524288" spellcheck="false" autocapitalize="off" placeholder="Paste a raw build code"></textarea>
+    </label>
+    <p class="goal-tip">In PoB2: Import/Export Build → Generate → Copy. Turn off temporary resist buffs first.</p>
+    <div class="goal-fields">
+      <label>Budget (div)<input data-goal-budget type="number" inputmode="decimal" min="0" max="1000000" step="0.0001" placeholder="e.g. 5" required /></label>
+      <label>Progression<select data-goal-phase><option value="late">Endgame</option><option value="early">Early maps</option></select></label>
+      <button class="goal-primary" type="submit" disabled>Find my next item</button>
+    </div>
+  </form>
+  <p data-goal-error class="goal-error" role="status" hidden></p>
+  <div data-goal-results hidden>
+    <p class="goal-snapshot" data-goal-snapshot></p>
+    <article class="goal-card" data-goal-card aria-live="polite">
+      <p class="eyebrow" data-kind></p><h3 data-title></h3>
+      <p data-reason></p><p class="goal-currency" data-budget></p><p class="goal-tip" data-rule></p>
+      <a data-goal-trade href="https://www.pathofexile.com/trade2" target="_blank" rel="noopener noreferrer">Open official trade ↗</a>
+    </article>
+    <details class="goal-check">
+      <summary>Check a listing or a two-item swap</summary>
+      <p class="goal-tip">Duplicate the same build in PoB2, equip the item or pair, then copy its new code. Include both prices if you need a second item.</p>
+      <form data-check-form autocomplete="off">
+        <label>PoB2 code with the proposed swap<textarea data-check-code maxlength="524288" rows="2" spellcheck="false" autocapitalize="off" placeholder="Paste the revised build code"></textarea></label>
+        <div class="goal-fields">
+          <label>Item 1 (div)<input data-check-one type="number" inputmode="decimal" min="0" max="1000000" step="0.0001" placeholder="0 if owned" required /></label>
+          <label>Item 2 (div)<input data-check-two type="number" inputmode="decimal" min="0" max="1000000" step="0.0001" placeholder="If applicable" /></label>
+          <button class="goal-primary" type="submit">Check the swap</button>
+        </div>
+      </form>
+      <p data-check-error class="goal-error" role="status" hidden></p>
+      <article class="goal-card goal-comparison" data-check-card aria-live="polite" hidden>
+        <p class="eyebrow" data-kind></p><h3 data-title></h3>
+        <p data-reason></p><ul data-swaps hidden></ul>
+        <p class="goal-currency" data-budget></p><p class="goal-tip" data-rule></p>
+      </article>
+    </details>
+  </div>
+  <p class="goal-tip goal-privacy">Codes aren’t uploaded or saved. Trade prices are entered by you, not fetched.</p>
+  <noscript><p>Build import requires JavaScript.</p></noscript>
+</section>
+
+<script>
+  import { comparePobItems, nextItemGoal, parsePob2Code } from "../../lib/poe2-next-item.mjs";
+  const root = document.querySelector<HTMLElement>("[data-next-item]");
+  if (root) {
+    const get = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-${name}]`)!;
+    const baseForm = get<HTMLFormElement>("goal-form"), compareForm = get<HTMLFormElement>("check-form");
+    const code = get<HTMLTextAreaElement>("goal-code"), swapCode = get<HTMLTextAreaElement>("check-code");
+    const budget = get<HTMLInputElement>("goal-budget"), phase = get<HTMLSelectElement>("goal-phase");
+    const first = get<HTMLInputElement>("check-one"), second = get<HTMLInputElement>("check-two");
+    const goalError = get("goal-error"), checkError = get("check-error");
+    const results = get("goal-results"), snapshot = get("goal-snapshot");
+    const goalCard = get("goal-card"), swapCard = get("check-card"), swapList = get("swaps");
+    const goalButton = baseForm.querySelector<HTMLButtonElement>("button")!;
+    const checkButton = compareForm.querySelector<HTMLButtonElement>("button")!;
+    const format = new Intl.NumberFormat();
+    let current: Awaited<ReturnType<typeof parsePob2Code>> | null = null;
+    let swap: Awaited<ReturnType<typeof parsePob2Code>> | null = null;
+    let revision = 0;
+    const error = (node: HTMLElement, message = "") => { node.textContent = message; node.hidden = !message; };
+    function write(card: HTMLElement, value: { kind: string; title: string; reason: string; budget?: string; rule?: string }) {
+      const lines = { kind: value.kind, title: value.title, reason: value.reason, budget: value.budget ?? "", rule: value.rule ?? "" };
+      for (const [key, line] of Object.entries(lines)) {
+        const node = card.querySelector<HTMLElement>(`[data-${key}]`)!;
+        node.textContent = line;
+        node.hidden = line === "";
+      }
+      card.hidden = false;
+    }
+    function renderGoal() {
+      if (!current || !budget.validity.valid) return;
+      const aim = nextItemGoal(current, budget.value, phase.value);
+      write(goalCard, aim);
+      get("goal-trade").hidden = aim.kind === "Build not covered";
+      const res = Object.entries(current.resist).map(([kind, { value, cap }]) =>
+        `${kind} ${value === null ? "—" : `${value}/${cap}%`}`).join(" · ");
+      snapshot.textContent = [current.ascendancy || current.className, res,
+        current.energyShield === null ? null : `${format.format(current.energyShield)} ES`].filter(Boolean).join("  /  ");
+      results.hidden = false;
+    }
+    function renderCheck() {
+      if (!current || !swap || !budget.validity.valid) return;
+      const checked = comparePobItems(current, swap, budget.value, first.value, second.value);
+      write(swapCard, checked);
+      swapCard.dataset.state = checked.approved ? "pass" : "hold";
+      swapList.replaceChildren();
+      for (const item of checked.swaps ?? []) {
+        const row = document.createElement("li");
+        row.textContent = `${item.slot}: ${item.item}`;
+        swapList.append(row);
+      }
+      swapList.hidden = !checked.swaps?.length;
+    }
+    goalButton.disabled = false;
+    baseForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (goalButton.disabled) return;
+      const version = ++revision;
+      goalButton.disabled = true;
+      current = null; swap = null;
+      results.hidden = true; swapCard.hidden = true;
+      swapCode.value = ""; first.value = ""; second.value = "";
+      error(goalError); error(checkError);
+      try {
+        const input = await parsePob2Code(code.value);
+        if (version !== revision) return;
+        current = input; code.value = ""; code.placeholder = "Build loaded. Paste a new code to replace it.";
+        renderGoal();
+      } catch (err) { error(goalError, err instanceof Error ? err.message : "Build import failed."); }
+      finally { goalButton.disabled = false; }
+    });
+    for (const input of [budget, phase]) input.addEventListener("input", () => {
+      if (current && !budget.validity.valid) { goalCard.hidden = true; swapCard.hidden = true; return; }
+      renderGoal(); renderCheck();
+    });
+    compareForm.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (!current || checkButton.disabled) return;
+      const version = revision;
+      error(checkError); swapCard.hidden = true; checkButton.disabled = true;
+      try {
+        if (swapCode.value.trim()) {
+          swap = null;
+          const input = await parsePob2Code(swapCode.value);
+          if (version !== revision) return;
+          swap = input; swapCode.value = ""; swapCode.placeholder = "Swap loaded. Paste another code to replace it.";
+        }
+        if (!swap) throw new Error("Paste the revised build code first.");
+        renderCheck();
+      } catch (err) { if (version === revision) error(checkError, err instanceof Error ? err.message : "Swap import failed."); }
+      finally { checkButton.disabled = false; }
+    });
+    for (const input of [first, second]) input.addEventListener("input", () => {
+      if (swap && !swapCode.value) renderCheck();
+    });
+    swapCode.addEventListener("input", () => { if (swapCode.value) swapCard.hidden = true; });
+    window.addEventListener("pagehide", () => { code.value = ""; swapCode.value = ""; });
+  }
+</script>
+
+<style>
+.goal-tool{padding:clamp(1rem,3vw,1.65rem);scroll-margin-top:6rem;border-top:3px solid #b58159;background:linear-gradient(130deg,#a4734520,transparent 48%),var(--surface-1);color:var(--ink);min-inline-size:0}
+.goal-tool [hidden]{display:none!important}
+.goal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:.75rem}
+.goal-head h2{font:700 clamp(1.5rem,4vw,2.15rem)/1.13 Fraunces,Georgia,serif;margin:.2rem 0 .35rem}
+.goal-head p:last-child{margin:0 0 .9rem}
+.goal-tool .eyebrow{margin:0;font-size:.68rem;letter-spacing:.12em;font-weight:750;color:var(--accent-strong)}
+.goal-tag{padding:.3rem .55rem;border:1px solid var(--border);border-radius:999px;white-space:nowrap;font-size:.72rem}
+.goal-tool form{display:grid;gap:.5rem;margin:0}
+.goal-tool label{display:grid;gap:.25rem;min-width:0;font-size:.85rem;font-weight:650}
+.goal-fields{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.15fr) auto;align-items:end;gap:.65rem}
+.goal-tool input,.goal-tool select,.goal-tool textarea{width:100%;min-width:0;min-height:44px;padding:.45rem .65rem;border:1px solid var(--border,#9c8468);border-radius:.48rem;background:var(--surface-2);color:var(--ink);font-size:1rem}
+.goal-tool textarea{resize:vertical;min-height:3.6rem;font-family:monospace}
+.goal-tool textarea::placeholder,.goal-tool input::placeholder{color:var(--text-soft);opacity:1}
+.goal-primary{min-height:44px;padding:.45rem .85rem;border-radius:.48rem;border:1px solid #e0a878;background:#f0c297;color:#321a11;font-weight:750;cursor:pointer}
+.goal-primary:hover{background:#f7dabb}
+.goal-primary:disabled{opacity:.6;cursor:not-allowed}
+.goal-tip,.goal-snapshot{font-size:.82rem;line-height:1.4;margin:.2rem 0;color:var(--text-soft)}
+.goal-snapshot{margin:.85rem 0 .4rem;font-weight:650}
+.goal-card{padding:.85rem 1rem;border:1px solid #ad785c;border-radius:.6rem;background:var(--surface-2);overflow-wrap:anywhere}
+.goal-card h3{font-size:clamp(1.16rem,3vw,1.4rem);margin:.22rem 0 .35rem}
+.goal-card p:not(.eyebrow){margin:.35rem 0}
+.goal-card ul{padding-inline-start:1.3rem;margin:.4rem 0}
+.goal-card a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--accent-strong);text-underline-offset:.2em}
+.goal-currency{font-weight:675}
+.goal-check{margin:.65rem 0 0;border-top:1px solid var(--border)}
+.goal-check summary{cursor:pointer;min-height:44px;display:list-item;padding:.65rem 0;font-weight:675}
+.goal-check form,.goal-comparison{margin-top:.55rem}
+.goal-comparison[data-state=pass]{border-color:#64887a}
+.goal-error{padding:.55rem;border-inline-start:3px solid #ca8c68}
+.goal-privacy{margin:.65rem 0 0}
+@media(max-width:560px){.goal-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.goal-primary{grid-column:1/-1}.goal-tag{display:none}}
+</style>

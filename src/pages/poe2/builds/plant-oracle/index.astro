@@ -1,5 +1,6 @@
 ---
 import HubLayout from "../../../../layouts/HubLayout.astro";
+import NextItem from "../../../../components/poe2/NextItem.astro";
 import {plantGuide as guide} from "../../../../data/poe2-plant-oracle.mjs";
 const base=import.meta.env.BASE_URL;
 ---
@@ -10,15 +11,18 @@ const base=import.meta.env.BASE_URL;
       <h1>Plant Oracle</h1>
       <p>Clear with Entangle. Start bosses with Thrashing Vines, then alternate both skills.</p>
       <div class="plant-links">
+        <a href="#next-item">Find my next item ↓</a>
         <a href="#upgrade-tracker">Track upgrades ↓</a>
         <a href={guide.baseGuide}>Raxx’s starting build ↗</a>
       </div>
       <p class="plant-meta">{guide.league} · <a href={guide.patchNotes}>Patch {guide.patch}</a> · Dec. 19 snapshot</p>
     </header>
 
+    <NextItem />
+
     <section class="panel plant-tracker" id="upgrade-tracker" data-plant-tracker aria-labelledby="tracker-title">
       <header class="tracker-head">
-        <div><p class="eyebrow">PROGRESS TRACKER</p><h2 id="tracker-title">What should I upgrade next?</h2></div>
+        <div><p class="eyebrow">PROGRESS TRACKER</p><h2 id="tracker-title">Track the upgrade path</h2></div>
         <label class="plant-bank">Divines on hand <input data-plant-bank type="number" min="0" max="1000000000" step="any" inputmode="decimal" placeholder="Enter amount" /></label>
       </header>
       <div class="plant-next" aria-live="polite">
