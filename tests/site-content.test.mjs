@@ -82,7 +82,7 @@ test("the Dahlia preset shows exact variants and copyable code without adding a 
 test("Nil leads with practical Counter gear, final Mola, targets and play tips",()=>{
   const nil=epicBuilds.find(card=>card.slug==="nil");
   assert.equal(nil.cardLabel,"Build to try");
-  const [mola,gear,stats]=nil.rows;
+  const [mola,gear,stats,artifact]=nil.rows;
   assert.match(mola.value,/S1 \+5 \/ S2 \+5 \/ S3 \+5/);
   assert.match(mola.value, new RegExp(3*11+" Mola"));
   assert.match(mola.detail,/11 per skill/);
@@ -90,6 +90,8 @@ test("Nil leads with practical Counter gear, final Mola, targets and play tips",
   assert.match(gear.detail,/HP% neck and ring.*Speed boots/);
   assert.match(stats.value,/25–28k HP.*1.7–1.9k DEF.*150–180 Speed/);
   assert.match(stats.detail,/Don’t chase Effectiveness/);
+  assert.equal(artifact.value,"Dreamless Sleep");
+  assert.match(artifact.detail,/60% at \+15 \(1 copy\), 80% at \+30 \(6 total copies or use Bottles\)/);
   assert.equal(nil.confidence,"Turn-two PvP");
   assert.equal(nil.playTips.length,2);
   assert.match(nil.playTips[0],/Mist lowers allies’ Attack/);

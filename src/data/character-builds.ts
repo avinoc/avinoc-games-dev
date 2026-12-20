@@ -12,7 +12,7 @@ export const epicBuilds:CharacterBuild[] = [{
   slug:"nil",name:"Nil",tone:"epic",gameName:"Epic Seven",
   archetype:"Earth Soul Weaver",context:"PvP attrition",patch:"8.8",
   reviewed:"2026-12-20",confidence:"Turn-two PvP",cardLabel:"Build to try",
-  note:"Bulk first. Save high Effectiveness for specific Guild War defenses.",
+  note:"Bulk first. High Effectiveness is matchup-specific.",
   playTips:[
     "Bring sustain or HP/DEF-scaling damage; Mist lowers allies’ Attack too.",
     "If you can absorb the opener, save S3 to strip two buffs before Fear.",
@@ -24,10 +24,10 @@ export const epicBuilds:CharacterBuild[] = [{
     officialReference:"https://www.youtube.com/watch?v=AQveoHJNWR0",
   },
   rows:[
-    {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"11 per skill before Friendship points. S3 cooldown: 4 turns."},
-    {label:"Gear sets",value:"4 Counter + 2 Immunity",detail:"HP% neck and ring. Speed boots if needed. Health instead of Immunity for bulk."},
+    {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"11 per skill before Friendship. S3: 4 turns."},
+    {label:"Gear sets",value:"4 Counter + 2 Immunity",detail:"HP% neck and ring. Speed boots as needed. Health for more bulk."},
     {label:"Target stats",value:"25–28k HP · 1.7–1.9k DEF · 150–180 Speed",detail:"Skip Crit. Don’t chase Effectiveness."},
-    {label:"Artifact option",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},
+    {label:"Artifact option",value:"Dreamless Sleep",detail:"Cleanse/turn boost each: 60% at +15 (1 copy), 80% at +30 (6 total copies or use Bottles)."},
   ],
   uses:[
     {mode:"Guild War offense · with Lisette",names:["Nil + Lisette + Estelle"],
@@ -46,6 +46,7 @@ export const epicBuilds:CharacterBuild[] = [{
   sources:[
     {label:"Official kit",url:"https://www.youtube.com/watch?v=AQveoHJNWR0"},
     {label:"Skill costs",url:"https://epic7tools.dev/heroes/nil/"},
+    {label:"Dreamless Sleep proc rates",url:"https://epic7tools.dev/artifacts/dreamless-sleep/"},
     {label:"RTA gear reference",url:"https://e7rtabot.com/stats/nil"},
     {label:"PvP example",url:"https://www.youtube.com/watch?v=ni8VHovUyOY"},
   ],
