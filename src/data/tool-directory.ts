@@ -5,7 +5,6 @@ export const toolGroups = [
     tools:[{href:"epicseven/builds/",name:"Character Builds",summary:"Start with Molagora breakpoints, gear, and stat priorities."},{href:"epicseven/guides/", name:"Epic Seven Guide Archive", summary:"Find past season and mode reference guides."}] },
   { id:"chaos", name:"Chaos Zero Nightmare", label:"Combat lab",art:"assets/chaoszero/portraits/sereniel.webp",
     tools:[{href:"chaoszero/builds/",name:"Character Builds",summary:"Pick Epiphanies, Memory Fragments, partners, and Chaos gear."},{href:"chaoszero/#event-deadlines",name:"Event Deadlines",summary:"See when events close in your local time."},
-      {href:"chaoszero/event-scores/",name:"Great Rift Score Archive",summary:"Review historical event scores and team builds."},
       {href:"chaoszero/full-scale-offensive/",name:"Full Scale Offensive",summary:"Reference mechanics and team roles for the mode."}] },
   { id:"eft", name:"Escape from Tarkov", label:"PvE field guide", art:"",
     tools:[{href:"eft/extract-finder/",name:"Ground Zero Extracts",summary:"Check exit conditions against the list shown in your raid."}] },
