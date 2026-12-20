@@ -17,12 +17,12 @@ export const recentEpicBuilds = [
     context:"Turn-two front line · DEF scaling",confidence:"Guild War & RTA",note:"Bulk first; ER helps before transformation.",
     rows:[
       {label:"Final Molagora",value:"S1 +8 / S2 — / S3 +7 · 33 Mola",detail:"S3 +7 makes its debuff chance 100%. S2 is unenhanceable."},
-      {label:"Gear sets",value:"2 Defense + 2 Health + 2 Immunity",detail:"HP% neck/ring · DEF% boots. Try an ER ring or 2 Resist if bulk holds."},
-      {label:"Turn-two targets",value:"2,100+ DEF · ~20k HP · 100–150% ER",detail:"~105–120 Speed for slow bulk. Skip Crit, ATK and Effectiveness."},
+      {label:"Gear sets",value:"2 Defense + 2 Health + 2 Immunity",detail:"Alternate: 2 Defense + 2 Immunity + 2 Resist. HP% neck/ring · DEF% or Speed boots."},
+      {label:"Turn-two targets",value:"2,100+ DEF · ~20k HP · 100–150% ER",detail:"~105–120 Speed for slow bulk; faster if bulk holds. Skip Crit, ATK and Effectiveness."},
       {label:"Artifact",value:"Elbris Ritual Sword",detail:"+15: 15% counter chance when an ally is attacked. +30: 20%."},
     ],
     playTips:["Don’t rely on allied turn-meter pushes before she transforms; her passive suppresses them.",
-      "ER helps against control before Mana fills, but not effects that ignore ER. S3 ignores enemy ER; Transcendent maxes Crit."],
+      "Try the Resist pair or an ER ring if HP and DEF hold. S3 ignores ER; Transcendent maxes Crit."],
     notice:{label:"Psyche’s Revelation",detail:"Six-star awakening rewards 35 MolaGora. Ends Jan 7, 02:59 UTC.",url:"https://page.onstove.com/epicseven/global/view/14670033",end:"2027-01-07T02:59:00Z"},
     uses:[
       {mode:"Guild War defense · recorded",names:["Aube + Frieren + Psyche"],reason:"Vikchun’s opposing defense. Nil / Lisette / Estelle beat it in this round.",
