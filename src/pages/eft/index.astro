@@ -2,9 +2,10 @@
 import HubLayout from "../../layouts/HubLayout.astro";
 import GameLanding from "../../components/shared/GameLanding.astro";
 const items=[
+  {href:"eft/maps/",label:"MAPS",title:"Tarkov maps",summary:"Open the interactive map for your raid on Tarkov.dev.",action:"Browse map links"},
   {href:"eft/extract-finder/",label:"PVE PMC PILOT",title:"Ground Zero extracts",summary:"Check exit requirements against the list shown in your raid.",action:"Check extracts"},
 ];
 ---
-<HubLayout title="Escape from Tarkov | Project Avinoc" description="Escape from Tarkov PvE reference tools, starting with Ground Zero extracts.">
-  <GameLanding eyebrow="TARKOV / RAID NOTES" title="Escape from Tarkov" summary="Field references you can check without connecting to the game." items={items} accent="#a2ad5e" wash="#96a65b33" />
+<HubLayout title="Escape from Tarkov | Project Avinoc" description="Escape from Tarkov PvE reference tools, with maps and a Ground Zero extract checklist.">
+  <GameLanding eyebrow="TARKOV / RAID NOTES" title="Escape from Tarkov" summary="Interactive map links and a Ground Zero extract checklist." items={items} accent="#a2ad5e" wash="#96a65b33" />
 </HubLayout>

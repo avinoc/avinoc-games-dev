@@ -1,6 +1,8 @@
 ---
 import HubLayout from "../../../layouts/HubLayout.astro";
+import {eftMapLinks} from "../../../data/eft-map-links";
 const base=import.meta.env.BASE_URL;
+const groundMap=eftMapLinks.find(map=>map.key==="ground-zero")!;
 const exits=[
   {id:"nakatani",name:"Nakatani Basement Stairs",tag:"Basement",note:"Use the Nakatani building basement landmark on the map."},
   {id:"emercom",name:"Emercom Checkpoint",tag:"Checkpoint",note:"Look for the checkpoint and medical tents."},
@@ -34,7 +36,8 @@ const exits=[
         <ul class="extract-notes" data-eft-notes>
           {exits.map(exit=><li data-extract-note={exit.id}><strong>{exit.name}</strong><p>{exit.note}</p></li>)}
         </ul>
-        <a class="map" href="https://tarkov.dev/map/ground-zero">Open Ground Zero map ↗</a>
+        <a class="map" href={groundMap.href}>Open Ground Zero map ↗</a>
+        <a class="all-maps" href={`${base}eft/maps/`}>All Tarkov maps →</a>
         <p class="lasting">Use landmarks to place yourself. This pilot doesn’t determine your spawn or confirm that an extract is open.</p>
       </section>
     </div>
@@ -83,6 +86,7 @@ legend,h2{font:750 1.3rem/1.18 "Space Grotesk",sans-serif;color:var(--ink);margi
 .extract-notes li p{margin:.12rem 0 0}
 button,.map{display:inline-flex;align-items:center;min-height:44px;margin-top:.55rem;padding:.4rem .8rem;border-radius:.42rem;font:inherit;font-weight:750}
 button{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.all-maps{display:inline-flex;align-items:center;min-height:44px;margin:.55rem .55rem 0;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.18em}
 .map{color:#242916;background:#dfe79c;border:1px solid #dbe98c}
 .sources a{text-decoration:underline;text-underline-offset:.18em}
 kbd{border:1px solid var(--line);border-radius:.22rem;padding:0 .26rem}

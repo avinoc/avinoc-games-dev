@@ -1,0 +1,44 @@
+---
+import HubLayout from "../../../layouts/HubLayout.astro";
+import AtlasHero from "../../../components/shared/AtlasHero.astro";
+import {eftMapLinks} from "../../../data/eft-map-links";
+const base = import.meta.env.BASE_URL;
+const ground = eftMapLinks.find(map=>map.key==="ground-zero")!;
+const otherMaps = eftMapLinks.filter(map=>map.key!==ground.key);
+---
+<HubLayout title="Escape from Tarkov Maps | Project Avinoc" description="Direct links to 13 interactive Escape from Tarkov maps on Tarkov.dev.">
+  <AtlasHero compact eyebrow="ESCAPE FROM TARKOV / RAID NOTES" title="Tarkov maps" summary="Open the interactive map for your raid on Tarkov.dev.">
+    <a href={`${base}eft/`}>← Tarkov</a>
+  </AtlasHero>
+  <div class="container map-index">
+    <section class="panel ground" aria-labelledby="ground-title">
+      <div><span class="eyebrow">GROUND ZERO</span><h2 id="ground-title">Map and extract checklist</h2></div>
+      <div class="ground-links">
+        <a href={ground.href}>Ground Zero map ↗</a>
+        <a href={`${base}eft/extract-finder/`}>Extract checklist →</a>
+      </div>
+    </section>
+    <section aria-labelledby="other-title">
+      <h2 id="other-title">Other maps</h2>
+      <ul class="other-maps">
+        {otherMaps.map(map=><li>
+          <a class="content-card map-link" href={map.href}><strong>{map.name}</strong><span aria-hidden="true">↗</span></a>
+        </li>)}
+      </ul>
+    </section>
+  </div>
+</HubLayout>
+<style>
+.map-index{max-width:1190px;padding-bottom:3rem}
+.ground{display:flex;justify-content:space-between;align-items:center;gap:.7rem 1rem;flex-wrap:wrap;margin-bottom:1.05rem;padding:clamp(.85rem,2.5vw,1.25rem);background:linear-gradient(135deg,#8c9f5a33,transparent 72%),var(--panel);border-top:3px solid #a2ad5e;border-radius:.85rem}
+.map-index h2{font-size:clamp(1.18rem,3vw,1.45rem);line-height:1.2;margin:.2rem 0 .45rem;color:var(--ink)}
+.ground h2{margin-bottom:0}
+.ground-links{display:flex;flex-wrap:wrap;gap:.35rem .6rem}
+.ground-links a{min-height:44px;display:inline-flex;align-items:center;padding:.35rem .55rem;border:1px solid var(--line);border-radius:.4rem;color:var(--ink);background:var(--surface-1)}
+.ground-links a:first-child{background:#dfe79c;color:#242916;border-color:#a2ad5e;font-weight:700}
+.other-maps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.other-maps .map-link{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:53px;padding:.55rem .8rem;border-radius:.55rem}
+.map-link span{color:var(--accent-strong)}
+@media(max-width:760px){.other-maps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.other-maps{grid-template-columns:1fr}}
+</style>
