@@ -1,0 +1,112 @@
+---
+import type { CharacterBuild } from "../../data/character-builds";
+const {build, back}: {build:CharacterBuild;back:string} = Astro.props;
+const friendlyDate=(d:string)=>new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(d));
+---
+<div class:list={["container","build-sheet",build.tone]} data-build={build.slug}>
+  <nav class="build-nav" aria-label="Build navigation"><a href={back}>← {build.gameName} builds</a><span>{build.patch}</span></nav>
+  <header class="build-banner">
+    <div class="banner-copy">
+      <p class="kicker">{build.archetype} <span aria-hidden="true">/</span> {build.context}</p>
+      <h1>{build.name}</h1>
+      <p class="build-intro">{build.summary}</p>
+      <p class="build-date"><strong>{build.confidence}</strong><span>Released <time datetime={build.released}>{friendlyDate(build.released)}</time></span></p>
+    </div>
+    <svg class="sigil" viewBox="0 0 260 160" fill="none" aria-hidden="true">
+      <circle cx="130" cy="80" r="60" stroke="currentColor" opacity=".22" />
+      <circle cx="130" cy="80" r="74" stroke="currentColor" stroke-dasharray="2 7" opacity=".33" />
+      <path d="M16 80H54M206 80H244M130 3V19M130 141V157" stroke="currentColor" opacity=".56" />
+      {build.tone==="epic"
+        ? <g stroke="currentColor"><path d="M130 28C123 42 93 64 93 87a37 37 0 0074 0c0-23-30-45-37-59Z" stroke-width="2"/><path d="M107 94c0-15 23-26 23-48m0 80c1-16 22-24 22-40m-25 19c-9 0-18-6-20-11" stroke-width="1.4"/><path d="m71 53 8-8m102 70 8-8m-1-54-8-8M79 115l-8-8" opacity=".65"/></g>
+        : <g stroke="currentColor" stroke-width="1.65"><path d="M130 25c16 8 24 24 18 39 17-5 35 3 44 19-10 14-28 19-43 13 3 17-5 32-19 40-16-7-24-23-19-40-17 6-35 1-44-13 8-17 26-24 44-19-6-15 2-31 19-39Z"/><path d="M130 54l24 28-24 29-24-29 24-28Z"/><circle cx="130" cy="82" r="8"/></g>}
+    </svg>
+  </header>
+
+  <dl class="quick-specs" aria-label="Build at a glance">
+    {build.highlights.map(spec=><div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
+  </dl>
+
+  <section class="build-recommendation" aria-labelledby="build-start">
+    <div><p class="kicker">Avinoc recommendation</p><h2 id="build-start">Start here</h2></div>
+    <div><p>{build.pick}</p><p class="build-caution">{build.warning}</p></div>
+  </section>
+
+  <ol class="build-steps" aria-label="First three priorities">
+    {build.steps.map((step,i)=><li><span aria-hidden="true">{String(i+1).padStart(2,"0")}</span><div><strong>{step.name}</strong><p>{step.text}</p></div></li>)}
+  </ol>
+
+  <div class="detail-grid">
+    {build.blocks.map(block=><section class="build-panel">
+      {block.kicker&&<p class="kicker">{block.kicker}</p>}
+      <h2>{block.title}</h2>
+      <dl>{block.rows.map(row=><div><dt>{row.name}{row.label&&<small>{row.label}</small>}</dt><dd>{row.text}</dd></div>)}</dl>
+      <div class="block-links" aria-label={block.title+" sources"}>
+        {block.sources.map((id)=>{
+          const source=build.sources.find(s=>s.id===id);
+          return source&&<a href={source.url}>{source.label} ↗</a>;
+        })}
+      </div>
+    </section>)}
+  </div>
+
+  {build.alternatives.map(block=><details class="build-panel build-details">
+    <summary>{block.title}</summary>
+    <dl>{block.rows.map(row=><div><dt>{row.name}</dt><dd>{row.text}</dd></div>)}</dl>
+    <div class="block-links" aria-label="Further reading">{block.sources.map(id=>{
+      const source=build.sources.find(s=>s.id===id);return source&&<a href={source.url}>{source.label} ↗</a>;
+    })}</div>
+  </details>)}
+
+  <details class="build-panel build-details">
+    <summary>Sources &amp; review date <small><time datetime={build.reviewed}>{friendlyDate(build.reviewed)}</time></small></summary>
+    <p>Publisher notes establish the kit. The recommendations are our synthesis of the linked data and examples, not a copy of any one guide or an Avinoc gameplay test.</p>
+    <ul class="source-list">{build.sources.map(s=><li><span>{s.kind}</span><a href={s.url}>{s.label} ↗</a></li>)}</ul>
+  </details>
+</div>
+<style>
+.build-sheet{--card-accent:var(--accent-strong);--card-ink:#faf1ff;--banner:#281b3d;--banner-2:#39234d;--glow:#dfb6ff;max-width:1130px;padding-block:1.2rem 3rem}
+.build-sheet.chaos{--banner:#231629;--banner-2:#47213a;--glow:#f6a5d3}
+.build-nav{display:flex;justify-content:space-between;gap:.6rem;align-items:center;font-size:.84rem;margin-bottom:.8rem;color:var(--text-soft)}
+.build-sheet a{text-underline-offset:.2em}
+.build-nav a,.block-links a,.source-list a{text-decoration:underline}
+.build-banner{display:grid;grid-template-columns:minmax(0,1fr) minmax(9rem,27%);align-items:center;position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.1rem,4vw,2rem);border-radius:.9rem .9rem 0 0;border:1px solid color-mix(in srgb,var(--glow) 54%,var(--banner));color:var(--card-ink);background:radial-gradient(ellipse at 90% 35%,var(--banner-2),transparent 65%),repeating-linear-gradient(90deg,#ffffff07 0 1px,transparent 1px 36px),var(--banner)}
+.banner-copy{z-index:1}
+.kicker{font-weight:750;text-transform:uppercase;letter-spacing:.13em;font-size:.69rem;margin:0;color:var(--card-accent)}
+.build-banner .kicker{color:var(--glow)}
+.kicker span{padding:0 .3rem;opacity:.75}
+.build-banner h1{font:700 clamp(2.8rem,8vw,5.1rem)/.91 "Space Grotesk",sans-serif;letter-spacing:-.065em;color:var(--card-ink);margin:.35rem 0 .6rem}
+.build-intro{max-width:53ch;margin:0;color:#f2e5f6}
+.build-date{display:flex;flex-wrap:wrap;gap:.35rem .8rem;align-items:center;font-size:.76rem;color:#ead9f0;margin:.9rem 0 0}
+.build-date strong{color:var(--glow);border:1px solid color-mix(in srgb,var(--glow) 52%,transparent);border-radius:2rem;padding:.17rem .6rem}
+.sigil{width:100%;color:var(--glow);filter:drop-shadow(0 0 16px color-mix(in srgb,var(--glow) 42%,transparent))}
+.quick-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-top:0;border-radius:0 0 .75rem .75rem;margin:0 0 .85rem;background:var(--surface-2)}
+.quick-specs div{padding:.6rem .85rem;min-width:0}
+.quick-specs div+div{border-left:1px solid var(--line)}
+.quick-specs dt{color:var(--text-soft);font-size:.7rem}
+.quick-specs dd{font:700 clamp(.86rem,2vw,1.1rem)/1.25 "Space Grotesk",sans-serif;color:var(--ink);margin:.2rem 0 0}
+.build-recommendation{display:grid;grid-template-columns:minmax(8rem,20%) 1fr;gap:.55rem 1rem;align-items:start;background:var(--surface-1);border:1px solid var(--line);border-left:3px solid var(--card-accent);border-radius:.65rem;padding:.75rem .9rem}
+.build-recommendation h2,.build-panel h2{margin:.18rem 0 0;font:700 clamp(1.16rem,3vw,1.55rem)/1.15 "Space Grotesk",sans-serif;color:var(--ink)}
+.build-recommendation p{margin:0}
+.build-recommendation .build-caution{color:var(--text-soft);font-size:.85rem;margin-top:.25rem}
+.build-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;padding:0;margin:.75rem 0;list-style:none}
+.build-steps li{display:flex;align-items:start;gap:.55rem;background:var(--surface-2);padding:.65rem;border:1px solid var(--line);border-radius:.6rem}
+.build-steps li > span{color:var(--card-accent);font:700 .9rem "Space Grotesk",sans-serif}
+.build-steps strong{display:block;color:var(--ink)}
+.build-steps p{margin:.15rem 0 0;font-size:.84rem}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.build-panel{background:var(--surface-1);border:1px solid var(--line);border-radius:.67rem;padding:.72rem .85rem}
+.build-panel dl{margin:.45rem 0 .5rem}
+.build-panel dl > div{padding:.42rem 0;border-bottom:1px solid var(--line)}
+.build-panel dt{display:flex;flex-wrap:wrap;align-items:baseline;gap:.22rem .45rem;font-weight:750;color:var(--ink);font-size:.91rem}
+.build-panel dt small{font-weight:600;font-size:.67rem;color:var(--card-accent)}
+.build-panel dd{margin:.13rem 0 0;color:var(--text-soft);font-size:.85rem}
+.block-links{display:flex;flex-wrap:wrap;gap:.13rem .6rem;line-height:1.4;font-size:.72rem}
+.build-details{margin-top:.65rem}
+.build-details summary{color:var(--ink);cursor:pointer;font-weight:750}
+.build-details summary small{color:var(--text-soft);font-weight:400;margin-left:.3rem}
+.build-details p{font-size:.83rem;color:var(--text-soft)}
+.source-list{list-style:none;padding:0;margin:0;font-size:.82rem}
+.source-list li{display:flex;gap:.6rem;padding:.26rem 0;align-items:baseline;flex-wrap:wrap}
+.source-list li span{color:var(--text-soft);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;min-width:6rem}
+@media(max-width:650px){.build-banner{grid-template-columns:minmax(0,1fr)}.sigil{position:absolute;right:-1.5rem;top:0;width:11rem;opacity:.22;z-index:0}.build-recommendation,.build-steps,.detail-grid{grid-template-columns:1fr}.quick-specs div{padding:.52rem .4rem}.source-list li span{min-width:0}}
+</style>

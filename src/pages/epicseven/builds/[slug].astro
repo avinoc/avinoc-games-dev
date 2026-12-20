@@ -1,0 +1,11 @@
+---
+import GameLayout from "../../../layouts/GameLayout.astro";
+import CharacterBuildCard from "../../../components/shared/CharacterBuildCard.astro";
+import {epicBuilds} from "../../../data/character-builds";
+export function getStaticPaths(){return epicBuilds.map(build=>({params:{slug:build.slug},props:{build}}));}
+const {build}=Astro.props;
+const base=import.meta.env.BASE_URL;
+---
+<GameLayout title={`${build.name} Build · Epic Seven`} description={build.summary} game="epicseven" hideSubnav>
+  <CharacterBuildCard build={build} back={`${base}epicseven/builds/`}/>
+</GameLayout>
