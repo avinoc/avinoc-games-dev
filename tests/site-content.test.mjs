@@ -62,10 +62,11 @@ test("Nil mode notes stay compact and distinguish examples from farm advice",()=
   assert.equal(nil.uses.length,4);
   const [recorded,alternative,rta,hunt]=nil.uses;
   assert.equal(recorded.names.length,1);
-  assert.match(recorded.mode,/recorded/);
+  assert.match(recorded.reason,/Round 1 win/);
   assert.equal(alternative.names.length,1);
   assert.doesNotMatch(alternative.names[0],/Lisette/i);
-  assert.match(alternative.reason,/Untested trio/);
+  assert.match(alternative.reason,/Matchup example, not win-rate data/);
+  assert.equal(alternative.source[0].url,"https://www.youtube.com/watch?v=O5ImPGTBvBQ&t=680s");
   assert.ok(rta.names.length>0);
   assert.equal(hunt.names.length,0);
   assert.match(hunt.reason,/No verified Hunt farm/);
