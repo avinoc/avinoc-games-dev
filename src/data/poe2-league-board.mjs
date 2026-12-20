@@ -35,7 +35,7 @@ export const snapshots = [{
     reroll: {
       melee: { build: "whirling-monk", step: "Use Killing Palm on Hollow Focus bells for charges.", caution: "Ailith’s Chimes is optional; bossing still takes setup." },
       ranged: { build: "gas-arrow", step: "Buy the build-enabling bow before respeccing.", caution: "The Flame of Hope is required at level 50. Its quote isn’t the whole build cost." },
-      magic: { build: "plant-oracle", step: "Start with a rare spell weapon. Entangle clears, and Vines handles tougher targets.", caution: "A path into maps, not proof of pinnacle or 200% Delirium performance." },
+      magic: { build: "plant-oracle", step: "Use Entangle to clear packs and Vines for tougher targets.", caution: "Pick this for early maps, not as a pinnacle or 200% Delirium recommendation." },
       summoning: { build: "powered-zealot", step: "Switch to Powered Zealot spectres once the Spirit budget supports it.", caution: "Check reservation before you respec. Don’t price it like the high-Spirit Wasp setup." },
     },
     endgame: {
@@ -77,7 +77,6 @@ export const snapshots = [{
         { label: "Raxx’s leveling guide", url: "https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide" },
         { label: "Raxx’s endgame update", url: "https://mobalytics.gg/poe-2/builds/plant-druid-oracle-endgame-guide" },
       ],
-      local: { label: "Upgrade tracker", url: "poe2/builds/plant-oracle/#upgrade-tracker" },
     },
     {
       id: "ed-lich", name: "ED / Contagion Lich", className: "Witch · Lich",

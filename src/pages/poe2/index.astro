@@ -3,18 +3,13 @@ import HubLayout from "../../layouts/HubLayout.astro";
 import AtlasHero from "../../components/shared/AtlasHero.astro";
 const base=import.meta.env.BASE_URL;
 ---
-<HubLayout title="Path of Exile 2 | Project Avinoc" description="Path of Exile 2 league picks, build guides, currency targets, and an upgrade tracker.">
-  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="Pick a league build or see what’s left to farm." />
-  <section class="container plant-feature" aria-label="Path of Exile 2 guides and tools">
+<HubLayout title="Path of Exile 2 | Project Avinoc" description="Path of Exile 2 league build picks for fresh starts, budget rerolls, and endgame.">
+  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="Find a build for your playstyle and where you are in the league." />
+  <section class="container poe-feature" aria-label="Path of Exile 2 guides and tools">
     <a class="content-card" href={`${base}poe2/league-board/`}>
       <span class="eyebrow">WEEKLY LEAGUE PICKS</span><h2>League Build Board</h2>
       <p>Compare fresh starters, budget rerolls, and endgame builds for the current league.</p>
       <strong>See this week’s picks →</strong>
-    </a>
-    <a class="content-card" href={`${base}poe2/builds/plant-oracle/`}>
-      <span class="eyebrow">CONQUERORS OF WRAECLAST</span><h2 id="plant-feature-title">Plant Oracle</h2>
-      <p>An endgame path from the first rare staff to level 21 Entangle, with editable currency targets.</p>
-      <strong>Open the guide &amp; tracker →</strong>
     </a>
   </section>
   <section class="container poe-reference" aria-labelledby="poe-reference-title">
@@ -23,10 +18,10 @@ const base=import.meta.env.BASE_URL;
   </section>
 </HubLayout>
 <style>
-.plant-feature{max-width:1190px;margin-bottom:.85rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
-.plant-feature .content-card{max-width:52rem;background:linear-gradient(135deg,#b783572c,transparent 65%),var(--surface-1);border-top:3px solid #bd8a60;border-radius:.8rem}
-.plant-feature h2{margin:.25rem 0;font:700 clamp(1.45rem,4vw,2.2rem)/1.12 Fraunces,Georgia,serif;color:var(--ink)}
-.plant-feature strong{display:block;margin-top:.55rem;color:var(--accent-strong)}
+.poe-feature{max-width:1190px;margin-bottom:.85rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
+.poe-feature .content-card{max-width:52rem;background:linear-gradient(135deg,#b783572c,transparent 65%),var(--surface-1);border-top:3px solid #bd8a60;border-radius:.8rem}
+.poe-feature h2{margin:.25rem 0;font:700 clamp(1.45rem,4vw,2.2rem)/1.12 Fraunces,Georgia,serif;color:var(--ink)}
+.poe-feature strong{display:block;margin-top:.55rem;color:var(--accent-strong)}
 .poe-reference{max-width:1190px;padding-bottom:2rem}
 .poe-reference h2{font-size:1.13rem;margin:0 0 .4rem;color:var(--ink)}
 .poe-reference a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.2em}

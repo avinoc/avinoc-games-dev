@@ -7,7 +7,7 @@ export const toolGroups = [
     tools:[{href:"chaoszero/builds/",name:"Character Builds",summary:"Pick Epiphanies, Memory Fragments, partners, and Chaos gear."},{href:"chaoszero/#event-deadlines",name:"Event Deadlines",summary:"See when events close in your local time."},
       {href:"chaoszero/full-scale-offensive/",name:"Full Scale Offensive",summary:"Reference mechanics and team roles for the mode."}] },
   { id:"poe2", name:"Path of Exile 2", label:"Crafting bench", art:"",
-    tools:[{href:"poe2/builds/plant-oracle/",name:"Plant Oracle Upgrade Tracker",summary:"Track your next gear purchase, currency target, and recorded spend."},{href:"poe2/crafting-notes/",name:"Craft or Buy?",summary:"Compare your own trade price with the cost and risk of crafting."}] },
+    tools:[{href:"poe2/league-board/",name:"League Build Board",summary:"Compare fresh-start, budget reroll, and endgame builds."},{href:"poe2/crafting-notes/",name:"Craft or Buy?",summary:"Compare your own trade price with the cost and risk of crafting."}] },
   { id:"lagrange", name:"Infinite Lagrange", label:"Preserved tool",art:"assets/home/lagrange-card.jpg",
     tools:[{href:"lagrange/fleet-builder/",name:"Fleet Builder",summary:"Compose fleets, budget command points, and save drafts."}] },
   { id:"savior", name:"Star Savior", label:"Preserved guides",art:"assets/home/starsavior-card.jpg",

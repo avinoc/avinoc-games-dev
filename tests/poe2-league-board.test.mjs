@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { combatTypes, league, lenses, stageChoices, snapshots } from "../src/data/poe2-league-board.mjs";
 
@@ -39,11 +39,14 @@ test("each stage has exactly one sourced melee, ranged, magic and summoning pick
   assert.deepEqual(stageChoices(snapshots[0],"invalid"),[]);
 });
 
-test("PoE hub links to the board, while the next-item beta stays on dev", () => {
+test("PoE hub links to the board and the retired guide stays off the site", () => {
   const read = path => readFileSync(new URL(path, import.meta.url), "utf8");
   assert.match(read("../src/pages/poe2/index.astro"), /poe2\/league-board\//);
   assert.doesNotMatch(read("../src/pages/poe2/index.astro"), /#next-item/);
-  assert.match(read("../src/pages/poe2/builds/plant-oracle/index.astro"), /GITHUB_REF_NAME === "dev"/);
+  assert.equal(existsSync(new URL("../src/pages/poe2/builds/plant-oracle/index.astro", import.meta.url)), false);
+  for (const path of ["../src/pages/index.astro", "../src/pages/poe2/index.astro", "../src/data/tool-directory.ts", "../src/data/poe2-league-board.mjs"]) {
+    assert.doesNotMatch(read(path), /plant-oracle\/#?|Upgrade Tracker/i);
+  }
 });
 
 test("league board keeps internal checkpoint copy out of player-facing content", () => {
