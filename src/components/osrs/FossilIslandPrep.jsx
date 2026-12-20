@@ -1,5 +1,7 @@
 import { fossilProgress } from "../../lib/osrs-fossil-prep.mjs";
 
+import RouteTravel from "./RouteTravel.jsx";
+
 const wiki="https://oldschool.runescape.wiki/w/";
 const checkpoints=[
   {id:"herb",title:"Taverley · pack the Dig Site tools",links:[["Jatix’s shop","Jatix%27s_Herblore_Shop."]],
@@ -11,15 +13,21 @@ const checkpoints=[
   {id:"gnome",title:"Grand Tree → Varrock · pack the Bone Voyage kit",links:[["Heckel Funch’s shop","Funch%27s_Fine_Groceries"],["Marrentill recipe","Marrentill_potion_%28unf%29"],["Bone Voyage","Bone_Voyage"]],
     parts:[["vodka","Buy two vodkas from Heckel Funch on the floor above the Grand Tree entrance, on the east side near Blurberry’s Bar. Stock up when you’re in the Stronghold for another quest."],["potion","Make one unfinished marrentill potion from clean marrentill and a vial of water (5 Herblore). Chaos druids are one source of grimy marrentill. Keep it unfinished for the Varrock Apothecary."]]},
 ];
-export default function FossilIslandPrep({completed,quests,snapshot,xp,packed,onPack,onLoad,kudos,onKudos,checks,onCheck}){
+export default function FossilIslandPrep({completed,quests,snapshot,xp,packed,onPack,onLoad,kudos,onKudos,checks,onCheck,travel}){
   const {unlocked,digDone,herbUnlocked,kudosLeft,digSkills,order,museumDone,museumFromQuest,quizDone,cleanDone,taskDone}=
     fossilProgress(completed,xp,kudos,{quests,snapshot,checks});
   if(unlocked)return <p className="qp-fossil-complete">Fossil Island is already unlocked on this quest plan.</p>;
   const stops=checkpoints.map(stop=>({...stop,parts:stop.parts.filter(([id])=>!taskDone[id]),
     links:stop.links.filter(([label])=>label!=="Quiz"||!quizDone)})).filter(stop=>stop.parts.length);
+  const destinations={
+    herb:["taverley"],
+    varrock:[...(!packed["fossil:ropes"]?["draynor"]:[]),...(!packed["fossil:tea"]?["eastVarrock"]:[]),"digsite"],
+    museum:["museum"],
+    gnome:[...(!packed["fossil:vodka"]?["grandTree"]:[]),"boneVoyage"],
+  };
   return <details className="qp-fossil" id="qp-fossil">
     <summary>Fossil Island: what to gather before you start</summary>
-    <p className="qp-muted">Use this to pack and order the trip, then use Quest Helper in-game for the walkthrough. No Grand Exchange needed.</p>
+    <p className="qp-muted">Use this to pack and order the trip, then use Quest Helper in-game for the walkthrough. <a href="#qp-travel-settings" onClick={()=>{const settings=document.getElementById("qp-travel-settings");if(settings instanceof HTMLDetailsElement)settings.open=true;}}>Set your travel unlocks</a> for better teleport suggestions.</p>
     {herbUnlocked&&<p className="qp-fossil-complete">Herblore already unlocked. Druidic Ritual is skipped.{digDone&&" The Dig Site is also complete."}</p>}
     <div className="qp-fossil-band"><p><strong>Still to do:</strong> {order.join(" → ")}.</p>
       <button type="button" onClick={onLoad}>Add unfinished quests to plan</button></div>
@@ -41,6 +49,7 @@ export default function FossilIslandPrep({completed,quests,snapshot,xp,packed,on
         {stop.id==="museum"?<span>{copy}</span>:<label><input type="checkbox" checked={!!packed["fossil:"+id]} onChange={()=>onPack("fossil:"+id)}/><span>{copy}</span></label>}
       </li>)}</ul>
       <div className="qp-fossil-links">{stop.links.map(([label,slug])=><a key={slug} href={wiki+slug} target="_blank" rel="noreferrer">{label} ↗</a>)}</div>
+      <RouteTravel stops={destinations[stop.id]} profile={travel} />
     </article>)}</div>
   </details>;
 }

@@ -5,6 +5,8 @@ import { pairQuestExport, readLocalFile } from "../../lib/osrs-character-export.
 import ExportPaths from "./ExportPaths.jsx";
 import QuestJournal from "./QuestJournal.jsx";
 import FossilIslandPrep from "./FossilIslandPrep.jsx";
+import RouteTravel, { TravelSettings } from "./RouteTravel.jsx";
+import { gauntletTravel, travelProfile } from "../../lib/osrs-route-travel.mjs";
 import { remainingQuestStops } from "../../lib/osrs-route-progress.mjs";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
@@ -140,6 +142,8 @@ export default function QuestPlanner() {
     finally { setQuestPending(false); }
   }
   const xp = gameXP(model.entries,model.mode);
+  const matchedXP={...activeQuestImport?.skillXP,...(activeQuestImport && !skillIdentity ? {} : xp)};
+  const travel=travelProfile({...routeProfile.travel,xp:matchedXP,snapshot:activeQuestImport});
   const lampSkill=resolveLampSkill(model.account,model.preferred);
   const result = plan(quests, model.selected, completed, xp, lampSkill, model.strategy);
   const needed = new Set([lampSkill,...result.rows.map(r=>r.skill)]);
@@ -248,11 +252,18 @@ export default function QuestPlanner() {
       <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
       <div className="qp-route-actions">
         {completed.includes("crest")?<p className="qp-muted">Family Crest is complete. Chaos gauntlets prep is skipped.</p>:
-          <button type="button" onClick={()=>loadRoute(gauntlets.map(q=>q.id))}>Chaos gauntlets <small>{gauntlets.map(q=>q.name).join(" → ")}</small></button>}
+          <a className="qp-route-link" href="#qp-gauntlet-travel" onClick={()=>{const route=document.getElementById("qp-gauntlet-travel");if(route instanceof HTMLDetailsElement) route.open=true;}}>Chaos gauntlets <small>{gauntlets.map(q=>q.name).join(" → ")}</small></a>}
         {!completed.includes("bone")&&<a className="qp-route-link" href="#qp-fossil" onClick={()=>{const route=document.getElementById("qp-fossil");if(route instanceof HTMLDetailsElement) route.open=true;}}>Fossil Island <small>Pickup route, prerequisites &amp; kudos</small></a>}
       </div>
+      <TravelSettings profile={travel} settings={routeProfile.travel??{}} onUpdate={update=>updateRoute(p=>({...p,travel:update(p.travel??{})}))} />
+      {!completed.includes("crest")&&<details className="qp-fossil" id="qp-gauntlet-travel">
+        <summary>Chaos gauntlets: travel for remaining quests</summary>
+        <p className="qp-muted">These are landing spots and walking directions. Use Quest Helper for quest steps and combat.</p>
+        <div className="qp-fossil-band"><button type="button" onClick={()=>loadRoute(gauntlets.map(q=>q.id))}>Add unfinished quests to plan</button></div>
+        <div className="qp-fossil-stops">{gauntlets.map(q=><article key={q.id}><h3>{q.name}</h3><RouteTravel stops={gauntletTravel[q.id]} profile={travel}/></article>)}</div>
+      </details>}
       <FossilIslandPrep completed={completed} quests={quests} snapshot={activeQuestImport}
-        xp={{...activeQuestImport?.skillXP,...(activeQuestImport && !skillIdentity ? {} : xp)}} packed={routeProfile.packed}
+        xp={matchedXP} packed={routeProfile.packed} travel={travel}
         onPack={pack}
         onLoad={()=>loadRoute(["bone"])} kudos={routeProfile.kudos}
         onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))updateRoute(p=>({...p,kudos:v}));}}
