@@ -232,7 +232,7 @@ export default function QuestPlanner() {
         <button type="button" onClick={()=>loadRoute(["knight","giants","crest"])}>Chaos gauntlets <small>Knight’s Sword → Foundry → Family Crest</small></button>
         {!completed.includes("bone")&&<a className="qp-route-link" href="#qp-fossil" onClick={()=>{const route=document.getElementById("qp-fossil");if(route instanceof HTMLDetailsElement) route.open=true;}}>Fossil Island <small>Pickup route, prerequisites &amp; kudos</small></a>}
       </div>
-      <FossilIslandPrep completed={completed} packed={model.packed} onPack={pack} onLoad={()=>loadRoute(["bone"])} kudos={model.museumKudos} onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))change("museumKudos",v);}} />
+      <FossilIslandPrep completed={completed} xp={activeQuestImport && !skillIdentity ? {} : xp} packed={model.packed} onPack={pack} onLoad={()=>loadRoute(["bone"])} kudos={model.museumKudos} onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))change("museumKudos",v);}} />
     </section>}
     <div className="qp-columns">
       <section className="qp-panel" aria-labelledby="qp-quests">
