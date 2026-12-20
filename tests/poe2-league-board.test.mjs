@@ -46,6 +46,12 @@ test("PoE hub links to the board, while the next-item beta stays on dev", () => 
   assert.match(read("../src/pages/poe2/builds/plant-oracle/index.astro"), /GITHUB_REF_NAME === "dev"/);
 });
 
+test("league board keeps internal checkpoint copy out of player-facing content", () => {
+  const board = readFileSync(new URL("../src/pages/poe2/league-board/index.astro", import.meta.url), "utf8");
+  assert.doesNotMatch(board, /board-notes|This checkpoint|snapshot\.change|Picks are editorial|head-to-head tests/);
+  assert.match(board, /marketDate\.format/);
+});
+
 test("endgame qualifies only when both current-setup checks are documented", () => {
   const snapshot = snapshots[0], picks = stageChoices(snapshot, "endgame");
   assert.deepEqual(picks.filter(p=>p.both).map(p=>p.type.id), ["melee","ranged","magic","summoning"]);

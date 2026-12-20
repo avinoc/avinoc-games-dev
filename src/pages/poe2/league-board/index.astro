@@ -1,6 +1,7 @@
 ---
 import HubLayout from "../../../layouts/HubLayout.astro";
 import { combatTypes, league, lenses, snapshots, stageChoices } from "../../../data/poe2-league-board.mjs";
+const marketDate = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 const base = import.meta.env.BASE_URL;
 const proofAxes = [{ id: "pinnacle", label: "Pinnacles" }, { id: "juice", label: "Heavy farming" }];
 const stages = lenses.filter(({ id }) => id !== "all");
@@ -49,7 +50,7 @@ const symbols: Record<string, string> = {
         {stages.map(stage => (
           <section data-stage-section={stage.id} class="board-stage" aria-labelledby={`stage-${snapshot.id}-${stage.id}`}>
             <h3 class="board-stage-title" id={`stage-${snapshot.id}-${stage.id}`}>{stage.label} picks</h3>
-            {stage.id === "endgame" && <p class="board-bar">To qualify: a pinnacle clear and 200% Delirium or comparably hard content, such as wave 7 Simulacrum, on the same setup. Showcase footage doesn’t establish repeatable farm speed.</p>}
+            {stage.id === "endgame" && <p class="board-bar">Pinnacle clears and high-difficulty runs on the same setup.</p>}
             <ul class="board-grid">
               {stageChoices(snapshot, stage.id).map(({ type, build, step, caution, proof, both }) => (
                 <li id={`${snapshot.id}-${stage.id}-${type.id}`} tabindex="-1" class="board-card" data-build data-art={type.icon}>
@@ -65,7 +66,7 @@ const symbols: Record<string, string> = {
                   <p class="board-watch">{caution}</p>
                   {"market" in build && build.market && build.market.stages.includes(stage.id) && <p class="board-market">
                     <a href={build.market.url} title={`${build.market.basis} · Checked ${build.market.checked}`}>{build.market.item}: ~{build.market.amount} {build.market.currency} ↗</a>
-                    <span>{build.market.basis.split(" · ")[0]}</span>
+                    <span>{build.market.basis.split(" · ")[0]} · {marketDate.format(new Date(build.market.checked))} estimate</span>
                   </p>}
                   {stage.id === "endgame" && <dl class="endgame-proof">
                     {proofAxes.map(axis => {
@@ -87,10 +88,6 @@ const symbols: Record<string, string> = {
             </ul>
           </section>
         ))}
-        <div class="board-notes">
-          <p><strong>This checkpoint:</strong> {snapshot.change}</p>
-          <p>Picks are editorial, not ladder ranks. <a href={league.priceSource}>Item prices</a> are dated economy estimates, not total build costs. Guide results aren’t head-to-head tests.</p>
-        </div>
       </section>
     ))}
   </main>
@@ -169,7 +166,7 @@ const symbols: Record<string, string> = {
 .board-snapshot{display:grid;gap:.7rem}
 .board-stamp{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem;color:var(--text-soft)}
 .board-stamp h2{font-size:.93rem;margin:0;color:var(--ink)}
-.board-stamp a,.board-links a,.board-callout a,.board-notes a,.board-market a{font-size:.8rem;color:var(--accent-strong);text-underline-offset:.2em;text-decoration:underline}
+.board-stamp a,.board-links a,.board-callout a,.board-market a{font-size:.8rem;color:var(--accent-strong);text-underline-offset:.2em;text-decoration:underline}
 .board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:0;padding:0;list-style:none}
 .board-card{--art:#d2a16f;display:flex;flex-direction:column;gap:.44rem;min-width:0;padding:.8rem .85rem;border:1px solid var(--line);border-top:2px solid var(--art);border-radius:.65rem;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--art) 16%,transparent),transparent 47%),var(--surface-1);scroll-margin-top:6rem}
 [data-art=plants]{--art:#71a083}[data-art=summon]{--art:#a292c7}[data-art=ice]{--art:#76a8cb}[data-art=blade]{--art:#d9a56a}
@@ -206,10 +203,9 @@ const symbols: Record<string, string> = {
 .board-market span{font-size:.72rem}
 .board-watch{color:var(--text-soft)}
 .board-proof{margin-top:auto;border-top:1px solid var(--line);padding-top:.4rem}
-.board-proof p,.board-notes p{color:var(--text-soft);font-size:.77rem}
+.board-proof p{color:var(--text-soft);font-size:.77rem}
 .board-links{display:flex;align-items:center;gap:0 .55rem;flex-wrap:wrap}
 .board-links a{display:inline-flex;align-items:center;min-height:37px}
-.board-notes p{margin:.15rem 0}
 .board-card:target,.board-card:focus{outline:2px solid var(--accent-strong);outline-offset:2px}
 @media(max-width:930px){.board-overview{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:595px){.board-grid{grid-template-columns:1fr}.board-controls{align-items:flex-start;flex-direction:column}.board-filters{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.board-banner::after{width:55vw;right:-16%;top:-26%}}

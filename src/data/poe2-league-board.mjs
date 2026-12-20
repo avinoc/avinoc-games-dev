@@ -3,7 +3,6 @@ export const league = {
   mode: "Softcore Trade",
   launch: "2026-12-11T19:00:00Z",
   launchSource: "https://pathofexile2.com/en/news/93",
-  priceSource: "https://poe.ninja/docs/api",
 };
 
 export const lenses = [
@@ -26,7 +25,6 @@ export const snapshots = [{
   label: "Week 2 · Dec 20",
   patch: "1.0.0c",
   patchSource: "https://pathofexile2.com/br/community/post/12865",
-  change: "Explosive Concoction and Vaal Guard / Wasp Infernalist replace the two provisional endgame picks. Both have timestamped boss and hard-content showcases.",
   stagePicks: {
     starter: {
       melee: { build: "charged-slash", step: "Start with Bloodied Blade into Charged Slash.", caution: "Upgrade your weapon as you go; don’t wait for Cyclone." },
