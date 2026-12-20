@@ -6,7 +6,7 @@ import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "
 import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
 
 const key = "avinoc-osrs-plan-v1";
-const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null };
+const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null, lastCharacter: "" };
 const fmt = new Intl.NumberFormat("en-US");
 const comma = n => fmt.format(n);
 const example = { ...initial, selected:["client","tower","bone"], completed:["druid"], entries:{ Construction:"100", Agility:"1154", Herblore:"1154", Thieving:"4000", Mining:"2500", Crafting:"0" } };
@@ -29,7 +29,12 @@ export default function QuestPlanner() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
-      if (saved && typeof saved === "object" && Array.isArray(saved.selected) && Array.isArray(saved.completed)) set({...initial, ...saved, preferred:restoreLampPreference(saved.preferred,saved.lampPreferenceVersion), lampPreferenceVersion:2});
+      if (saved && typeof saved === "object" && Array.isArray(saved.selected) && Array.isArray(saved.completed)) {
+        const lastCharacter=[saved.lastCharacter,saved.imported?.identity,saved.imported?.name==="Character"?null:saved.imported?.name,saved.questImport?.name]
+          .filter(name=>typeof name==="string").map(cleanName).find(validName) ?? "";
+        set({...initial, ...saved, lastCharacter, preferred:restoreLampPreference(saved.preferred,saved.lampPreferenceVersion), lampPreferenceVersion:2});
+        setCharacter(lastCharacter);
+      }
     } catch { setStorageOk(false); }
     setReady(true);
   }, []);
@@ -42,7 +47,7 @@ export default function QuestPlanner() {
     if (knownName) setCharacter(knownName);
     setQuestNotice("");
 
-    set(m=>({...m, mode:"xp", entries:data.entries, imported:{...data.imported, name:knownName||"Character", identity:knownName||null},
+    set(m=>({...m, lastCharacter:knownName||m.lastCharacter, mode:"xp", entries:data.entries, imported:{...data.imported, name:knownName||"Character", identity:knownName||null},
       account:m.accountOverride ? m.account : (data.suggested ?? m.account),
       strategy: !m.accountOverride && data.suggested && m.account!==data.suggested ? (data.suggested==="iron"?"as-needed":"first") : m.strategy }));
   }
@@ -52,7 +57,7 @@ export default function QuestPlanner() {
     setLookup({pending:true,message:"Looking up public Hiscores XP…"});
     try {
       const result = await lookupPlayer(character);
-      applyImport(result);
+      applyImport(result,cleanName(character));
       setLookup({pending:false,message:"Skill XP imported. Hiscores do not include quest progress."});
     } catch (err) {
       setLookup({pending:false,message:err.name==="TypeError"||err.name==="TimeoutError" ?
@@ -97,7 +102,7 @@ export default function QuestPlanner() {
       const snapshot=readQuestExport(await file.text(),skillIdentity);
       set(m=>{
         const currentName=m.imported?.identity ?? (m.imported?.name!=="Character" ? m.imported?.name : null);
-        return currentName && characterKey(currentName)!==characterKey(snapshot.name) ? m : {...m,questImport:snapshot};
+        return currentName && characterKey(currentName)!==characterKey(snapshot.name) ? m : {...m,questImport:snapshot,lastCharacter:currentName||snapshot.name};
       });
       if (!skillIdentity) setCharacter(snapshot.name);
       setQuestNotice("");
@@ -199,9 +204,9 @@ export default function QuestPlanner() {
     </section>
     <nav className="qp-jump" aria-label="Planner sections"><a href="#qp-load"><b>01</b> Character</a><a href="#qp-quests"><b>02</b> Quest queue</a><a href="#qp-plan"><b>03</b> Training plan</a></nav>
     <div className="qp-bar">
-      <p>{storageOk?"Your quest queue stays in this browser. Lookup sends only the name to the data source.":"Browser storage is unavailable. This plan will not be saved."}</p>
-      <div><button type="button" onClick={()=>{set({...example, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}} disabled={lookup.pending||questPending}>Load example</button>{" "}
-      <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan and quest import?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}}} disabled={lookup.pending||questPending}>Clear plan</button></div>
+      <p>{storageOk?"Your quest queue and last character stay in this browser. A skills lookup sends only your character name.":"Browser storage is unavailable. This plan will not be saved."}</p>
+      <div><button type="button" onClick={()=>{set({...example, lastCharacter:model.lastCharacter, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}} disabled={lookup.pending||questPending}>Load example</button>{" "}
+      <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan, quest import, and remembered character?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}}} disabled={lookup.pending||questPending}>Clear plan</button></div>
     </div>
     <section className="qp-routes">
       <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
