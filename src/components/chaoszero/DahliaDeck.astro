@@ -1,0 +1,81 @@
+---
+import { dahliaPreset as deck } from "../../data/dahlia-preset";
+---
+<section class="preset-board" aria-labelledby="dahlia-deck-title" data-deck-board>
+  <header class="preset-head">
+    <div><p class="preset-kicker">E0 deck preset</p><h2 id="dahlia-deck-title">{deck.name}</h2></div>
+    <div class="preset-metrics"><span>7 cards</span><strong>{deck.points} / 180 PT</strong><span>No Divine rolls</span></div>
+  </header>
+  <ul class="epiphany-grid" aria-label="Cards and Epiphanies">
+    {deck.picks.map((pick)=><li class:list={["epiphany",pick.tone]}>
+      <div class="epiphany-meta"><span>{pick.variant}</span><b>×{pick.qty}</b></div>
+      <svg viewBox="0 0 60 60" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="30" cy="30" r="22" stroke-dasharray="1 5" opacity=".6"/>
+        {pick.tone==="charge"&&<><path d="M33 8L16 33h13l-3 19 18-25H31z"/><path d="M9 30h5m35 0h4M30 4v4m0 44v4" opacity=".65"/></>}
+        {pick.tone==="bouquet"&&<><path d="m30 12 4 12 14-7-8 12 9 8-13-3-6 15-6-15-13 3 9-8-8-12 14 7z"/><circle cx="30" cy="29" r="4"/></>}
+        {pick.tone==="booster"&&<><path d="m13 37 9-9 8 9 8-9 9 9M13 28l9-9 8 9 8-9 9 9"/><path d="M17 43h26M25 13h10" opacity=".65"/></>}
+        {pick.tone==="wildflower"&&<><path d="M30 47V25m0 13c-12 0-16-6-17-12 8 0 14 4 17 12Zm0 5c12 0 16-6 17-12-8 0-14 4-17 12ZM30 12c7 5 7 10 0 14-7-4-7-9 0-14Z"/></>}
+        {pick.tone==="vow"&&<><path d="m30 13 13 17-13 17-13-17zM15 30H8m44 0h-7"/><circle cx="30" cy="30" r="5"/></>}
+      </svg>
+      <div><h3>{pick.name}</h3><p>{pick.cue}</p></div>
+    </li>)}
+  </ul>
+  <p class="preset-cuts">Cut <strong>2 Blooming Shots</strong> and <strong>Petal Guard</strong>.</p>
+  <div class="preset-copy">
+    <label class="sr-only" for="dahlia-build-code">Dahlia deck code</label>
+    <input id="dahlia-build-code" type="text" readonly value={deck.code} spellcheck="false" autocomplete="off" />
+    <button type="button" data-copy-deck>Copy deck code</button>
+  </div>
+  <p class="preset-help">Combatants → Dahlia → Cards → Build Presets → Import. Preset only, not Save Data or gear.</p>
+  <p class="preset-verification"><a href={deck.builder}>{deck.verification}</a> <output data-copy-status aria-live="polite"></output></p>
+</section>
+<script>
+  const board=document.querySelector<HTMLElement>("[data-deck-board]");
+  const field=board?.querySelector<HTMLInputElement>("input");
+  const button=board?.querySelector<HTMLButtonElement>("[data-copy-deck]");
+  const live=board?.querySelector<HTMLOutputElement>("[data-copy-status]");
+  if(field&&button&&live){
+    let reset: ReturnType<typeof setTimeout> | undefined;
+    button.addEventListener("click",async ()=>{
+      clearTimeout(reset);
+      try{
+        await navigator.clipboard.writeText(field.value);
+        button.textContent="Copied";
+        live.value="Deck code copied.";
+      }catch{
+        field.focus();
+        field.select();
+        field.setSelectionRange(0,field.value.length);
+        live.value="Code selected. Copy it manually.";
+      }
+      reset=setTimeout(()=>{button.textContent="Copy deck code";live.value="";},2600);
+    });
+  }
+</script>
+<style>
+.preset-board{background:radial-gradient(ellipse at 84% 0%,#3d2453 0,transparent 60%),linear-gradient(148deg,#201727,#151623);color:#faf2ff;padding:.85rem clamp(.55rem,2.4vw,1.2rem);border-bottom:1px solid #8b5b905f}
+.preset-head{display:flex;align-items:end;flex-wrap:wrap;justify-content:space-between;gap:.3rem .7rem;margin-bottom:.55rem}
+.preset-kicker{color:#e5a5d4!important;text-transform:uppercase;font-weight:750;letter-spacing:.12em;font-size:.65rem}
+.preset-head h2{font:750 clamp(1.38rem,3vw,1.95rem)/1.05 "Space Grotesk",sans-serif;color:#fff7ff;margin:.14rem 0}
+.preset-metrics{display:flex;gap:.24rem;align-items:center;flex-wrap:wrap}
+.preset-metrics>*{font-size:.69rem;padding:.14rem .31rem;border:1px solid #ba8fc363;border-radius:.25rem;color:#f3d6f4}
+.preset-metrics strong{color:#fff;background:#673e67}
+.epiphany-grid{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0;margin:0;gap:.34rem}
+.epiphany{--glint:#e8b2ff;min-width:0;border:1px solid color-mix(in srgb,var(--glint) 48%,#23243c);border-radius:.48rem;background:linear-gradient(165deg,color-mix(in srgb,var(--glint) 15%,#202134),#1b1d2f 63%);padding:.42rem .42rem .46rem;display:flex;flex-direction:column;min-height:8.9rem}
+.epiphany.charge{--glint:#b6a7ff}.epiphany.bouquet{--glint:#ff98c9}.epiphany.booster{--glint:#84dfff}.epiphany.wildflower{--glint:#aee5c0}.epiphany.vow{--glint:#ffd6a0}
+.epiphany-meta{display:flex;justify-content:space-between;gap:.16rem;font-size:.65rem;color:var(--glint);line-height:1.1}
+.epiphany-meta b{color:#fff}
+.epiphany svg{display:block;margin:.12rem auto .04rem;color:var(--glint);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--glint) 65%,transparent))}
+.epiphany h3{color:#faf2ff;font-size:.78rem;font-weight:750;line-height:1.15;margin:.13rem 0 .18rem}
+.epiphany p,.preset-board .preset-cuts,.preset-board .preset-help,.preset-board .preset-verification{color:#e3d3eb;margin:0;font-size:.7rem;line-height:1.33}
+.preset-board .preset-cuts{margin:.42rem 0;color:#f6def4}
+.preset-copy{display:flex;gap:.34rem;align-items:center}
+.preset-copy input{width:100%;min-width:0;height:36px;background:#171523;color:#d9c4e1;font: .7rem ui-monospace,monospace;border:1px solid #8c6496;border-radius:.35rem;padding:.35rem .45rem}
+.preset-copy button{white-space:nowrap;min-height:36px;padding:.32rem .56rem;border:1px solid #fbcee6;border-radius:.35rem;background:#f3b3da;color:#321831;font-size:.76rem;font-weight:750;cursor:pointer}
+.preset-copy button:hover{background:#ffd1ee}.preset-copy button:focus-visible,.preset-copy input:focus-visible{outline:2px solid #ffdbf2;outline-offset:2px}
+.preset-board .preset-help{margin:.36rem 0 .18rem}
+.preset-verification a{color:#f5cce7;text-decoration:underline;text-underline-offset:.18em}
+.preset-verification output{margin-left:.2rem;color:#fff}
+@media(max-width:760px){.epiphany-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:550px){.preset-board{padding:.55rem}.epiphany-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.28rem}.epiphany{min-height:0;padding:.32rem;display:grid;grid-template-columns:1fr 28px;align-items:center;gap:.04rem .17rem}.epiphany-meta{grid-column:1/-1}.epiphany svg{grid-column:2;grid-row:2;width:29px;height:29px}.epiphany>div:last-child{grid-row:2;grid-column:1}.epiphany.vow{grid-column:1/-1}.epiphany h3{font-size:.73rem}.epiphany p{font-size:.65rem}.preset-head{margin-bottom:.33rem}.preset-copy input,.preset-copy button{height:34px;min-height:34px}}
+</style>

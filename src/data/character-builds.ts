@@ -3,6 +3,7 @@ export type CharacterBuild = {
   reviewed:string; confidence:string; note:string;
   portrait:{src:string;alt:string;width:number;height:number;credit:string;source:string;officialReference:string};
   rows:{label:string;value:string;detail?:string}[];
+  uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]}[];
   sources:{label:string;url:string}[];
 };
 
@@ -22,6 +23,17 @@ export const epicBuilds:CharacterBuild[] = [{
     {label:"Gear",value:"Speed + Health",detail:"Speed boots · HP%/DEF% neck · HP% or Effectiveness ring."},
     {label:"Stats",value:"Speed and bulk, no crit",detail:"20,200+ HP showed up in early RTA builds; not a minimum."},
     {label:"Artifact",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},
+  ],
+  uses:[
+    {mode:"Guild War offense",names:["Nil + Lisette + Bunny Girl Mafia Yufine","Nil + Lisette + Setsuka"],
+      reason:"Two showcased trios. Start with Yufine for protection; she and Lisette scale with HP.",
+      source:[{label:"Yufine match",url:"https://www.youtube.com/watch?v=Vo-3VM3GJPQ&t=140s"},{label:"Setsuka match",url:"https://www.youtube.com/watch?v=Vo-3VM3GJPQ&t=1080s"}]},
+    {mode:"RTA · situational late pick",names:["Nil + Shepherd of the Dark Diene + Bunny Girl Mafia Yufine"],
+      reason:"Core from a recorded win. Flex to the matchup; don’t blind pick Nil.",
+      source:[{label:"Recorded draft",url:"https://www.youtube.com/watch?v=ni8VHovUyOY&t=1490s"},{label:"Early RTA results",url:"https://www.epic7rtastats.com/heroes/c1189"}]},
+    {mode:"Hunt · skip for farming",names:[],
+      reason:"Mist and S1 Venom target Heroes. No verified Hunt farm; keep your usual team.",
+      source:[{label:"Skill text",url:"https://epic7tools.dev/heroes/nil/"}]},
   ],
   sources:[
     {label:"Official kit",url:"https://www.youtube.com/watch?v=AQveoHJNWR0"},
@@ -43,7 +55,6 @@ export const chaosBuilds:CharacterBuild[] = [{
     officialReference:"https://www.youtube.com/watch?v=hvM62iSbvQI",
   },
   rows:[
-    {label:"Deck",value:"Charge → Bouquet → VOW → LUV",detail:"Pursuit on Charge; Anticipation on Bouquet and Wildflower."},
     {label:"Fragments",value:"4 Veiled Radiance + 2 Executioner’s Tool",detail:"4: Crit · 5: Justice DMG or ATK% · 6: ATK%."},
     {label:"Partner",value:"Edelyn / Carroty",detail:"Try Blazebell + Orlea alongside Dahlia."},
     {label:"Farm first",value:"Celestial Bulwark",detail:"Condensed Radiance, Crown of Corruption, Overloaded Power Engine."},

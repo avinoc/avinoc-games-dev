@@ -35,3 +35,34 @@ test("character cards use the site hero and panels with all build content visibl
   assert.match(card,/portrait=\{build\.portrait\}/);
   assert.doesNotMatch(card,/assets\/(home|chaoszero)\//,"A character card must not fall back to unrelated game art");
 });
+
+test("the Dahlia preset shows exact variants and copyable code without adding a text wall",async ()=>{
+  const {dahliaPreset:deck}=await import("../src/data/dahlia-preset.ts");
+  assert.match(deck.code,/^[\w-]{30,180}$/u);
+  assert.equal(deck.picks.reduce((n,pick)=>n+pick.qty,0),7);
+  assert.equal(deck.points,60);
+  assert.equal(deck.picks.find(pick=>pick.name==="Promise VOW")?.qty,3);
+  assert.equal(deck.points,20*deck.removed.length);
+  for(const [name,variant] of [["Blooming Charge","Epiphany 3"],["Blast Bouquet","Epiphany 2"],["Bloom Booster","Epiphany 1"],["Wildflower","Epiphany 5"]]){
+    assert.equal(deck.picks.find(pick=>pick.name===name)?.variant,variant);
+  }
+  assert.ok(words(deck.picks.map(p=>p.cue).join(" "))<=38);
+  const rendered=readFileSync(new URL("../src/components/chaoszero/DahliaDeck.astro",import.meta.url),"utf8");
+  assert.doesNotMatch(rendered,/<details\b|\shidden(?:=|\s|>)/);
+  assert.match(rendered,/Copy deck code/);
+  assert.match(rendered,/Preset only, not Save Data or gear/);
+});
+
+test("Nil mode notes stay compact and distinguish examples from farm advice",()=>{
+  const nil=epicBuilds.find(card=>card.slug==="nil");
+  assert.equal(nil.uses.length,3);
+  const [gw,rta,hunt]=nil.uses;
+  assert.equal(gw.names.length,2);
+  assert.ok(rta.names.length>0);
+  assert.equal(hunt.names.length,0);
+  assert.match(hunt.reason,/No verified Hunt farm/);
+  for(const use of nil.uses){
+    assert.ok(words([use.mode,use.reason,...use.names].join(" "))<=32);
+    assert.ok(use.source.length&&use.source.every(s=>s.url.startsWith("https://")));
+  }
+});
