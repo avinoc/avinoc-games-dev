@@ -1,5 +1,7 @@
 import { cleanName, validName } from "./osrs-hiscores.mjs";
 
+import { skills } from "./osrs-plan.mjs";
+
 export const MAX_QUEST_FILE = 512 * 1024;
 export const characterKey = name => cleanName(name ?? "").toLowerCase();
 export function questKey(name) {
@@ -30,7 +32,11 @@ export function readQuestExport(raw, activeName) {
     rows.push({id:entry.id,name:entry.name,state:entry.state});
     if (entry.state==="FINISHED") finished.add(questKey(entry.name));
   }
-  return {name, rows, finished:[...finished], reportedCount:data.quests.entries.filter(x=>x.state==="FINISHED").length,
+  const skillXP=Object.fromEntries(skills.flatMap(skill=>{
+    const xp=data.skillXP?.[skill];
+    return Number.isInteger(xp)&&xp>=0&&xp<=200000000?[[skill,xp]]:[];
+  }));
+  return {name, rows, skillXP, finished:[...finished], reportedCount:data.quests.entries.filter(x=>x.state==="FINISHED").length,
     recorded:typeof data.timestampIso==="string" && Number.isFinite(Date.parse(data.timestampIso)) ? new Date(data.timestampIso).toISOString() : null, ignored:[]};
 }
 

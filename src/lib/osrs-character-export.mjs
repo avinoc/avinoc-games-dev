@@ -1,4 +1,5 @@
 import {cleanName,validName} from "./osrs-hiscores.mjs";
+import { skills } from "./osrs-plan.mjs";
 export const EXPORT_LIMIT=512*1024;
 const tiers=["easy","medium","hard","elite","master","grandmaster"];
 const label=s=>typeof s==="string"&&s.trim().length>0&&s.length<=160;
@@ -17,7 +18,11 @@ export function pairQuestExport(quests, identity){
   if(!localExport(quests)||!Array.isArray(quests.quests)) throw Error("Select quests.json from Character Export.");
   if(!localExport(identity)||typeof identity.account_name!=="string"||!validName(cleanName(identity.account_name))||!identity.stats) throw Error("Select character.json from the same Character Export folder.");
   if(quests.session_id!==identity.session_id) throw Error("These exports are from different RuneLite sessions. Use Sync Available, then choose both files from the same character folder.");
-  return {schemaVersion:"1.0.0",rsn:identity.account_name,timestampIso:quests.exported_at,
+  const skillXP=Object.fromEntries(skills.flatMap(skill=>{
+    const xp=(identity.stats[skill]??(skill==="Runecraft"?identity.stats.Runecrafting:null))?.experience;
+    return Number.isInteger(xp)&&xp>=0&&xp<=200000000?[[skill,xp]]:[];
+  }));
+  return {schemaVersion:"1.0.0",rsn:identity.account_name,timestampIso:quests.exported_at,skillXP,
     quests:{entries:quests.quests.map(row=>({...row,id:id(row?.id)?String(row.id):null}))}};
 }
 export function readCombatExport(data){

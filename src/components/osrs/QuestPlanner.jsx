@@ -5,14 +5,16 @@ import { pairQuestExport, readLocalFile } from "../../lib/osrs-character-export.
 import ExportPaths from "./ExportPaths.jsx";
 import QuestJournal from "./QuestJournal.jsx";
 import FossilIslandPrep from "./FossilIslandPrep.jsx";
+import { remainingQuestStops } from "../../lib/osrs-route-progress.mjs";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
 import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
 
 const key = "avinoc-osrs-plan-v1";
-const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null, lastCharacter: "", museumKudos: "" };
+const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null, lastCharacter: "", museumKudos: "", routeProfiles: {}, completedByCharacter: {} };
 const fmt = new Intl.NumberFormat("en-US");
 const comma = n => fmt.format(n);
+const fromProfile = (table, key) => table && Object.hasOwn(table,key) ? table[key] : undefined;
 const example = { ...initial, selected:["client","tower","bone"], completed:["druid"], entries:{ Construction:"100", Agility:"1154", Herblore:"1154", Thieving:"4000", Mining:"2500", Crafting:"0" } };
 
 function gameXP(entries, mode) {
@@ -84,7 +86,6 @@ export default function QuestPlanner() {
     set(m=>({...m,account:"iron",accountOverride:true,strategy:"as-needed",selected:[...ids.filter(id=>!completed.includes(id)),...m.selected.filter(id=>!ids.includes(id))]}));
     setFilter("");
   }
-  function pack(id) { set(m=>({...m,packed:{...m.packed,[id]:!m.packed[id]}})); }
   const dateText=model.imported?.recorded && Number.isFinite(Date.parse(model.imported.recorded))
     ? new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(new Date(model.imported.recorded))+" UTC"
     : null;
@@ -94,7 +95,18 @@ export default function QuestPlanner() {
   const skillIdentity=model.imported?.identity ?? (model.imported?.name!=="Character" ? model.imported?.name : null);
   const activeQuestImport=model.questImport && (!skillIdentity || characterKey(model.questImport.name)===characterKey(skillIdentity)) ? model.questImport : null;
   const synced=new Set(importedQuestIds(activeQuestImport,quests));
-  const completed=[...new Set([...model.completed,...synced])];
+  const routeCharacter=characterKey(activeQuestImport?.name||skillIdentity)||"";
+  const manualCompleted=routeCharacter?(fromProfile(model.completedByCharacter,routeCharacter)??[]):model.completed;
+  const completed=[...new Set([...manualCompleted,...synced])];
+  const routeProfile=fromProfile(model.routeProfiles,routeCharacter)??(routeCharacter
+    ? {checks:{}, packed:{}, kudos:""}
+    : {checks:{},packed:model.packed,kudos:model.museumKudos});
+  function updateRoute(updater) {
+    set(m=>({...m,routeProfiles:{...m.routeProfiles,[routeCharacter]:updater(fromProfile(m.routeProfiles,routeCharacter)??routeProfile)}}));
+  }
+  function pack(id) {updateRoute(p=>({...p,packed:{...p.packed,[id]:!p.packed[id]}}));}
+  const gauntlets=remainingQuestStops(["knight","giants","crest"],quests,completed);
+
   const visibleQuests=quests.filter(q=>q.name.toLowerCase().includes(filter.trim().toLowerCase()) && (!hideDone||!completed.includes(q.id)));
   async function importQuests(e) {
     const files=[...e.currentTarget.files];
@@ -135,8 +147,14 @@ export default function QuestPlanner() {
   const construction = result.rows.find(r=>r.skill==="Construction");
   const queued = new Set(result.ordered.map(q=>q.id));
   function choose(id, status) {
-    set(m=>({...m, questImport:activeQuestImport && synced.has(id) && status!=="done" ?
-      {...m.questImport,ignored:[...(m.questImport.ignored??[]),id]} : m.questImport, selected:[...m.selected.filter(x=>x!==id),...(status==="plan"?[id]:[])], completed:[...m.completed.filter(x=>x!==id),...(status==="done"?[id]:[])]}));
+    set(m=>{
+      const prior=routeCharacter?(fromProfile(m.completedByCharacter,routeCharacter)??[]):m.completed;
+      const chosen=[...prior.filter(x=>x!==id),...(status==="done"?[id]:[])];
+      return {...m, questImport:activeQuestImport && synced.has(id) && status!=="done" ?
+        {...m.questImport,ignored:[...(m.questImport.ignored??[]),id]} : m.questImport,
+        selected:[...m.selected.filter(x=>x!==id),...(status==="plan"?[id]:[])],
+        ...(routeCharacter?{completedByCharacter:{...m.completedByCharacter,[routeCharacter]:chosen}}:{completed:chosen})};
+    });
   }
   function editSkill(s, value) {
     const max = model.mode==="level" ? 99 : 200000000;
@@ -229,10 +247,16 @@ export default function QuestPlanner() {
     {model.account==="iron"&&<section className="qp-routes" aria-label="Ironman route packs">
       <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
       <div className="qp-route-actions">
-        <button type="button" onClick={()=>loadRoute(["knight","giants","crest"])}>Chaos gauntlets <small>Knight’s Sword → Foundry → Family Crest</small></button>
+        {completed.includes("crest")?<p className="qp-muted">Family Crest is complete. Chaos gauntlets prep is skipped.</p>:
+          <button type="button" onClick={()=>loadRoute(gauntlets.map(q=>q.id))}>Chaos gauntlets <small>{gauntlets.map(q=>q.name).join(" → ")}</small></button>}
         {!completed.includes("bone")&&<a className="qp-route-link" href="#qp-fossil" onClick={()=>{const route=document.getElementById("qp-fossil");if(route instanceof HTMLDetailsElement) route.open=true;}}>Fossil Island <small>Pickup route, prerequisites &amp; kudos</small></a>}
       </div>
-      <FossilIslandPrep completed={completed} xp={activeQuestImport && !skillIdentity ? {} : xp} packed={model.packed} onPack={pack} onLoad={()=>loadRoute(["bone"])} kudos={model.museumKudos} onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))change("museumKudos",v);}} />
+      <FossilIslandPrep completed={completed} quests={quests} snapshot={activeQuestImport}
+        xp={{...activeQuestImport?.skillXP,...(activeQuestImport && !skillIdentity ? {} : xp)}} packed={routeProfile.packed}
+        onPack={pack}
+        onLoad={()=>loadRoute(["bone"])} kudos={routeProfile.kudos}
+        onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))updateRoute(p=>({...p,kudos:v}));}}
+        checks={routeProfile.checks} onCheck={id=>updateRoute(p=>({...p,checks:{...p.checks,[id]:!p.checks[id]}}))} />
     </section>}
     <div className="qp-columns">
       <section className="qp-panel" aria-labelledby="qp-quests">
@@ -277,7 +301,7 @@ export default function QuestPlanner() {
         <small className="qp-muted">Uses your input, not a live market quote.</small>
       </section>
     </div>
-    <QuestSupplies ordered={result.ordered} mode={model.account} packed={model.packed} onPack={pack} />
+    <QuestSupplies ordered={result.ordered} mode={model.account} packed={routeProfile.packed} onPack={pack} />
     <section className="qp-panel qp-result" aria-labelledby="qp-plan">
       <p className="qp-kicker">03 / TRAINING PLAN</p><h2 id="qp-plan">{model.strategy==="first"?"Train first, quest second":"Quest-by-quest training route"}</h2>
       <p className="qp-muted">Targets are base levels without boosts. {model.strategy==="first"?"Rewards never reduce the XP you need before the quest run.":"Earlier quest rewards count toward later level requirements."} Prerequisites in the catalog are added unless marked completed.</p>
@@ -298,3 +322,4 @@ export default function QuestPlanner() {
     </section>
   </div>;
 }
+
