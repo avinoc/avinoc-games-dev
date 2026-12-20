@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import catalog from "../../data/osrs-quests.json";
+import { MAX_QUEST_FILE, characterKey, importedQuestIds, readQuestExport } from "../../lib/osrs-quest-import.mjs";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
 import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
 
 const key = "avinoc-osrs-plan-v1";
-const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null };
+const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null };
 const fmt = new Intl.NumberFormat("en-US");
 const comma = n => fmt.format(n);
 const example = { ...initial, selected:["client","tower","bone"], completed:["druid"], entries:{ Construction:"100", Agility:"1154", Herblore:"1154", Thieving:"4000", Mining:"2500", Crafting:"0" } };
@@ -21,6 +22,9 @@ export default function QuestPlanner() {
   const [storageOk, setStorageOk] = useState(true);
   const [character, setCharacter] = useState("");
   const [officialText, setOfficialText] = useState("");
+  const [questNotice, setQuestNotice] = useState("");
+  const [questPending, setQuestPending] = useState(false);
+  const [hideDone, setHideDone] = useState(false);
   const [lookup, setLookup] = useState({pending:false,message:""});
   useEffect(() => {
     try {
@@ -33,8 +37,12 @@ export default function QuestPlanner() {
     if (!ready) return;
     try { localStorage.setItem(key, JSON.stringify(model)); } catch { setStorageOk(false); }
   }, [ready, model]);
-  function applyImport(data) {
-    set(m=>({...m, mode:"xp", entries:data.entries, imported:data.imported,
+  function applyImport(data, nameHint) {
+    const knownName=data.imported.name==="Character" ? nameHint : data.imported.name;
+    if (knownName) setCharacter(knownName);
+    setQuestNotice("");
+
+    set(m=>({...m, mode:"xp", entries:data.entries, imported:{...data.imported, name:knownName||"Character", identity:knownName||null},
       account:m.accountOverride ? m.account : (data.suggested ?? m.account),
       strategy: !m.accountOverride && data.suggested && m.account!==data.suggested ? (data.suggested==="iron"?"as-needed":"first") : m.strategy }));
   }
@@ -45,7 +53,7 @@ export default function QuestPlanner() {
     try {
       const result = await lookupPlayer(character);
       applyImport(result);
-      setLookup({pending:false,message:"Skill XP imported. Your quest selections are unchanged."});
+      setLookup({pending:false,message:"Skill XP imported. Hiscores do not include quest progress."});
     } catch (err) {
       setLookup({pending:false,message:err.name==="TypeError"||err.name==="TimeoutError" ?
         "Could not reach the lookup service. Use Jagex import below or enter XP manually." : err.message, error:true});
@@ -55,7 +63,7 @@ export default function QuestPlanner() {
     try {
       if (officialText.length>500000) throw new Error("That response is too large. Paste only the Hiscores JSON.");
       const data=parseOfficial(JSON.parse(officialText));
-      applyImport(data); setOfficialText(""); setLookup({pending:false,message:"Official Hiscores XP imported. Set the account mode if needed."});
+      applyImport(data, validName(cleanName(character))?cleanName(character):null); setOfficialText(""); setLookup({pending:false,message:"Official Hiscores XP imported. Set the account mode if needed."});
     } catch (err) {
       setLookup({pending:false,message:err instanceof SyntaxError?"That isn’t valid JSON. Open the official URL and copy the entire response.":err.message,error:true});
     }
@@ -64,7 +72,7 @@ export default function QuestPlanner() {
     set(m=>({...m, accountOverride:true, account:m.account==="main"?"iron":"main",strategy:m.account==="main"?"as-needed":"first" }));
   }
   function loadRoute(ids) {
-    set(m=>({...m,account:"iron",accountOverride:true,strategy:"as-needed",selected:[...ids.filter(id=>!m.completed.includes(id)),...m.selected.filter(id=>!ids.includes(id))]}));
+    set(m=>({...m,account:"iron",accountOverride:true,strategy:"as-needed",selected:[...ids.filter(id=>!completed.includes(id)),...m.selected.filter(id=>!ids.includes(id))]}));
     setFilter("");
   }
   function pack(id) { set(m=>({...m,packed:{...m.packed,[id]:!m.packed[id]}})); }
@@ -74,15 +82,38 @@ export default function QuestPlanner() {
   const cleaned=cleanName(character);
   const change = (field,value) => set(m => ({...m, [field]:value}));
   const quests = [...catalog.quests, ...model.custom];
+  const skillIdentity=model.imported?.identity ?? (model.imported?.name!=="Character" ? model.imported?.name : null);
+  const activeQuestImport=model.questImport && (!skillIdentity || characterKey(model.questImport.name)===characterKey(skillIdentity)) ? model.questImport : null;
+  const synced=new Set(importedQuestIds(activeQuestImport,quests));
+  const completed=[...new Set([...model.completed,...synced])];
+  const visibleQuests=quests.filter(q=>q.name.toLowerCase().includes(filter.trim().toLowerCase()) && (!hideDone||!completed.includes(q.id)));
+  async function importQuests(e) {
+    const file=e.currentTarget.files?.[0];
+    e.currentTarget.value="";
+    if (!file) return;
+    setQuestPending(true);
+    try {
+      if (file.size>MAX_QUEST_FILE) throw new Error("That file is too large. Choose the Quest State Exporter JSON.");
+      const snapshot=readQuestExport(await file.text(),skillIdentity);
+      set(m=>{
+        const currentName=m.imported?.identity ?? (m.imported?.name!=="Character" ? m.imported?.name : null);
+        return currentName && characterKey(currentName)!==characterKey(snapshot.name) ? m : {...m,questImport:snapshot};
+      });
+      if (!skillIdentity) setCharacter(snapshot.name);
+      setQuestNotice("");
+    } catch (err) { setQuestNotice(err.message || "Could not read the file."); }
+    finally { setQuestPending(false); }
+  }
   const xp = gameXP(model.entries,model.mode);
   const lampSkill=resolveLampSkill(model.account,model.preferred);
-  const result = plan(quests, model.selected, model.completed, xp, lampSkill, model.strategy);
+  const result = plan(quests, model.selected, completed, xp, lampSkill, model.strategy);
   const needed = new Set([lampSkill,...result.rows.map(r=>r.skill)]);
   const relevant = skills.filter(s=>needed.has(s));
   const construction = result.rows.find(r=>r.skill==="Construction");
   const queued = new Set(result.ordered.map(q=>q.id));
   function choose(id, status) {
-    set(m=>({...m, selected:[...m.selected.filter(x=>x!==id),...(status==="plan"?[id]:[])], completed:[...m.completed.filter(x=>x!==id),...(status==="done"?[id]:[])]}));
+    set(m=>({...m, questImport:activeQuestImport && synced.has(id) && status!=="done" ?
+      {...m.questImport,ignored:[...(m.questImport.ignored??[]),id]} : m.questImport, selected:[...m.selected.filter(x=>x!==id),...(status==="plan"?[id]:[])], completed:[...m.completed.filter(x=>x!==id),...(status==="done"?[id]:[])]}));
   }
   function editSkill(s, value) {
     const max = model.mode==="level" ? 99 : 200000000;
@@ -128,12 +159,12 @@ export default function QuestPlanner() {
   return <div className="qp">
     <section className="qp-import" aria-labelledby="qp-load">
       <div className="qp-import-info">
-        <p className="qp-kicker">CHARACTER SETUP</p><h2 id="qp-load">Start with your character</h2>
+        <p className="qp-kicker">01 / CHARACTER SETUP</p><h2 id="qp-load">Start with your character</h2>
         <p>Load XP by RuneScape name, or enter stats yourself. No game login required.</p>
       </div>
       <form onSubmit={importPlayer} className="qp-lookup">
         <label className="qp-field">RuneScape character name<input name="character" value={character} onChange={e=>setCharacter(e.target.value)} minLength={1} maxLength={12} autoComplete="off" placeholder="Enter character name" required /></label>
-        <button className="qp-lookup-submit" type="submit" disabled={lookup.pending}>{lookup.pending?"Loading…":"Load skills →"}</button>
+        <button className="qp-lookup-submit" type="submit" disabled={lookup.pending||questPending}>{lookup.pending?"Loading…":"Load skills →"}</button>
       </form>
       <div className="qp-import-meta">
         <fieldset><legend>Account playstyle</legend>
@@ -151,13 +182,26 @@ export default function QuestPlanner() {
         {validName(cleaned)&&<p><a href={officialUrl(cleaned)} target="_blank" rel="noopener noreferrer">Open Jagex Hiscores JSON for {cleaned} ↗</a></p>}
         {!validName(cleaned)&&<p>Enter a valid character name above to show the official link.</p>}
         <label className="qp-field">Official Hiscores JSON<textarea value={officialText} onChange={e=>setOfficialText(e.target.value)} maxLength={500000} rows={3} /></label>
-        <button type="button" onClick={pasteOfficial} disabled={lookup.pending||!officialText.trim()}>Import official XP</button>
+        <button type="button" onClick={pasteOfficial} disabled={lookup.pending||questPending||!officialText.trim()}>Import official XP</button>
       </details>
+      <div className="qp-quest-import">
+        <div><h3>Import completed quests</h3>
+          <p>Hiscores only provide skills. Install <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/quest-state-exporter">Quest State Exporter</a> from RuneLite’s Plugin Hub, log in, then choose your character’s JSON from <code>.runelite/quest-state-exporter</code>. The file stays in your browser.</p>
+        </div>
+        <label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" onChange={importQuests} disabled={lookup.pending||questPending}/></label>
+        <div aria-live="polite">
+          {activeQuestImport && <p><strong>{activeQuestImport.name}</strong> · {synced.size} matches in this planner · {activeQuestImport.reportedCount} completed in export{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""} <button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></p>}
+          {model.questImport&&!activeQuestImport && <p>Showing a different character. {model.questImport.name}’s imported completions are not applied.</p>}
+          {questPending&&<p>Reading quest export…</p>}
+          {questNotice&&<p className="qp-warning">{questNotice}</p>}
+        </div>
+      </div>
     </section>
+    <nav className="qp-jump" aria-label="Planner sections"><a href="#qp-load"><b>01</b> Character</a><a href="#qp-quests"><b>02</b> Quest queue</a><a href="#qp-plan"><b>03</b> Training plan</a></nav>
     <div className="qp-bar">
       <p>{storageOk?"Your quest queue stays in this browser. Lookup sends only the name to the data source.":"Browser storage is unavailable. This plan will not be saved."}</p>
-      <div><button type="button" onClick={()=>{set({...example, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setLookup({pending:false,message:""});}} disabled={lookup.pending}>Load example</button>{" "}
-      <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setLookup({pending:false,message:""});}}} disabled={lookup.pending}>Clear plan</button></div>
+      <div><button type="button" onClick={()=>{set({...example, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}} disabled={lookup.pending||questPending}>Load example</button>{" "}
+      <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan and quest import?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}}} disabled={lookup.pending||questPending}>Clear plan</button></div>
     </div>
     <section className="qp-routes">
       <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
@@ -168,18 +212,20 @@ export default function QuestPlanner() {
     </section>
     <div className="qp-columns">
       <section className="qp-panel" aria-labelledby="qp-quests">
-        <p className="qp-kicker">01 / QUEST QUEUE</p><h2 id="qp-quests">Pick your quests</h2>
+        <p className="qp-kicker">02 / QUEST QUEUE</p><h2 id="qp-quests">Pick your quests</h2>
         <label className="qp-field">Find a quest<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="e.g. Tower of Life" /></label>
+        <div className="qp-queue-tools"><span>{completed.length} completed · {result.ordered.length} in plan</span><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
         <ul className="qp-list">
-          {quests.filter(q=>q.name.toLowerCase().includes(filter.trim().toLowerCase())).map(q=><li key={q.id}>
+          {visibleQuests.map(q=><li key={q.id} data-status={completed.includes(q.id)?"done":queued.has(q.id)?"plan":"skip"}>
             <span>{q.source ? <a href={q.source}>{q.name}</a> : q.name}
+            {synced.has(q.id)&&<small>Completed in RuneLite</small>}
             {queued.has(q.id)&&!model.selected.includes(q.id)&&<small>Required by a planned quest</small>}
             {q.id.startsWith("custom-")&&<button type="button" aria-label={"Remove custom quest "+q.name} onClick={()=>removeCustom(q.id)}>Remove</button>}</span>
-            <select aria-label={q.name+" status"} value={model.completed.includes(q.id)?"done":model.selected.includes(q.id)?"plan":"skip"} onChange={e=>choose(q.id,e.target.value)}>
+            <select aria-label={q.name+" status"} value={completed.includes(q.id)?"done":model.selected.includes(q.id)?"plan":"skip"} onChange={e=>choose(q.id,e.target.value)}>
               <option value="skip">Not selected</option><option value="plan">Plan</option><option value="done">Completed</option>
             </select>
           </li>)}
-          {quests.every(q=>!q.name.toLowerCase().includes(filter.trim().toLowerCase()))&&<li>No matching quests.</li>}
+          {visibleQuests.length===0&&<li>No matching quests.</li>}
         </ul>
         <details className="qp-custom"><summary>Add a quest outside the starter catalog</summary>
           <form onSubmit={addCustom}>
@@ -192,7 +238,7 @@ export default function QuestPlanner() {
         </details>
       </section>
       <section className="qp-panel" aria-labelledby="qp-skills">
-        <p className="qp-kicker">02 / CURRENT STATS</p><h2 id="qp-skills">Enter your skills</h2>
+        <p className="qp-kicker">SKILL XP</p><h2 id="qp-skills">Enter your skills</h2>
         <div className="qp-settings">
           <label className="qp-field">Enter as<select value={model.mode} onChange={e=>switchMode(e.target.value)}><option value="xp">Exact XP</option><option value="level">Base level</option></select></label>
           <label className="qp-field">Preferred lamp skill<select value={model.preferred} onChange={e=>change("preferred",e.target.value)}><option value="auto">Automatic · {defaultLampSkill(model.account)}</option>{skills.map(s=><option key={s}>{s}</option>)}</select></label>
@@ -206,7 +252,7 @@ export default function QuestPlanner() {
     </div>
     <QuestSupplies ordered={result.ordered} mode={model.account} packed={model.packed} onPack={pack} />
     <section className="qp-panel qp-result" aria-labelledby="qp-plan">
-      <p className="qp-kicker">03 / YOUR PLAN</p><h2 id="qp-plan">{model.strategy==="first"?"Train first, quest second":"Quest-by-quest training route"}</h2>
+      <p className="qp-kicker">03 / TRAINING PLAN</p><h2 id="qp-plan">{model.strategy==="first"?"Train first, quest second":"Quest-by-quest training route"}</h2>
       <p className="qp-muted">Targets are base levels without boosts. {model.strategy==="first"?"Rewards never reduce the XP you need before the quest run.":"Earlier quest rewards count toward later level requirements."} Prerequisites in the catalog are added unless marked completed.</p>
       {result.ordered.length===0 ? <p role="status">Select a quest to calculate your plan.</p> : <>
         <div className="qp-summary" aria-live="polite"><strong>{result.ordered.length} planned quests</strong><span>{result.rows.filter(r=>r.train>0).length} skill targets need training</span><span>{comma(result.rows.reduce((a,r)=>a+r.lamp,0))} assigned lamp XP</span></div>

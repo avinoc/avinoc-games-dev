@@ -1,0 +1,45 @@
+---
+import AtlasHero from "../../components/shared/AtlasHero.astro";
+import HubLayout from "../../layouts/HubLayout.astro";
+import { toolGroups } from "../../data/tool-directory";
+const base=import.meta.env.BASE_URL;
+---
+<HubLayout title="Game Tools & Guides | Project Avinoc" description="Browse live game tools and the Project Avinoc archive by game.">
+  <AtlasHero eyebrow="PROJECT AVINOC / DIRECTORY" title="The tools hub" summary="Start with the game you’re playing. Each section lists the tools and guides you can use now." art="assets/home/workbench-key-art.webp">
+    <a href={`${base}search/`}>Search guides &amp; tools <span aria-hidden="true">↗</span></a>
+  </AtlasHero>
+  <div class="container directory">
+    <nav aria-label="Jump to a game">
+      {toolGroups.map(g=><a href={`#directory-${g.id}`}>{g.name}</a>)}
+    </nav>
+    <div class="directory-grid">
+      {toolGroups.map(g=>
+        <section id={`directory-${g.id}`} class:list={["tool-group",g.id]} aria-labelledby={`title-${g.id}`}>
+          <header style={`--group-art:url('${base}${g.art}')`}>
+            <span>{g.label}</span><h2 id={`title-${g.id}`}>{g.name}</h2>
+          </header>
+          <ul>{g.tools.map(tool=><li><a href={`${base}${tool.href}`}><span><strong>{tool.name}</strong><small>{tool.summary}</small></span><b aria-hidden="true">→</b></a></li>)}</ul>
+        </section>
+      )}
+    </div>
+  </div>
+</HubLayout>
+<style>
+.directory{max-width:1190px;padding-bottom:3rem}
+.directory nav{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1.05rem}
+.directory nav a{font-size:.83rem;font-weight:700;color:var(--ink);border:1px solid var(--line);background:var(--surface-2);padding:.55rem .7rem;border-radius:2rem}
+.directory nav a:hover{border-color:var(--accent)}
+.directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
+.tool-group{--tint:#70b9d8;--chip:#b7ebff;border:1px solid color-mix(in srgb,var(--tint) 55%,var(--line));border-radius:.8rem;overflow:hidden;background:var(--surface-1);scroll-margin-top:8rem;box-shadow:0 12px 28px #0002}
+.tool-group.osrs{--tint:#b7945d;--chip:#ffe0a6}.tool-group.epic{--tint:#af8dd7;--chip:#efd8ff}.tool-group.chaos{--tint:#b46393;--chip:#ffc5e5}.tool-group.savior{--tint:#ceae6f;--chip:#ffe9bc}
+.tool-group header{min-height:8.5rem;display:flex;flex-direction:column;justify-content:end;padding:1.1rem;background:linear-gradient(90deg,#101624e8,#0d142044 90%),linear-gradient(0deg,#0e1524d9,transparent 95%),var(--group-art) center 40%/cover no-repeat;border-bottom:1px solid color-mix(in srgb,var(--tint) 40%,transparent)}
+.tool-group.chaos header{background-position:center,center,right 15%;background-size:auto,auto,auto 180%;background-color:#452044}
+.tool-group header span{color:var(--chip);text-transform:uppercase;font-size:.72rem;font-weight:750;letter-spacing:.12em}
+.tool-group h2{color:#fff6f0;margin:.15rem 0 0;font:700 clamp(1.45rem,3vw,2.1rem)/1 "Space Grotesk",sans-serif}
+.tool-group ul{list-style:none;margin:0;padding:.25rem .6rem}
+.tool-group li+li{border-top:1px solid var(--line)}
+.tool-group li a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem .45rem;color:var(--ink)}
+.tool-group li a:hover{background:var(--surface-2)}
+.tool-group strong,.tool-group small{display:block}.tool-group small{color:var(--text-soft);margin-top:.2rem}.tool-group b{color:var(--accent-strong)}
+@media(max-width:640px){.directory-grid{grid-template-columns:1fr}.tool-group header{min-height:7rem}}
+</style>

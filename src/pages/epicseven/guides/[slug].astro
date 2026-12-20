@@ -1,6 +1,6 @@
 ---
 import GameLayout from "../../../layouts/GameLayout.astro";
-import Hero from "../../../components/starsavior/Hero.astro";
+import AtlasHero from "../../../components/shared/AtlasHero.astro";
 import CitationBanner from "../../../components/starsavior/CitationBanner.astro";
 import DraftBadge from "../../../components/shared/DraftBadge.astro";
 import { guides } from "../../../data/epicseven/content";
@@ -28,7 +28,7 @@ const relatedBuilds = getRelatedBuildsForGuide(guide.slug);
   description={guide.summary}
   game="epicseven"
 >
-  <Hero
+  <AtlasHero tone="epic" eyebrow="EPIC SEVEN / FIELD GUIDE" art="assets/home/epicseven-key-art.webp"
     title={guide.title}
     summary={guide.summary}
   />

@@ -1,4 +1,5 @@
 ---
+import AtlasHero from "../../components/shared/AtlasHero.astro";
 import HubLayout from "../../layouts/HubLayout.astro";
 ---
 
@@ -6,21 +7,10 @@ import HubLayout from "../../layouts/HubLayout.astro";
   title="About | Project Avinoc"
   description="About the Project Avinoc site."
 >
-  <section class="hero">
-    <div class="container">
-      <div class="hero-wrap">
-        <p class="eyebrow">About</p>
-        <h1>About Project Avinoc</h1>
-        <p>
-          This site is a personal project that consolidates tools and resources for the games I play
-          into a single, clean web experience.
-        </p>
-      </div>
-    </div>
-  </section>
+  <AtlasHero eyebrow="PROJECT AVINOC / ABOUT" title="About Project Avinoc" summary="A personal collection of practical tools and sourced guides for the games I play." art="assets/home/workbench-key-art.webp" />
 
   <section class="container stack" style="max-width: 42rem;">
-    <div class="prose">
+    <div class="panel prose" style="padding: clamp(1rem, 4vw, 2rem);">
       <h2>How it works</h2>
       <p>
         Each game section is self-contained with its own guides, tools, and data. The site is built
@@ -30,9 +20,7 @@ import HubLayout from "../../layouts/HubLayout.astro";
 
       <h2>Source policy</h2>
       <p>
-        Star Savior content is adapted from Bullet's published strategy spreadsheet and explicitly
-        cites the original source. All content is committed as static files — no live spreadsheet
-        dependencies.
+        Tools link to the sources behind their data. Older references are marked as archived, and dates are shown where they affect what you need to do in game.
       </p>
 
       <h2>Tech stack</h2>

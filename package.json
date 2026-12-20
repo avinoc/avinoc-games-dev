@@ -11,7 +11,7 @@
     "check": "astro check",
     "new-game": "node ./scripts/new-game.mjs",
     "postbuild": "pagefind --site dist",
-    "test:osrs": "node --test tests/osrs-plan.test.mjs tests/osrs-hiscores.test.mjs",
+    "test:osrs": "node --test tests/osrs-*.test.mjs",
     "prebuild": "npm run test:osrs"
   },
   "dependencies": {

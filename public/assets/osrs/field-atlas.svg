@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 510">
+ <defs>
+  <linearGradient id="sea" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#20291f"/><stop offset="1" stop-color="#465a45"/></linearGradient>
+  <linearGradient id="land" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#cfaf69"/><stop offset=".55" stop-color="#b5955d"/><stop offset="1" stop-color="#716748"/></linearGradient>
+  <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M0 50V0h50" stroke="#e8cb87" opacity=".14" fill="none"/></pattern>
+  <pattern id="waves" width="54" height="41" patternUnits="userSpaceOnUse"><path d="m3 20q8-6 16 0m21 10q6-4 12 0" stroke="#d3c088" opacity=".28" fill="none" stroke-linecap="round"/></pattern>
+  <g id="fir"><path d="M0 0-7 11h3l-7 7h8l-2 5H5l-2-5h8l-7-7h3Z" fill="#384833" stroke="#3f4330" stroke-width=".7"/><path d="M0 3v21" stroke="#e6be72" opacity=".45"/></g>
+  <g id="peak"><path d="M-27 25 0-18 27 25Z" fill="#7b704c" stroke="#453e2a"/><path d="M-27 25 0-18l-2 20 12 23" fill="#9a8959"/><path d="M-7-7 0-18l9 14-5-2-4 4-2-5-5 3Z" fill="#edce91"/><path d="m-19 20 15-20m14 12 4 8" stroke="#51472e" opacity=".55"/></g>
+  <g id="marker"><circle r="11" fill="#302c22" stroke="#ffe2a0" stroke-width="2"/><circle r="3" fill="#ffe2a0"/></g>
+ </defs>
+ <path fill="url(#sea)" d="M0 0h850v510H0z"/><path fill="url(#waves)" d="M0 0h850v510H0z"/>
+ <path d="M172 0h609l-9 23 30 23-39 49 52 42-32 49-43 8-18 45-58 3-38 39-59-6-30-28-65 11-39 51-64 5-15 44-49 44-28-20-54 31-58-22-30-79-86-18-28-50 39-44-41-36 40-28-14-45 49-28 10-29 37-16Z" fill="url(#land)" stroke="#dfbd77" stroke-width="3"/>
+ <path d="M181 3h588l-9 23 28 23-35 49 49 41-26 40-45 6-18 44-53 4-36 39-51-4-32-29-71 12-44 51-65 4-17 44-41 39-27-20-56 31-51-19-30-82-88-16-22-41 38-43-42-37 41-29-14-44 45-25 11-29 38-17Z" fill="none" stroke="#5b553c" stroke-width="2"/>
+ <path d="m701 351 35-26 48 33-8 42-55 33-49-13-18-35Z" fill="#8b8052" stroke="#d6b270" stroke-width="2"/>
+ <path d="M0 0h850v510H0z" fill="url(#grid)"/>
+ <path d="M322 0q29 81 89 95t54 94q-13 47 30 63m-95-14q-12 50-63 54t-74 79" fill="none" stroke="#6b7052" stroke-width="5"/>
+ <path d="M322 0q29 81 89 95t54 94q-13 47 30 63m-95-14q-12 50-63 54t-74 79" fill="none" stroke="#b0a983" stroke-width="1.5"/>
+ <g>
+  <use href="#peak" x="521" y="82"/><use href="#peak" x="551" y="53"/><use href="#peak" x="588" y="82"/><use href="#peak" x="625" y="64"/><use href="#peak" x="654" y="91"/><use href="#peak" x="689" y="78"/>
+  <use href="#fir" x="488" y="151"/><use href="#fir" x="505" y="157"/><use href="#fir" x="520" y="146"/><use href="#fir" x="499" y="173"/><use href="#fir" x="618" y="130"/><use href="#fir" x="633" y="137"/><use href="#fir" x="650" y="130"/><use href="#fir" x="661" y="148"/><use href="#fir" x="632" y="158"/><use href="#fir" x="610" y="155"/><use href="#fir" x="634" y="177"/><use href="#fir" x="698" y="176"/><use href="#fir" x="284" y="225"/><use href="#fir" x="300" y="238"/><use href="#fir" x="281" y="250"/><use href="#fir" x="318" y="254"/><use href="#fir" x="339" y="235"/>
+ </g>
+ <path d="M282 330Q345 261 381 253T454 200q37-43 93-35t49-39q5-21 31-25m-80 64q28 54 81 64" fill="none" stroke="#4d3523" stroke-width="7" stroke-linecap="round"/>
+ <path d="M282 330Q345 261 381 253T454 200q37-43 93-35t49-39q5-21 31-25m-80 64q28 54 81 64" fill="none" stroke="#ffe6a6" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 9"/>
+ <use href="#marker" x="282" y="330"/><use href="#marker" x="454" y="200"/><use href="#marker" x="547" y="165"/><use href="#marker" x="628" y="229"/>
+ <g transform="translate(750 307)" fill="none" stroke="#ffe2a0">
+  <circle r="41" opacity=".42"/><circle r="35" opacity=".55"/>
+  <path d="M0-55v110m-55-55H55m-27-27 54 54m0-54-54 54" opacity=".47"/>
+  <path d="M0-48 7-7 47 0 7 7 0 46-7 7-46 0-7-7Z" fill="#292a1f"/><path d="M0-48 7-7 0 0-7 7-46 0-7-7Z" fill="#d0a760"/><circle r="4" fill="#ffdda1"/>
+ </g>
+</svg>

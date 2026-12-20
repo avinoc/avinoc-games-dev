@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, game, hideSubnav = false } = Astro.props;
 const gameData = getGameBySlug(game);
-const gameTitle = gameData ? `${title || gameData.name} | Project Avinoc` : title || "Project Avinoc";
+const gameTitle = gameData ? `${(title || gameData.name).replace(/ \| Project Avinoc$/, "")} | Project Avinoc` : title || "Project Avinoc";
 ---
 
 <BaseLayout title={gameTitle} description={description} game={game}>

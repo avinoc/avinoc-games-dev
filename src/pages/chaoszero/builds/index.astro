@@ -1,6 +1,6 @@
 ---
 import GameLayout from "../../../layouts/GameLayout.astro";
-import Hero from "../../../components/starsavior/Hero.astro";
+import AtlasHero from "../../../components/shared/AtlasHero.astro";
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
   description="Character build database for Chaos Zero with team assignments and card counts."
   game="chaoszero"
 >
-  <Hero
+  <AtlasHero tone="chaos" eyebrow="CHAOS ZERO NIGHTMARE / BUILD NOTES" art="assets/chaoszero/hero-story.webp"
     title="Build Database"
     summary="Community-sourced character builds imported from in-game screenshots. Browse by team or search for specific characters."
   />

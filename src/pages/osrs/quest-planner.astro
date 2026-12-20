@@ -6,12 +6,14 @@ const base = import.meta.env.BASE_URL;
 ---
 <HubLayout game="osrs" title="OSRS Quest & AFK Grind Planner | Project Avinoc" description="Plan what to train before questing and see where your OSRS quest XP goes.">
   <div class="container quest-workbench">
-    <header class="quest-intro">
+    <header class="quest-intro" style={`--atlas: url(${base}assets/osrs/field-atlas.svg)`}>
+      <div class="quest-intro-copy">
       <a href={base}>← Back to the workbench</a>
       <p class="kicker">OLD SCHOOL RUNESCAPE / PLANNER BETA</p>
       <h1>Quest &amp; AFK Grind Planner</h1>
       <p>Know what to train before you start questing, and what XP the quests will give you after.</p>
-      <div class="quest-orb" aria-hidden="true"><span>OSRS</span><small>IRONMAN FIELD NOTES</small></div>
+      <span class="atlas-stamp">FIELD ATLAS <i></i> OSRS</span>
+      </div>
     </header>
     <Planner client:load />
     <p class="catalog-foot">Starter catalog: {catalog.quests.length} quests · Sources reviewed <time datetime={catalog.reviewedOn}>{catalog.reviewedOn}</time> · <a href={`${base}api/v1/osrs/quests.json`}>Catalog JSON</a></p>
@@ -19,12 +21,14 @@ const base = import.meta.env.BASE_URL;
 </HubLayout>
 <style>
 .quest-workbench{padding-block:2rem 4rem;max-width:1120px}
-.quest-intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.1rem,4vw,2.5rem);margin-bottom:1rem;border:1px solid #4b4336;border-radius:22px;color:#fff3dc;background:radial-gradient(ellipse at 82% 42%,#6d5126 0%,#3c482c 34%,#242a1c 64%,#171c13 100%);box-shadow:var(--shadow)}
-.quest-intro a,.quest-intro p{position:relative;z-index:1}
-.quest-intro .kicker{color:#f3bd74!important}
-.quest-orb{position:absolute;top:50%;right:8%;transform:translateY(-50%);display:grid;place-content:center;place-items:center;width:clamp(9rem,20vw,15rem);aspect-ratio:1;color:#ffe0a6;border:1px solid #b9894d;border-radius:50%;box-shadow:0 0 0 12px #ba915526,0 0 0 36px #ba915514,0 0 80px #f9b6592b;background:radial-gradient(#c8904839,#1a241890);font:700 2.4rem "Space Grotesk",sans-serif;letter-spacing:.07em;z-index:-1}
-.quest-orb small{font:700 .63rem "Space Grotesk",sans-serif;letter-spacing:.2em}
-@media(max-width:760px){.quest-orb{opacity:.22;right:-1rem}.quest-intro p{max-width:32ch}}
+.quest-intro{position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;min-height:20rem;padding:clamp(1.35rem,5vw,3.5rem);margin-bottom:1rem;border:1px solid #9e7d49;border-radius:1rem;color:#fff3dc;background:#242d20;box-shadow:0 18px 45px #0c110c66}
+.quest-intro::before,.quest-intro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.quest-intro::before{background:linear-gradient(90deg,#151d14 10%,#161f15 28%,#161d14dd 45%,#1b23174d 72%,#1b231722),var(--atlas) right center/auto 145% no-repeat}
+.quest-intro::after{inset:.65rem;border:1px solid #e2bd7760;border-radius:.65rem}
+.quest-intro-copy{max-width:39rem}.quest-intro-copy h1{max-width:13ch}.quest-intro-copy>p:not(.kicker){max-width:37ch}
+.quest-intro a{color:#f4d9a7}.quest-intro .kicker{color:#f3bd74!important;margin-top:1.1rem}
+.atlas-stamp{display:inline-flex;align-items:center;gap:.45rem;margin-top:.7rem;color:#f1ce8f;font-size:.66rem;letter-spacing:.19em;border:1px solid #d3a66380;padding:.22rem .46rem}.atlas-stamp i{width:.3rem;height:.3rem;background:#e8bf80;transform:rotate(45deg)}
+@media(max-width:620px){.quest-intro{min-height:17rem}.quest-intro::before{background:linear-gradient(90deg,#131b12f2,#1a2115ba 70%,#1b231785),var(--atlas) 70% center/auto 105% no-repeat}}
 .quest-intro h1{color:#fff3dc;font:700 clamp(2.1rem,6vw,4.25rem)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:.42rem 0 .7rem}
 .quest-intro p{color:#d7d9e2}.catalog-foot{color:var(--text-soft)}
 .kicker,:global(.qp-kicker){font-size:.75rem;font-weight:700;letter-spacing:.13em;color:var(--accent-strong)!important;margin:.85rem 0 .25rem}
@@ -88,4 +92,27 @@ const base = import.meta.env.BASE_URL;
 :global(.qp-order li){padding:.25rem 0}
 :global(.qp-warning){border-left:3px solid var(--accent);padding-left:.75rem}
 @media(max-width:700px){:global(.qp-columns){grid-template-columns:1fr}}
+
+:global(.qp-jump){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin:1rem 0}
+:global(.qp-jump a){display:flex;align-items:center;gap:.55rem;background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:.6rem;padding:.65rem;text-decoration:none;font-weight:700;font-size:.85rem}
+:global(.qp-jump b){color:var(--accent-strong);letter-spacing:.08em;font:700 .75rem "Space Grotesk",sans-serif}
+:global(.qp-jump a:hover){border-color:var(--accent)}
+:global(.qp h2){font-family:Georgia,serif;font-size:clamp(1.4rem,2.5vw,1.9rem);letter-spacing:-.025em}
+:global(.qp [id^="qp-"]){scroll-margin-top:8rem}
+:global(.qp-panel),:global(.qp-import),:global(.qp-routes){background:linear-gradient(150deg,var(--surface-2),var(--surface-1) 50%);box-shadow:0 8px 18px #10120e20}
+:global(.qp-quest-import){border-top:1px solid var(--line);margin-top:1.15rem;padding-top:1rem;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:.5rem 1.15rem;align-items:center}
+:global(.qp-quest-import > div:last-child){grid-column:1/-1}
+:global(.qp-quest-import h3){margin:0;font-size:1.03rem;color:var(--ink)}
+:global(.qp-quest-import p){font-size:.85rem;color:var(--text-soft);margin:.3rem 0}
+:global(.qp-quest-import code){overflow-wrap:anywhere}
+:global(.qp-quest-import input::file-selector-button){background:var(--surface-2);color:var(--ink);border:1px solid var(--line);border-radius:.28rem;padding:.18rem .4rem;margin-right:.45rem}
+:global(.qp button.qp-unlink){min-height:30px;padding:.15rem .45rem;margin-left:.35rem;font-size:.76rem}
+:global(.qp-queue-tools){display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin-top:.55rem;color:var(--text-soft);font-size:.78rem}
+:global(.qp .qp-queue-tools label){display:flex;align-items:center;gap:.35rem;cursor:pointer}
+:global(.qp .qp-queue-tools input){width:1rem;height:1rem;min-height:0;accent-color:var(--accent)}
+:global(.qp-list li){border:1px solid var(--line);border-left:3px solid transparent;border-radius:.45rem;background:var(--field-bg);margin:.35rem 0;padding:.35rem .5rem;min-height:3rem}
+:global(.qp-list li[data-status="done"]){border-left-color:var(--accent-ice)}
+:global(.qp-list li[data-status="plan"]){border-left-color:var(--accent)}
+:global(.qp-list li select){min-height:36px}
+@media(max-width:560px){:global(.qp-quest-import){grid-template-columns:1fr}:global(.qp-jump a){gap:.28rem;padding:.48rem;font-size:.74rem}}
 </style>

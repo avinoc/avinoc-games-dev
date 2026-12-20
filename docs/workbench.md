@@ -15,3 +15,15 @@ The existing `dev` workflow deploys the staging repository to dev.projectavinoc.
 The static catalog at `/api/v1/osrs/quests.json` is a versioned, partial, reviewed dataset, not a complete quest database or live feed. Add original structured facts with direct source links to `src/data/osrs-quests.json`. Update its review date after checking the affected entries. Selected quest-supply lists include Main and Ironman acquisition instructions. Uncovered quest items and unsupported prerequisites require following the source guides. Route packs are independently written preparation aids linked to Mootrius’s guide, not reproductions of that guide. Training assumes unboosted stats. Automatic selectable XP goes to Construction on mains and Herblore on Ironmen. A manually chosen skill stays selected when account mode changes. The Construction GP estimate uses a user-supplied rate, and the plan stays in the browser. An explicit character lookup sends only the entered name to the documented Wise Old Man read endpoint. It never writes or starts tracking. The imported timestamp is displayed; official Jagex JSON can be pasted for accounts or updates that aren’t in the snapshot. No live proxy or credential storage is deployed.
 
 Next candidates: verify and expand the catalog against an actual quest queue, add permitted and attributed price snapshots, and choose a concrete tool for one watchlist game. Avoid a scheduled feed or a server until there is a demonstrated need and reviewed deployment plan.
+
+## Quest progress and event deadlines
+
+The RuneLite Plugin Hub's Quest State Exporter writes a local quest-only JSON. The user chooses the file themselves and the OSRS planner reads it in the browser. Only completed quests that match the planner catalog (or a user-added quest) affect planning. Don't add direct reads of WikiSync endpoints, which the Wiki reserves for its own sites. Keep skill lookup and quest import clearly labeled.
+
+CZN deadlines are reviewed records in `src/data/chaoszero/event-deadlines.ts`. Link each batch to its official notice; distinguish playing, submitting and claiming where the source does. Use an exact UTC time only if published. Maintenance-only dates must not generate clock countdowns or calendar reminders. Verify the dates again before publishing.
+
+## Tools and video workflow
+
+Build one tool that solves an actual play-session problem before adding a new game. Link to established sites for things they already do well. Verify the advice in-game against the current patch where practical; separate tested advice, first impressions, and historical material. Show sources and patch/date on the corresponding article or tool.
+
+One verified tool or guide can support both a short tip and a longer faceless walkthrough. Start with an Ironman supply route: show one easy-to-miss item pickup in the Short, then walk through the route, requirements, and fallback sources in the longer video. Use original gameplay capture and narration or cleared media; link back to the planner and primary references.

@@ -17,7 +17,7 @@ const activeGameSlug = games.find((g) =>
 
 const activeGame = games.find((g) => g.slug === activeGameSlug);
 const navLinks = [
-  { label: "Tools", href: `${base}#game-sections`, active: false },
+  { label: "Tools", href: `${base}tools/`, active: normalizedCurrentPath.startsWith(`${base}tools/`) },
   { label: "OSRS Planner", href: `${base}osrs/quest-planner/`, active: normalizedCurrentPath.startsWith(`${base}osrs/`) },
   { label: "Archive", href: `${base}#archive`, active: ["starsavior", "lagrange"].includes(activeGameSlug ?? "") },
   { label: "About", href: `${base}about/`, active: normalizedCurrentPath.startsWith(`${base}about/`) },

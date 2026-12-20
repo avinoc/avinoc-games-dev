@@ -42,7 +42,7 @@ export const games: GameEntry[] = [
   },
   {
     id: "chaoszero",
-    name: "Chaos Zero",
+    name: "Chaos Zero Nightmare",
     slug: "chaoszero",
     description: "Nightmare mode high scores, character builds, and event archives",
     status: "active",
@@ -65,8 +65,6 @@ export const games: GameEntry[] = [
     icon: "/assets/epicseven/icon.png",
     routes: [
       { label: "Guides", href: "/epicseven/guides/" },
-      { label: "Hero Builds", href: "/epicseven/builds/" },
-      { label: "Hunt Guide", href: "/epicseven/hunts/" },
     ],
   },
 ];

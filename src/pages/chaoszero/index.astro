@@ -1,4 +1,6 @@
 ---
+import AtlasHero from "../../components/shared/AtlasHero.astro";
+import EventDeadlines from "../../components/shared/EventDeadlines.astro";
 import GameLayout from "../../layouts/GameLayout.astro";
 import {
   currentEvent,
@@ -73,16 +75,6 @@ const statBreakdown = [
 ];
 
 const leadingTeam = teams.reduce((best, team) => (team.total > best.total ? team : best), teams[0]);
-const eventEndsAt = "2026-04-07T18:12:48-07:00";
-const eventEndsLabel = new Date(eventEndsAt).toLocaleString("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-  hour: "numeric",
-  minute: "2-digit",
-  timeZoneName: "short",
-});
-
 function formatScore(score: number): string {
   return score.toLocaleString("en-US");
 }
@@ -94,13 +86,18 @@ function formatScore(score: number): string {
   game="chaoszero"
   hideSubnav={true}
 >
+  <AtlasHero tone="chaos" eyebrow="CHAOS ZERO NIGHTMARE / COMBAT LAB" title="Stay ahead of the reset" summary="See what closes next, then dig into builds and past Great Rift runs." art="assets/chaoszero/hero-story.webp">
+    <a href="#event-deadlines">Check event deadlines ↓</a>
+    <a href={`${base}chaoszero/event-scores/`}>Browse the score archive →</a>
+  </AtlasHero>
+  <EventDeadlines />
   <div class="cz-hub">
     <div class="cz-noise" aria-hidden="true"></div>
 
     <section class="container cz-stage">
       <a class="cz-fso-banner" href={`${base}chaoszero/full-scale-offensive/`}>
-        <span class="cz-fso-banner__tag">New Game Mode</span>
-        <strong>Full Scale Offensive launches April 29</strong>
+        <span class="cz-fso-banner__tag">MODE GUIDE</span>
+        <strong>Full Scale Offensive reference</strong>
         <span>3 teams, 3 bosses, score-based ranking across 6-week seasons. Plus Persona Cards in Season 3.</span>
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M5 12h14" />
@@ -108,8 +105,8 @@ function formatScore(score: number): string {
         </svg>
       </a>
 
-      <p class="cz-kicker">Nightmare build pack</p>
-      <h1 class="cz-title">{currentEvent.headline}</h1>
+      <p class="cz-kicker">Great Rift archive / Nightmare build pack</p>
+      <h2 class="cz-title">{currentEvent.headline}</h2>
 
       <div class="cz-hero-grid">
         <article class="cz-feature-card">
@@ -157,10 +154,10 @@ function formatScore(score: number): string {
 
         <aside class="cz-sidebar">
           <a class="cz-side-card" href={`${base}chaoszero/full-scale-offensive/`}>
-            <span class="cz-side-card__label" style="color: var(--accent);">New Mode</span>
+            <span class="cz-side-card__label" style="color: var(--accent);">Mode Guide</span>
             <strong>Full Scale Offensive</strong>
             <p>6-week cyclical mode with 3 teams, 3 bosses, and score-based ranking.</p>
-            <div class="cz-side-card__value" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(192, 132, 252, 0.1)); border: 1px solid rgba(168, 85, 247, 0.25); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; color: var(--accent); font-weight: 700; width: fit-content;">Launching Apr 29</div>
+            <div class="cz-side-card__value" style="background: linear-gradient(135deg, rgba(168, 85, 247, 0.15), rgba(192, 132, 252, 0.1)); border: 1px solid rgba(168, 85, 247, 0.25); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.85rem; color: var(--accent); font-weight: 700; width: fit-content;">Read the guide</div>
           </a>
 
           <a class="cz-side-card" href={`${base}chaoszero/event-scores/`}>
@@ -169,12 +166,6 @@ function formatScore(score: number): string {
             <p>Open the screenshot-driven event viewer and drill into every imported run.</p>
             <div class="cz-side-card__value">{formatScore(eventTotal)} TB</div>
           </a>
-
-          <div class="cz-side-card cz-side-card--static">
-            <span class="cz-side-card__label">Event countdown</span>
-            <strong data-countdown-label>4d 9h remaining</strong>
-            <p>Current Great Rift cycle ends on {eventEndsLabel}.</p>
-          </div>
 
           <a class="cz-side-card" href="#strategy-notes">
             <span class="cz-side-card__label">Notes</span>
@@ -189,7 +180,7 @@ function formatScore(score: number): string {
       <article class="cz-panel">
         <div class="cz-panel__header">
           <div>
-            <span class="cz-panel__eyebrow">Current Meta Breakdown</span>
+            <span class="cz-panel__eyebrow">Archived Build Breakdown</span>
             <h2>Build datalist</h2>
           </div>
         </div>
@@ -293,32 +284,6 @@ function formatScore(score: number): string {
     </section>
   </div>
 </GameLayout>
-
-<script is:inline define:vars={{ eventEndsAt }}>
-  const countdownLabel = document.querySelector("[data-countdown-label]");
-  const endTime = new Date(eventEndsAt).getTime();
-
-  function updateCountdown() {
-    if (!countdownLabel) return;
-
-    const remaining = endTime - Date.now();
-
-    if (remaining <= 0) {
-      countdownLabel.textContent = "Ended";
-      return;
-    }
-
-    const totalMinutes = Math.floor(remaining / 60000);
-    const days = Math.floor(totalMinutes / (60 * 24));
-    const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-    const minutes = totalMinutes % 60;
-
-    countdownLabel.textContent = `${days}d ${hours}h ${minutes}m remaining`;
-  }
-
-  updateCountdown();
-  setInterval(updateCountdown, 60000);
-</script>
 
 <style>
   .cz-hub {

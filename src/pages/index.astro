@@ -3,7 +3,7 @@ import HubLayout from "../layouts/HubLayout.astro";
 const base=import.meta.env.BASE_URL;
 const books=[
   {id:"osrs",name:"Old School RuneScape",type:"Character planner",text:"Turn your quest queue into training goals and an Ironman supply run.",href:"osrs/quest-planner/",action:"Open planner",art:"assets/home/workbench-key-art.webp"},
-  {id:"epic",name:"Epic Seven",type:"Guide library",text:"Browse the existing guides, including the Ancient Inheritance primer.",href:"epicseven/guides/",action:"Browse guides"},
+  {id:"epic",name:"Epic Seven",type:"Guide library",text:"Browse the existing guides, including the Ancient Inheritance primer.",href:"epicseven/",action:"Explore Epic Seven",art:"assets/home/epicseven-key-art.webp"},
   {id:"chaos",name:"Chaos Zero Nightmare",type:"Cards & builds",text:"Compare card overlap, review event scores, and browse saved build packs.",href:"chaoszero/",action:"Explore tools",art:"assets/chaoszero/portraits/sereniel.webp"},
 ];
 const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
@@ -25,12 +25,11 @@ const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
       <section class="av-games" id="game-sections" aria-labelledby="av-games-title">
         <header class="av-heading">
           <div><p class="av-eyebrow">PICK A GAME</p><h2 id="av-games-title">Tools &amp; guides</h2></div>
-          <a href={`${base}search/`}>Search the site <span aria-hidden="true">↗</span></a>
+          <a href={`${base}tools/`}>All tools <span aria-hidden="true">↗</span></a>
         </header>
         <div class="av-cards">
           {books.map(g=><a class:list={["av-game",g.id]} href={`${base}${g.href}`}>
             <div class="av-game-art" aria-hidden="true" style={g.art?`--game-art:url('${base}${g.art}')`:undefined}></div>
-            {g.id==="epic"&&<div class="av-crest" aria-hidden="true"><svg width="154" height="154" viewBox="0 0 120 120" fill="none"><path d="M60 4 101 33v54l-41 29-41-29V33L60 4Z" stroke="currentColor" stroke-width="1.2"/><path d="m60 20 31 22v36l-31 22-31-22V42l31-22Z" stroke="currentColor" stroke-width=".7"/><path d="m60 33 6 19 18 8-18 7-6 19-7-19-17-7 17-8 7-19Z" fill="currentColor"/><circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width=".55" stroke-dasharray="2 4"/></svg></div>}
             <div class="av-game-body">
               <span class="av-category">{g.type}</span><h3>{g.name}</h3><p>{g.text}</p><strong>{g.action} <span aria-hidden="true">→</span></strong>
             </div>
@@ -75,10 +74,9 @@ const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
 .av-game-art{position:absolute;inset:0;z-index:-2;background:var(--game-art) center/cover no-repeat;transition:transform .25s ease}
 .av-game:hover .av-game-art{transform:scale(1.05)}
 .av-game.osrs .av-game-art{background-position:15% center}
-.av-game.epic .av-game-art{background:radial-gradient(ellipse at 75% 35%,#7757aa,#31234e 50%,#10102a)}
+.av-game.epic .av-game-art{background-position:72% 36%;background-color:#31234e}
 .av-game.chaos .av-game-art{background-size:auto 120%;background-position:right -5px;background-color:#4c2948}
 .av-game:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070c16 2%,#0a1120db 40%,transparent 93%),linear-gradient(90deg,#080e1a7d 12%,transparent 90%)}
-.av-crest{position:absolute;top:.3rem;right:.6rem;color:#dfbafd;opacity:.8;z-index:-2;transform:rotate(-7deg)}
 .av-game-body{padding:1.25rem;position:relative}
 .av-category{color:var(--accent-card);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
 .av-game h3{margin:.28rem 0;font:700 clamp(1.22rem,2.5vw,1.65rem)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff8eb}
@@ -90,6 +88,6 @@ const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
 .av-muted{color:var(--text-soft);margin:.3rem 0;font-size:.88rem}
 .av-archive{display:grid;gap:.45rem;margin-top:.65rem}
 #archive{scroll-margin-top:9rem}
-@media(max-width:760px){.av-hero{min-height:24rem}.av-hero-frame{inset:10px}.av-hero-copy{padding:3.6rem 1rem}.av-hero:before{background-position:52% 48%}.av-cards{grid-template-columns:1fr}.av-game{min-height:13rem}.av-lower{grid-template-columns:1fr}.av-crest{top:0}.av-game.chaos .av-game-art{background-size:auto 125%}}
+@media(max-width:760px){.av-hero{min-height:24rem}.av-hero-frame{inset:10px}.av-hero-copy{padding:3.6rem 1rem}.av-hero:before{background-position:52% 48%}.av-cards{grid-template-columns:1fr}.av-game{min-height:13rem}.av-lower{grid-template-columns:1fr}.av-game.chaos .av-game-art{background-size:auto 125%}}
 @media(prefers-reduced-motion:reduce){.av-game-art{transition:none}}
 </style>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  summary: string;
+  art?: string;
+  tone?: "hub" | "epic" | "chaos";
+}
+const {eyebrow,title,summary,art,tone="hub"}=Astro.props;
+const base=import.meta.env.BASE_URL;
+---
+<div class="container atlas-frame">
+  <header class:list={["atlas-hero", `atlas-${tone}`]} style={art ? `--art:url('${base}${art}')` : undefined}>
+    <div class="atlas-copy">
+      <p class="atlas-index">{eyebrow}</p>
+      <h1>{title}</h1>
+      <p class="atlas-desc">{summary}</p>
+      <div class="atlas-actions"><slot /></div>
+    </div>
+  </header>
+</div>
+<style>
+.atlas-frame{max-width:1190px;margin:1.55rem auto 1.35rem}
+.atlas-hero{--hud:#9dd5ec;--shade:#091926;min-height:clamp(15rem,25vw,21rem);position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;border-radius:1rem;border:1px solid color-mix(in srgb,var(--hud) 58%,transparent);background:var(--shade);padding:clamp(1.25rem,5vw,3.5rem);color:#f4f0ed;box-shadow:0 14px 32px #0003}
+.atlas-epic{--hud:#e2c5fc;--shade:#1e142e}.atlas-chaos{--hud:#ffb2db;--shade:#200f24}
+.atlas-hero::before,.atlas-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.atlas-hero::before{background:linear-gradient(90deg,var(--shade) 3%,color-mix(in srgb,var(--shade) 94%,transparent) 29%,color-mix(in srgb,var(--shade) 36%,transparent) 74%,color-mix(in srgb,var(--shade) 15%,transparent)),var(--art,linear-gradient(135deg,var(--shade),var(--hud))) center 45%/cover no-repeat}
+.atlas-epic::before,.atlas-chaos::before{background-position:center,right 36%;background-size:auto,auto 150%}
+.atlas-hero::after{inset:.55rem;border:1px solid color-mix(in srgb,var(--hud) 42%,transparent);border-radius:.65rem;background:repeating-linear-gradient(90deg,#d6edff07 0 1px,transparent 1px 4rem)}
+.atlas-index{font:700 .75rem/1.3 "Space Grotesk",sans-serif;color:var(--hud);letter-spacing:.18em;text-transform:uppercase;margin:0 0 .55rem}
+.atlas-copy{max-width:43rem}
+.atlas-copy h1{font:700 clamp(2.2rem,6vw,4.65rem)/.97 "Space Grotesk",sans-serif;margin:0;letter-spacing:-.06em;color:#fff7ee;text-wrap:balance}
+.atlas-epic h1{font-family:Georgia,serif;letter-spacing:-.035em}
+.atlas-desc{max-width:38ch;margin:.8rem 0 0;font-size:clamp(.94rem,2vw,1.14rem);color:#f1e9f3;text-wrap:pretty}
+.atlas-actions:not(:empty){display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.1rem}
+.atlas-actions :global(a){color:#fef7f0;background:#100d1dbd;border:1px solid var(--hud);padding:.5rem .75rem;border-radius:.36rem;font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+.atlas-actions :global(a:hover){background:var(--hud);color:#171121}
+@media(max-width:620px){.atlas-hero::before{background:linear-gradient(90deg,var(--shade),color-mix(in srgb,var(--shade) 68%,transparent)),var(--art,none) 66% center/cover no-repeat}.atlas-frame{margin-block:1rem}}
+</style>

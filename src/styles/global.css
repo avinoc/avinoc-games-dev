@@ -189,29 +189,17 @@
 }
 
 [data-game="epicseven"] {
-  --bg: #0a0705;
-  --bg-alt: #140e08;
-  --panel: rgba(18, 12, 8, 0.9);
-  --panel-strong: rgba(18, 12, 8, 0.96);
-  --surface-1: rgba(22, 14, 10, 0.94);
-  --surface-2: rgba(28, 18, 12, 0.96);
-  --surface-3: rgba(34, 22, 14, 0.98);
-  --surface-glass: rgba(22, 14, 10, 0.78);
-  --field-bg: rgba(27, 16, 10, 0.92);
-  --accent: #f97316;
-  --accent-strong: #ea580c;
-  --accent-ice: #fb923c;
-  --accent-glow: rgba(249, 115, 22, 0.24);
-  --button-start: #f97316;
-  --button-end: #ea580c;
-  --line: rgba(251, 146, 60, 0.18);
-  --body-spot-cool: rgba(34, 211, 238, 0.12);
-  --body-spot-warm: rgba(249, 115, 22, 0.12);
-  --body-start: #050403;
-  --body-end: #0a0705;
-  --header-bg: rgba(10, 7, 5, 0.84);
-  --nav-hover-bg: rgba(249, 115, 22, 0.12);
-  --hero-border: rgba(249, 115, 22, 0.2);
+  --bg: #140f1e; --bg-alt:#24182d; --panel:#1e1628; --panel-strong:#271d34;
+  --surface-1:#1d1629; --surface-2:#281e35; --surface-3:#342844; --surface-glass:#221831cf; --field-bg:#1a1325;
+  --accent:#c797f0; --accent-strong:#eacbff; --accent-ice:#e5cc9f; --accent-glow:#bf93fc45;
+  --button-start:#d5b1ef; --button-end:#b78edd; --line:#a27bbb55;
+  --body-spot-cool:#453d783c; --body-spot-warm:#62477870; --body-start:#161022; --body-end:#271e33;
+  --header-bg:#1e1428d9; --nav-hover-bg:#8b5eaf3b; --hero-border:#ae83cf66;
+}
+[data-game="epicseven"][data-theme="light"] {
+  --bg:#f7effb;--bg-alt:#f0e4f5;--panel:#fff9ff;--panel-strong:#fff9ff;--surface-1:#fff9ff;--surface-2:#f8effa;--surface-3:#eee2f3;--surface-glass:#fff9ffec;--field-bg:#fffaff;
+  --accent:#784296;--accent-strong:#653281;--accent-ice:#684e25;--line:#805ca84f;
+  --body-start:#f9effd;--body-end:#e6d9ef;--body-spot-cool:#af9dc32e;--body-spot-warm:#f0c7aa3d;--header-bg:#f6e9fcdb;
 }
 
 * { box-sizing: border-box; }
@@ -236,12 +224,8 @@ body::before {
   position: fixed;
   inset: 0;
   z-index: -2;
-  background-image: url("/assets/brand/brand-background.webp");
-  background-repeat: repeat;
-  background-position: center top;
-  background-size: min(42rem, 92vw);
-  opacity: 0.08;
-  filter: saturate(0.8);
+  background: radial-gradient(ellipse at 50% -10%,var(--body-spot-cool),transparent 52%),radial-gradient(ellipse at 105% 80%,var(--body-spot-warm),transparent 45%);
+  opacity:.55;
   pointer-events: none;
 }
 
@@ -493,3 +477,8 @@ img { max-width: 100%; display: block; }
   .tier-filter-chip--reset { margin-left: 0; }
   .tier-tile { min-width: 100%; }
 }
+
+/* Interior surfaces use the same border and hierarchy as the workbench. */
+a.content-card{transition:background-color .18s,border-color .18s;display:block}
+a.content-card:hover{border-color:var(--accent);background:var(--surface-3)}
+main :focus-visible{outline:2px solid var(--accent-ice);outline-offset:3px}

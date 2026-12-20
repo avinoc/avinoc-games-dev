@@ -25,8 +25,9 @@ const items = [
   },
   {
     label: "Tools",
-    href: `${base}#game-sections`,
+    href: `${base}tools/`,
     active:
+      normalizedCurrentPath.startsWith(normalizePath(`${base}tools/`)) ||
       normalizedCurrentPath.startsWith(normalizePath(`${base}starsavior/`)) ||
       normalizedCurrentPath.startsWith(normalizePath(`${base}lagrange/`)) ||
       normalizedCurrentPath.startsWith(normalizePath(`${base}chaoszero/`)) ||
@@ -35,8 +36,8 @@ const items = [
     icon: "games",
   },
   {
-    label: "Profile",
-    href: `${base}about/#account-roadmap`,
+    label: "About",
+    href: `${base}about/`,
     active: normalizedCurrentPath.startsWith(normalizePath(`${base}about/`)),
     icon: "profile",
   },

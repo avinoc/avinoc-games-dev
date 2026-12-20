@@ -1,6 +1,6 @@
 ---
 import GameLayout from "../../../layouts/GameLayout.astro";
-import Hero from "../../../components/starsavior/Hero.astro";
+import AtlasHero from "../../../components/shared/AtlasHero.astro";
 const base = import.meta.env.BASE_URL;
 ---
 
@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
   description="Compare card overlap between builds to optimize shared resources."
   game="chaoszero"
 >
-  <Hero
+  <AtlasHero tone="chaos" eyebrow="CHAOS ZERO NIGHTMARE / CARD LAB" art="assets/chaoszero/hero-story.webp"
     title="Card Overlap Analysis"
     summary="See which cards are shared across your teams so you can optimize resource allocation and avoid conflicts."
   />

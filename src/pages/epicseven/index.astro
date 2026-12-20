@@ -1,77 +1,21 @@
 ---
 import GameLayout from "../../layouts/GameLayout.astro";
-const base = import.meta.env.BASE_URL;
+import AtlasHero from "../../components/shared/AtlasHero.astro";
+import { guides } from "../../data/epicseven/content";
+const base=import.meta.env.BASE_URL;
 ---
-
-<GameLayout
-  title="Epic Seven"
-  description="Tools, guides, and database information for Epic Seven."
-  game="epicseven"
->
-  <section class="hero">
-    <div class="container">
-      <div class="hero-wrap">
-        <p class="eyebrow">Epic Seven</p>
-        <h1>Epic Seven resources are coming soon.</h1>
-        <p>
-          This section is currently under construction. I'm building out guides, tools, and a database
-          for Epic Seven — including hero builds, artifact guides, and hunt recommendations.
-        </p>
-        <div class="hero-actions">
-          <a class="button primary" href={`${base}`}>Back to Home</a>
-        </div>
-      </div>
+<GameLayout title="Epic Seven" description="Epic Seven guides and character build notes." game="epicseven" hideSubnav>
+  <AtlasHero tone="epic" eyebrow="EPIC SEVEN / ADVENTURER’S ARCHIVE" title="Epic Seven" summary="A place to find the next upgrade worth making, not another list of heroes." art="assets/home/epicseven-key-art.webp">
+    <a href={`${base}epicseven/guides/`}>Browse guide library →</a>
+  </AtlasHero>
+  <section class="container game-shelf" aria-label="Epic Seven resources">
+    <div><p class="eyebrow">THE GUIDE SHELF</p><h2>Ready to read</h2>
+      {guides.map(g=><a class="content-card epic-guide" href={`${base}epicseven/guides/${g.slug}/`}><span class="eyebrow">GUIDE</span><h3>{g.title}</h3><p>{g.summary}</p><strong>Read guide →</strong></a>)}
     </div>
-  </section>
-
-  <section class="container stack">
-    <div class="panel" style="padding: 1.4rem;">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Planned Content</p>
-          <h2>What's coming</h2>
-        </div>
-      </div>
-
-      <div class="card-grid">
-        <article class="content-card coming-soon-card">
-          <h3>Hero Builds</h3>
-          <p>Gear sets, artifact recommendations, and stat targets for key heroes.</p>
-          <span class="tag coming-soon-tag">Planned</span>
-        </article>
-
-        <article class="content-card coming-soon-card">
-          <h3>Hunt Guide</h3>
-          <p>Banshee, Wyvern, Golem, and Labyrinth hunt strategies with team recommendations.</p>
-          <span class="tag coming-soon-tag">Planned</span>
-        </article>
-
-        <article class="content-card coming-soon-card">
-          <h3>Hero Database</h3>
-          <p>Searchable hero reference with stats, skills, and build links.</p>
-          <span class="tag coming-soon-tag">Planned</span>
-        </article>
-
-        <article class="content-card coming-soon-card">
-          <h3>Artifact Guide</h3>
-          <p>Artifact tier lists, set bonuses, and which ones to prioritize.</p>
-          <span class="tag coming-soon-tag">Planned</span>
-        </article>
-      </div>
-    </div>
+    <aside class="content-card"><p class="eyebrow">IN DEVELOPMENT</p><h2>New hero build cards</h2><p>Skill-by-skill Molagora priorities, gear sets, and practical versus stretch stat targets. No recommendations published yet.</p></aside>
   </section>
 </GameLayout>
-
 <style>
-  .coming-soon-card {
-    position: relative;
-    opacity: 0.7;
-  }
-
-  .coming-soon-tag {
-    margin-top: 0.5rem;
-    background: rgba(240, 160, 59, 0.15);
-    color: var(--accent);
-    border: 1px solid rgba(240, 160, 59, 0.3);
-  }
+.game-shelf{max-width:1190px;display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;padding-bottom:3rem}.game-shelf h2{font-family:Georgia,serif;margin:.4rem 0 .65rem}.game-shelf aside{align-self:start}.epic-guide{display:block}.epic-guide strong{display:block;color:var(--accent-strong);margin-top:.8rem}
+@media(max-width:680px){.game-shelf{grid-template-columns:1fr}}
 </style>
