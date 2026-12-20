@@ -94,12 +94,13 @@
       write(swapCard, checked);
       swapCard.dataset.state = checked.approved ? "pass" : "hold";
       swapList.replaceChildren();
-      for (const item of checked.swaps ?? []) {
+      const swaps = "swaps" in checked ? checked.swaps : [];
+      for (const item of swaps) {
         const row = document.createElement("li");
         row.textContent = `${item.slot}: ${item.item}`;
         swapList.append(row);
       }
-      swapList.hidden = !checked.swaps?.length;
+      swapList.hidden = !swaps.length;
     }
     goalButton.disabled = false;
     baseForm.addEventListener("submit", async event => {
