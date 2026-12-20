@@ -48,6 +48,8 @@ export const recentEpicBuilds = [
     playTips:["At 50 Fighting Spirit, Soulburn S1 for a free team heal and cleanse; it also triggers Covert Service.",
       "If you don’t need the cleanse, bank Fighting Spirit for S3’s extra damage and two-buff strip."],
     uses:[
+      {mode:"Guild War defense · tracked",names:["Maid Cecilia + Lisette + Midnight Gala Lilias"],reason:"A recorded high-Resistance trap matchup. This is a defense example, not the build above.",
+       source:[{label:"E7GW · defense report and loadout",url:"https://e7gw.xyz/counters?d1=Bunny+Girl+Maid+Cecilia&d2=Lisette&d3=Midnight+Gala+Lilias"}]},
       {mode:"RTA · recorded pairing",names:["Maid Cecilia + School Nurse Yulha"],reason:"Grass Angel pairs them in RTA. This isn’t a Guild War trio.",
        source:[{label:"Grass Angel · RTA replay",url:you("2dGw8F-2rZQ")}]},
       {mode:"Arena offense · recorded",names:[],reason:"See how a slower Cecilia plays through the opener in azallea’s Arena run.",
@@ -71,6 +73,10 @@ export const recentEpicBuilds = [
     playTips:["Hold S3 if your carry is about to need the cleanse; use it to remove two debuffs from both and push the carry.",
       "Counterattacks don’t trigger Settlement. Use S1 on her own turn while she has Determination."],
     uses:[
+      {mode:"Guild War offense · tracked",names:["Mafia Yufine + Dark Corvus + Lisette"],reason:"Reported against Genesis Ras / Rhianna and Luciella / School Nurse Yulha.",
+       source:[{label:"E7GW · tracked teams",url:"https://e7gw.xyz/hero/bunny-girl-mafia-yufine"}]},
+      {mode:"Guild War offense · without Lisette",names:["Mafia Yufine + Ruele of Light + Chaos Sect Axe"],reason:"Reported against Mafia Yufine / Notos / Rinak. Check the matchup before swapping in this trio.",
+       source:[{label:"E7GW · tracked teams",url:"https://e7gw.xyz/hero/bunny-girl-mafia-yufine"}]},
       {mode:"RTA · recorded showcase",names:[],reason:"See azallea’s turn-two matches, then compare the equipped build.",
        source:[{label:"azallea · games and gear",url:you("9q5_Fd0IHus")}]},
       {mode:"Arena offense · Counter test",names:[],reason:"Grass Angel tests Counter in Arena, not Guild War.",
