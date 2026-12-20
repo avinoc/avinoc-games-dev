@@ -8,3 +8,5 @@ This applies to all new or revised pages, not just build cards.
 4. **Record the verification.** Run the build and relevant tests, then confirm the staging URLs after deploy. State what changed and what wasn't verified. Don't request Mark’s visual review while known scanability or styling issues remain. Never publish to production without explicit approval.
 
 Character build cards also have a text budget and source checks in `npm run test:content`, which runs before `npm run build`. This is a guardrail, not a replacement for the rendered comparison.
+
+**Epic Seven and Chaos Zero Nightmare:** Carry the games’ bright anime art direction into their hubs and build pages. Give the correct character illustration and game-specific color accents more prominence; keep the advice short and the layouts aligned. Compare both themes and phone layout.

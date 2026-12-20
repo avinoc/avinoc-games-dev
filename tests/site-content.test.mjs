@@ -59,9 +59,13 @@ test("the Dahlia preset shows exact variants and copyable code without adding a 
 
 test("Nil mode notes stay compact and distinguish examples from farm advice",()=>{
   const nil=epicBuilds.find(card=>card.slug==="nil");
-  assert.equal(nil.uses.length,3);
-  const [gw,rta,hunt]=nil.uses;
-  assert.equal(gw.names.length,2);
+  assert.equal(nil.uses.length,4);
+  const [recorded,alternative,rta,hunt]=nil.uses;
+  assert.equal(recorded.names.length,1);
+  assert.match(recorded.mode,/recorded/);
+  assert.equal(alternative.names.length,1);
+  assert.doesNotMatch(alternative.names[0],/Lisette/i);
+  assert.match(alternative.reason,/Untested trio/);
   assert.ok(rta.names.length>0);
   assert.equal(hunt.names.length,0);
   assert.match(hunt.reason,/No verified Hunt farm/);

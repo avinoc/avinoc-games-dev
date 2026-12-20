@@ -45,6 +45,11 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
 .build-label strong{color:var(--ink);font-size:1.06rem}
 .build-label span{color:var(--accent-strong);font-size:.75rem}
 .build-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem .78rem;margin:.5rem 0 .65rem}
+@media(min-width:621px){
+  [data-build="nil"] .use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-build="nil"] .use-card{display:flex;flex-direction:column}
+  [data-build="nil"] .use-card > div:last-child{margin-top:auto}
+}
 @media(min-width:800px){.deck-shell .build-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .build-facts div{background:var(--surface-1);border:1px solid var(--line);border-radius:.48rem;padding:.38rem .56rem;min-width:0}
 .build-facts dt{color:var(--text-soft);font-size:.7rem}
@@ -54,6 +59,11 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
 .build-uses{border-top:1px solid var(--line);padding-top:.5rem;margin:.42rem 0 .65rem}
 .build-uses h2{font-size:1rem;font-weight:750;color:var(--ink);margin:0 0 .35rem}
 .use-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr) minmax(0,.82fr);gap:.35rem}
+@media(min-width:621px){
+  [data-build="nil"] .use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-build="nil"] .use-card{display:flex;flex-direction:column}
+  [data-build="nil"] .use-card > div:last-child{margin-top:auto}
+}
 @media(min-width:800px){.deck-shell .use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .use-card{background:var(--surface-1);border:1px solid var(--line);border-radius:.45rem;padding:.38rem .5rem;min-width:0}
 .use-card h3{font-size:.74rem;font-weight:750;margin:0 0 .21rem;color:var(--accent-strong)}
