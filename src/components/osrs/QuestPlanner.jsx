@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import catalog from "../../data/osrs-quests.json";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
-import { levelAt, plan, skills, xpAt } from "../../lib/osrs-plan.mjs";
+import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
 
 const key = "avinoc-osrs-plan-v1";
-const initial = { selected: [], completed: [], entries: {}, preferred: "Construction", rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null };
+const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null };
 const fmt = new Intl.NumberFormat("en-US");
 const comma = n => fmt.format(n);
 const example = { ...initial, selected:["client","tower","bone"], completed:["druid"], entries:{ Construction:"100", Agility:"1154", Herblore:"1154", Thieving:"4000", Mining:"2500", Crafting:"0" } };
@@ -25,7 +25,7 @@ export default function QuestPlanner() {
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
-      if (saved && typeof saved === "object" && Array.isArray(saved.selected) && Array.isArray(saved.completed)) set({...initial, ...saved});
+      if (saved && typeof saved === "object" && Array.isArray(saved.selected) && Array.isArray(saved.completed)) set({...initial, ...saved, preferred:restoreLampPreference(saved.preferred,saved.lampPreferenceVersion), lampPreferenceVersion:2});
     } catch { setStorageOk(false); }
     setReady(true);
   }, []);
@@ -75,8 +75,9 @@ export default function QuestPlanner() {
   const change = (field,value) => set(m => ({...m, [field]:value}));
   const quests = [...catalog.quests, ...model.custom];
   const xp = gameXP(model.entries,model.mode);
-  const result = plan(quests, model.selected, model.completed, xp, model.preferred, model.strategy);
-  const needed = new Set([model.preferred,...result.rows.map(r=>r.skill)]);
+  const lampSkill=resolveLampSkill(model.account,model.preferred);
+  const result = plan(quests, model.selected, model.completed, xp, lampSkill, model.strategy);
+  const needed = new Set([lampSkill,...result.rows.map(r=>r.skill)]);
   const relevant = skills.filter(s=>needed.has(s));
   const construction = result.rows.find(r=>r.skill==="Construction");
   const queued = new Set(result.ordered.map(q=>q.id));
@@ -155,7 +156,7 @@ export default function QuestPlanner() {
     </section>
     <div className="qp-bar">
       <p>{storageOk?"Your quest queue stays in this browser. Lookup sends only the name to the data source.":"Browser storage is unavailable. This plan will not be saved."}</p>
-      <div><button type="button" onClick={()=>{set({...example, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy});setFilter("");setLookup({pending:false,message:""});}} disabled={lookup.pending}>Load example</button>{" "}
+      <div><button type="button" onClick={()=>{set({...example, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setLookup({pending:false,message:""});}} disabled={lookup.pending}>Load example</button>{" "}
       <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setLookup({pending:false,message:""});}}} disabled={lookup.pending}>Clear plan</button></div>
     </div>
     <section className="qp-routes">
@@ -194,7 +195,7 @@ export default function QuestPlanner() {
         <p className="qp-kicker">02 / CURRENT STATS</p><h2 id="qp-skills">Enter your skills</h2>
         <div className="qp-settings">
           <label className="qp-field">Enter as<select value={model.mode} onChange={e=>switchMode(e.target.value)}><option value="xp">Exact XP</option><option value="level">Base level</option></select></label>
-          <label className="qp-field">Preferred lamp skill<select value={model.preferred} onChange={e=>change("preferred",e.target.value)}>{skills.map(s=><option key={s}>{s}</option>)}</select></label>
+          <label className="qp-field">Preferred lamp skill<select value={model.preferred} onChange={e=>change("preferred",e.target.value)}><option value="auto">Automatic · {defaultLampSkill(model.account)}</option>{skills.map(s=><option key={s}>{s}</option>)}</select></label>
         </div>
         <label className="qp-field">Training strategy<select value={model.strategy} onChange={e=>change("strategy",e.target.value)}><option value="first">Train before all quests</option><option value="as-needed">Train as each quest needs it</option></select></label>
         <p className="qp-muted">{model.mode==="level"?"Level-only estimates use XP at the start of that level.":"Enter the XP shown in game for an exact training gap."} Blank skills use level 1 (Hitpoints 10).</p>
@@ -215,7 +216,7 @@ export default function QuestPlanner() {
           <tbody>{result.rows.map(r=><tr key={r.skill}><th scope="row">{r.skill}{!r.provided&&<small>Default start</small>}</th><td>{r.target??"—"}</td><td>{comma(r.train)}</td><td>{comma(r.reward)}</td><td>{comma(r.lamp)}</td><td>{levelAt(r.end)}</td></tr>)}</tbody>
         </table></div>}
         {construction&&model.rate!==""&&Number(model.rate)>=0&&Number(model.rate)<=100000&&<p><strong>Construction training estimate:</strong> {comma(Math.round(construction.train*Number(model.rate)))} GP at your rate.</p>}
-        {result.unassigned.length>0&&<p className="qp-warning">{comma(result.unassigned.reduce((sum,l)=>sum+l.xp,0))} lamp XP not assigned. {Array.from(new Set(result.unassigned.map(l=>l.name+" (requires level "+l.min+")"))).join(", ")}. Ineligible lamps aren’t counted in the projection.</p>}
+        {result.unassigned.length>0&&<p className="qp-warning">{comma(result.unassigned.reduce((sum,l)=>sum+l.xp,0))} lamp XP not assigned. {Array.from(new Set(result.unassigned.map(l=>l.name+" ("+(l.reason ?? "requires level "+l.min)+")"))).join(", ")}. Ineligible lamps aren’t counted in the projection.</p>}
         <details open><summary>Quest order &amp; checks</summary>
           <ol className="qp-order">{result.ordered.map(q=><li key={q.id}>{q.source?<a href={q.source}>{q.name}</a>:q.name}{result.before[q.id]?.map(t=><small key={t.skill}>Before this quest: train {t.skill} to {t.level} (+{comma(t.xp)} XP).</small>)}{q.notes.map(n=><small key={n}>{n}</small>)}</li>)}</ol>
         </details>

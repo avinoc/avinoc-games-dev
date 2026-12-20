@@ -12,6 +12,13 @@ for (let i = 1; i < 99; i++) {
 }
 export const xpAt = (level) => table[level] ?? 0;
 export const levelAt = (xp) => table.findLastIndex((threshold) => threshold <= xp);
+export const defaultLampSkill = (account) => account === "iron" ? "Herblore" : "Construction";
+export const resolveLampSkill = (account, preference) => skills.includes(preference) ? preference : defaultLampSkill(account);
+export function restoreLampPreference(savedPreference, savedVersion) {
+  // The old UI always stored Construction, even if the player never made a choice.
+  if (savedPreference === "Construction" && savedVersion !== 2) return "auto";
+  return skills.includes(savedPreference) ? savedPreference : "auto";
+}
 export function plan(quests, selected, completed, xp, preference, strategy="first") {
   const byId = new Map(quests.map(q => [q.id, q]));
   const ordered = [];
@@ -32,7 +39,9 @@ export function plan(quests, selected, completed, xp, preference, strategy="firs
   const startingXP = (s) => xp[s] ?? (s === "Hitpoints" ? xpAt(10) : 0);
   const baseline = (s) => strategy==="as-needed" ? startingXP(s) : Math.max(startingXP(s), xpAt(targets[s] ?? 1));
   const trained={}, before={};
+  let herbloreUnlocked = completedSet.has("druid") || startingXP("Herblore") >= xpAt(3);
   for (const q of ordered) {
+    if (q.id === "druid") herbloreUnlocked = true;
     if (strategy==="as-needed") {
       before[q.id]=[];
       for (const [s,l] of Object.entries(q.requirements)) {
@@ -45,10 +54,11 @@ export function plan(quests, selected, completed, xp, preference, strategy="firs
     for (const lamp of q.lamps) {
       for (let i = 0; i < (lamp.count ?? 1); i++) {
         const available = baseline(preference) + (trained[preference] ?? 0) + (fixed[preference] ?? 0) + (choice[preference] ?? 0);
-        if (available >= xpAt(lamp.min) && (!lamp.skills || lamp.skills.includes(preference))) {
+        const locked = preference === "Herblore" && !herbloreUnlocked;
+        if (!locked && available >= xpAt(lamp.min) && (!lamp.skills || lamp.skills.includes(preference))) {
           choice[preference] = (choice[preference] ?? 0) + lamp.xp;
         } else {
-          unassigned.push({ name:q.name, xp:lamp.xp, min:lamp.min });
+          unassigned.push({ name:q.name, xp:lamp.xp, min:lamp.min, ...(locked ? {reason:"unlock Herblore via Druidic Ritual first"} : {}) });
         }
       }
     }

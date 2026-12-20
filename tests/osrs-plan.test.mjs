@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { levelAt, xpAt, plan, skills } from "../src/lib/osrs-plan.mjs";
+import { levelAt, xpAt, plan, skills, resolveLampSkill, restoreLampPreference } from "../src/lib/osrs-plan.mjs";
 const { quests } = JSON.parse(readFileSync(new URL("../src/data/osrs-quests.json", import.meta.url), "utf8"));
 const run = (selected, completed = [], xp = {}, preference = "Construction") => plan(quests, selected, completed, xp, preference);
 test("OSRS level thresholds and exact boundary", () => {
@@ -47,4 +47,25 @@ test("Iron route counts early quest XP before later training", () => {
   assert.deepEqual(result.before.giants,[]);
   assert.equal(result.before.crest.find(r=>r.skill==="Smithing").level,40);
   assert.equal(run(["knight","giants","crest"]).rows.find(r=>r.skill==="Smithing").train,xpAt(40));
+});
+test("Automatic lamp destinations follow account mode; any manual choice wins", () => {
+ assert.equal(resolveLampSkill("main","auto"),"Construction");
+ assert.equal(resolveLampSkill("iron","auto"),"Herblore");
+ assert.equal(resolveLampSkill("iron","Construction"),"Construction");
+ assert.equal(resolveLampSkill("main","Herblore"),"Herblore");
+ assert.equal(restoreLampPreference("Construction",undefined),"auto");
+ assert.equal(restoreLampPreference("Construction",2),"Construction");
+ assert.equal(restoreLampPreference("Prayer",undefined),"Prayer");
+});
+test("Herblore lamps are not claimed before Druidic Ritual is available", () => {
+ const locked=run(["client"],[],{},"Herblore");
+ assert.equal(locked.unassigned.length,3);
+ assert.match(locked.unassigned[0].reason,/Druidic Ritual/);
+ const unlocked=run(["druid","client"],[],{},"Herblore");
+ assert.equal(unlocked.unassigned.length,0);
+ const herblore=unlocked.rows.find(r=>r.skill==="Herblore");
+ assert.equal(herblore.lamp,1300);
+ assert.equal(herblore.end,1550);
+ const alreadyUnlocked=run(["client"],[],{Herblore:250},"Herblore");
+ assert.equal(alreadyUnlocked.rows.find(r=>r.skill==="Herblore").lamp,1300);
 });

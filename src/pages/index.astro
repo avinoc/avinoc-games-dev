@@ -1,87 +1,95 @@
 ---
 import HubLayout from "../layouts/HubLayout.astro";
-const base = import.meta.env.BASE_URL;
-const current = [
-  { name:"Old School RuneScape", kind:"Planner · Beta", theme:"osrs", text:"Separate AFK training targets from the XP your quest queue will award.", href:"osrs/quest-planner/" },
-  { name:"Epic Seven", kind:"Guides", theme:"epic", text:"Open the existing guide library, including Ancient Inheritance.", href:"epicseven/guides/" },
-  { name:"Chaos Zero Nightmare", kind:"Tools", theme:"czn", text:"Compare cards, review event scores, and browse saved build packs.", href:"chaoszero/" },
+const base=import.meta.env.BASE_URL;
+const books=[
+  {id:"osrs",name:"Old School RuneScape",type:"Character planner",text:"Turn your quest queue into training goals and an Ironman supply run.",href:"osrs/quest-planner/",action:"Open planner",art:"assets/home/workbench-key-art.webp"},
+  {id:"epic",name:"Epic Seven",type:"Guide library",text:"Browse the existing guides, including the Ancient Inheritance primer.",href:"epicseven/guides/",action:"Browse guides"},
+  {id:"chaos",name:"Chaos Zero Nightmare",type:"Cards & builds",text:"Compare card overlap, review event scores, and browse saved build packs.",href:"chaoszero/",action:"Explore tools",art:"assets/chaoszero/portraits/sereniel.webp"},
 ];
-const watchlist = ["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
+const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
 ---
-<HubLayout title="Project Avinoc | Gaming Workbench" description="Practical planners and reference tools for the games Project Avinoc follows.">
-  <div class="container workbench">
-    <section class="bench-hero" style={`--hero-art: url('${base}assets/home/workbench-horizon.svg')`}>
-      <div class="bench-copy">
-        <p class="bench-label"><span></span> THE GAMING WORKBENCH</p>
+<HubLayout title="Project Avinoc | Gaming Workbench" description="Game-specific tools and reference guides, starting with the OSRS Ironman quest planner.">
+  <div class="av-home">
+    <section class="av-hero" style={`--hero-art:url('${base}assets/home/workbench-key-art.webp')`}>
+      <div class="av-hero-frame" aria-hidden="true"></div>
+      <div class="container av-hero-copy">
+        <p class="av-eyebrow">GAME TOOLS &amp; GUIDES</p>
         <h1>Project Avinoc</h1>
-        <p class="bench-lead">Plan your next unlock.  Pack for the quest.  Get back in the game.</p>
-        <div class="bench-actions"><a class="bench-primary" href={`${base}osrs/quest-planner/`}>Open OSRS Quest Planner <span aria-hidden="true">→</span></a><a href="#game-sections">Browse tools ↓</a></div>
-      </div>
-      <aside class="bench-preview" aria-label="Example of the OSRS planner">
-        <div class="bench-preview-top"><strong>OSRS / QUEST PLANNER</strong><span>FIELD NOTE 01</span></div>
-        <dl>
-          <div><dt>TRAIN BEFORE QUESTS</dt><dd>1,054 XP <small>to Construction 10</small></dd></div>
-          <div><dt>GAIN FROM QUESTS</dt><dd>2,300 XP <small>fixed + lamps</small></dd></div>
-          <div><dt>FINISH AT</dt><dd>Level 17 <small>Construction</small></dd></div>
-        </dl>
-        <p>Tower of Life + Client of Kourend chain, starting at 100 Construction XP.</p>
-      </aside>
-    </section>
-    <section id="game-sections" class="bench-section" aria-labelledby="tools-heading">
-      <p class="bench-label">AVAILABLE NOW</p><h2 id="tools-heading">Tools &amp; guides</h2>
-      <div class="bench-grid">
-        {current.map((game) => <a class:list={["bench-card",game.theme]} href={`${base}${game.href}`}>
-          <span class:list={["bench-tag",game.theme]}>{game.kind}</span><h3>{game.name}</h3><p>{game.text}</p><span class="bench-arrow" aria-hidden="true">↗</span>
-        </a>)}
+        <p class="av-tagline">Find the right tool for your next session.</p>
+        <a class="av-cta" href="#game-sections">Explore games <span aria-hidden="true">↓</span></a>
+        <a class="av-quick" href={`${base}osrs/quest-planner/`}>Go straight to the OSRS planner <span aria-hidden="true">→</span></a>
       </div>
     </section>
-    <section class="bench-section bench-secondary" aria-labelledby="watch-heading">
-      <div class="bench-info"><p class="bench-label">ON THE WATCHLIST</p><h2 id="watch-heading">Games we’re following</h2><p>No dedicated tools yet.</p><ul class="bench-chips">{watchlist.map(game=><li>{game}</li>)}</ul></div>
-      <div class="bench-info" id="archive"><p class="bench-label">PRESERVED, NOT ACTIVELY UPDATED</p><h2>Archive</h2><ul class="bench-links">
-        <li><a href={`${base}lagrange/fleet-builder/`}>Infinite Lagrange Fleet Builder ↗</a></li>
-        <li><a href={`${base}starsavior/`}>Star Savior guides ↗</a></li>
-      </ul></div>
-    </section>
+
+    <div class="container av-content">
+      <section class="av-games" id="game-sections" aria-labelledby="av-games-title">
+        <header class="av-heading">
+          <div><p class="av-eyebrow">PICK A GAME</p><h2 id="av-games-title">Tools &amp; guides</h2></div>
+          <a href={`${base}search/`}>Search the site <span aria-hidden="true">↗</span></a>
+        </header>
+        <div class="av-cards">
+          {books.map(g=><a class:list={["av-game",g.id]} href={`${base}${g.href}`}>
+            <div class="av-game-art" aria-hidden="true" style={g.art?`--game-art:url('${base}${g.art}')`:undefined}></div>
+            {g.id==="epic"&&<div class="av-crest" aria-hidden="true"><svg width="154" height="154" viewBox="0 0 120 120" fill="none"><path d="M60 4 101 33v54l-41 29-41-29V33L60 4Z" stroke="currentColor" stroke-width="1.2"/><path d="m60 20 31 22v36l-31 22-31-22V42l31-22Z" stroke="currentColor" stroke-width=".7"/><path d="m60 33 6 19 18 8-18 7-6 19-7-19-17-7 17-8 7-19Z" fill="currentColor"/><circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width=".55" stroke-dasharray="2 4"/></svg></div>}
+            <div class="av-game-body">
+              <span class="av-category">{g.type}</span><h3>{g.name}</h3><p>{g.text}</p><strong>{g.action} <span aria-hidden="true">→</span></strong>
+            </div>
+          </a>)}
+        </div>
+      </section>
+
+      <section class="av-lower" aria-label="Other games and archive">
+        <div><p class="av-eyebrow">GAMES WE’RE FOLLOWING</p><h2>On the radar</h2><p class="av-muted">No dedicated tools yet.</p><ul class="av-watch">{watch.map(game=><li>{game}</li>)}</ul></div>
+        <div id="archive"><p class="av-eyebrow">PRESERVED, NOT ACTIVELY UPDATED</p><h2>Archive</h2><ul class="av-archive">
+          <li><a href={`${base}lagrange/fleet-builder/`}>Infinite Lagrange Fleet Builder →</a></li>
+          <li><a href={`${base}starsavior/`}>Star Savior guides →</a></li>
+        </ul></div>
+      </section>
+    </div>
   </div>
 </HubLayout>
 <style>
-.workbench{max-width:1240px;padding-block:1.35rem 3.5rem}
-.bench-hero{display:grid;grid-template-columns:1.23fr .92fr;gap:clamp(1.2rem,5vw,3.4rem);align-items:center;padding:clamp(1.1rem,5vw,3.1rem);border:1px solid var(--hero-border);border-radius:var(--radius-lg);background:linear-gradient(90deg,#070e1af5 4%,#0a1826d9 40%,#0b172926 100%), var(--hero-art) center / cover no-repeat,#0b1729;box-shadow:0 20px 70px #020916a3;min-height:420px}
-.bench-label,.bench-preview-top,.bench-preview dt,.bench-tag{font-size:.74rem;font-weight:700;letter-spacing:.115em;color:var(--accent-strong)}
-.bench-label span{display:inline-block;width:.56rem;height:.56rem;margin-right:.35rem;border-radius:50%;background:var(--accent);vertical-align:.04rem}
-.bench-hero h1{margin:.3rem 0 .8rem;font:700 clamp(2.5rem,7vw,5.35rem)/.93 "Space Grotesk",sans-serif;letter-spacing:-.065em;color:#f8f5ed;text-shadow:0 12px 36px #02070b}
-.bench-hero .bench-label{color:#91deff}
-.bench-hero .bench-copy .bench-actions a:not(.bench-primary){color:#e5f3fa}
-.bench-lead{font-size:clamp(1rem,2vw,1.27rem);max-width:34ch;color:#cbdcea;line-height:1.5}
-.bench-actions{display:flex;align-items:center;gap:.7rem 1.15rem;flex-wrap:wrap;margin-top:1.4rem;font-weight:700}
-.bench-actions a{display:inline-flex;align-items:center;min-height:44px}
-.bench-primary{gap:.6rem;border-radius:.7rem;padding:.6rem .85rem;background:var(--button-end);color:#231604}
-.bench-actions a:hover,.bench-links a:hover{text-decoration:underline;text-underline-offset:.22em}
-.bench-preview{padding:1rem 1.2rem;background:#0b1725e8;border:1px solid #6299b374;border-radius:var(--radius-md);backdrop-filter:blur(10px);box-shadow:0 14px 42px #030b14ab}
-.bench-preview-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
-.bench-preview-top strong{color:#ffd096}.bench-preview-top span{color:#9abacf}
-.bench-preview dl{margin:.75rem 0}
-.bench-preview dl>div{padding:.6rem 0;border-top:1px solid var(--line)}
-.bench-preview dt{color:#a7c4dc}
-.bench-preview dd{margin:0;color:#ffefdb;font-size:1.37rem;font-weight:700;letter-spacing:-.035em}
-.bench-preview small{font-weight:500;font-size:.78rem;letter-spacing:0;color:#a7c4dc}
-.bench-preview p{color:#a7c4dc;font-size:.85rem}.bench-card p,.bench-info p:not(.bench-label){color:var(--text-soft);font-size:.9rem}
-.bench-section{margin-top:1.8rem;scroll-margin-top:5.5rem}
-.bench-section h2{font-size:clamp(1.38rem,4vw,1.9rem);margin:.15rem 0 .65rem;font-weight:700;color:var(--ink)}
-.bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
-.bench-card,.bench-info{display:block;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius-md);padding:1rem}
-.bench-card{position:relative;padding:1.4rem 2rem 1.2rem 1rem;min-height:145px;border-top:3px solid var(--lane)}
-.bench-card.osrs{--lane:#c19052;background:linear-gradient(130deg,#7e5b2a25,transparent 80%),var(--surface-1)}
-.bench-card.epic{--lane:#9774d3;background:linear-gradient(130deg,#8965c825,transparent 80%),var(--surface-1)}
-.bench-card.czn{--lane:#ca557a;background:linear-gradient(130deg,#8d395b33,transparent 80%),var(--surface-1)}
-.bench-tag{color:var(--text-soft)}
-.bench-card:hover,.bench-card:focus-visible{border-color:var(--accent-ice)}
-.bench-card h3{font-size:1.12rem;font-weight:700;color:var(--ink);margin:.25rem 0}
-.bench-arrow{position:absolute;right:1rem;top:.9rem;color:var(--accent-strong)}
-.bench-secondary{display:grid;grid-template-columns:1.25fr 1fr;gap:.85rem}
-.bench-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
-.bench-chips li{background:var(--surface-2);border:1px solid var(--line);padding:.31rem .55rem;border-radius:999px;font-size:.83rem}
-.bench-links li{margin:.36rem 0}
-#archive{scroll-margin-top:5.5rem}
-@media(max-width:760px){.bench-hero,.bench-grid,.bench-secondary{grid-template-columns:1fr}.bench-hero{min-height:unset;background-position:center,right center}.bench-preview{padding:.8rem 1rem}.bench-preview dl{margin:.35rem 0}.bench-preview dl>div{padding:.38rem 0}.bench-card{min-height:unset}}
+.av-home{padding-bottom:4rem;isolation:isolate;background:linear-gradient(transparent 10%,var(--bg) 57%)}
+.av-hero{position:relative;display:grid;place-items:center;isolation:isolate;min-height:clamp(25rem,43vw,35rem);background:#101d2d;border-bottom:1px solid #679ead58}
+.av-hero:before,.av-hero:after,.av-hero-frame{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.av-hero:before{background:var(--hero-art) center 51% / cover no-repeat}
+.av-hero:after{background:radial-gradient(ellipse at 50% 45%,#081221bd 1%,#08122145 50%,transparent 72%),linear-gradient(0deg,#07111df2 0%,transparent 26%,transparent 76%,#07111d65 100%)}
+.av-hero-frame{inset:16px 20px;border:1px solid #d7e8ed52;border-radius:2px;box-shadow:inset 0 0 60px #0004}
+.av-hero-copy{text-align:center;max-width:900px;padding:4rem 1rem 4.5rem;color:#f9faff}
+.av-eyebrow{margin:0 0 .45rem;font:700 .74rem/1.4 "Space Grotesk",sans-serif;letter-spacing:.19em;color:var(--accent-strong)}
+.av-hero .av-eyebrow{color:#bce8fa;text-shadow:0 2px 12px #000}
+.av-hero h1{margin:0;font:700 clamp(3rem,9vw,7.15rem)/.94 "Space Grotesk",sans-serif;letter-spacing:-.075em;color:#fff9eb;text-shadow:0 5px 42px #020711e6}
+.av-tagline{margin:.8rem auto 1.4rem;font-size:clamp(1rem,2vw,1.24rem);color:#f0faff;text-shadow:0 2px 14px #000}
+.av-cta{display:inline-flex;align-items:center;min-height:44px;gap:.5rem;padding:.57rem .95rem;border-radius:.4rem;background:#ffc774;color:#201308;font-weight:700;box-shadow:0 5px 24px #0009}
+.av-quick{display:block;width:fit-content;margin:.65rem auto 0;padding:.25rem;color:#eaf6fc;text-shadow:0 2px 12px #000;font-size:.89rem;text-decoration:underline;text-underline-offset:.2rem}
+.av-content{max-width:1190px}
+.av-games{scroll-margin-top:9rem;margin:1.6rem 0 2.2rem}
+.av-heading{display:flex;align-items:end;justify-content:space-between;gap:.8rem;margin-bottom:.85rem}
+.av-heading h2,.av-lower h2{margin:0;color:var(--ink);font:700 clamp(1.35rem,4vw,2rem)/1.12 "Space Grotesk",sans-serif;letter-spacing:-.03em}
+.av-heading>a,.av-archive a{text-decoration:underline;text-underline-offset:.22em;font-size:.91rem}
+.av-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.av-game{display:flex;align-items:end;position:relative;isolation:isolate;overflow:hidden;min-height:17rem;outline-offset:4px;border:1px solid var(--tint);border-radius:.85rem;background:#0e1825;color:#f8fafb;box-shadow:0 12px 28px #0005}
+.av-game.osrs{--tint:#bb904a;--accent-card:#fbd499}
+.av-game.epic{--tint:#8668bd;--accent-card:#e4d4ff}
+.av-game.chaos{--tint:#ab567b;--accent-card:#ffb4d0}
+.av-game-art{position:absolute;inset:0;z-index:-2;background:var(--game-art) center/cover no-repeat;transition:transform .25s ease}
+.av-game:hover .av-game-art{transform:scale(1.05)}
+.av-game.osrs .av-game-art{background-position:15% center}
+.av-game.epic .av-game-art{background:radial-gradient(ellipse at 75% 35%,#7757aa,#31234e 50%,#10102a)}
+.av-game.chaos .av-game-art{background-size:auto 120%;background-position:right -5px;background-color:#4c2948}
+.av-game:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070c16 2%,#0a1120db 40%,transparent 93%),linear-gradient(90deg,#080e1a7d 12%,transparent 90%)}
+.av-crest{position:absolute;top:.3rem;right:.6rem;color:#dfbafd;opacity:.8;z-index:-2;transform:rotate(-7deg)}
+.av-game-body{padding:1.25rem;position:relative}
+.av-category{color:var(--accent-card);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+.av-game h3{margin:.28rem 0;font:700 clamp(1.22rem,2.5vw,1.65rem)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff8eb}
+.av-game p{font-size:.93rem;color:#e2e5ed;margin:.45rem 0 .55rem;max-width:32ch}
+.av-game strong{color:var(--accent-card);font-size:.89rem}
+.av-lower{display:grid;grid-template-columns:1.25fr 1fr;gap:1rem;border-top:1px solid var(--line);padding-top:1.1rem}
+.av-watch{display:flex;flex-wrap:wrap;gap:.5rem;margin:.55rem 0}
+.av-watch li{border:1px solid var(--line);background:var(--surface-1);border-radius:.3rem;padding:.26rem .5rem;font-size:.86rem}
+.av-muted{color:var(--text-soft);margin:.3rem 0;font-size:.88rem}
+.av-archive{display:grid;gap:.45rem;margin-top:.65rem}
+#archive{scroll-margin-top:9rem}
+@media(max-width:760px){.av-hero{min-height:24rem}.av-hero-frame{inset:10px}.av-hero-copy{padding:3.6rem 1rem}.av-hero:before{background-position:52% 48%}.av-cards{grid-template-columns:1fr}.av-game{min-height:13rem}.av-lower{grid-template-columns:1fr}.av-crest{top:0}.av-game.chaos .av-game-art{background-size:auto 125%}}
+@media(prefers-reduced-motion:reduce){.av-game-art{transition:none}}
 </style>
