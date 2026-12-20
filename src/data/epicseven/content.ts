@@ -3,6 +3,7 @@ export interface GuideMeta {
   slug: string;
   summary: string;
   updatedAt: string;
+  archiveLabel?: string;
   category: string;
   routeGroup: string;
   sourceTabs: string[];
@@ -21,6 +22,7 @@ const guideEntries: GuideMeta[] = [
     summary:
       "A first-day guide for Ancient Inheritance in Epic Seven — what units to pick, what relics to look for, team building strategy, and guild coordination tips for Season 16.",
     updatedAt: "2026-04-06",
+    archiveLabel: "Archived · Season 16",
     status: "published",
     category: "starter",
     routeGroup: "guides",

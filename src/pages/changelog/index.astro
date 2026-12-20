@@ -1,0 +1,14 @@
+---
+import HubLayout from "../../layouts/HubLayout.astro";
+import AtlasHero from "../../components/shared/AtlasHero.astro";
+import { Content as Changes } from "../../../docs/CHANGELOG.md";
+---
+<HubLayout title="Changelog | Project Avinoc" description="What changed, why it changed, and what was verified before release.">
+  <AtlasHero compact eyebrow="PROJECT AVINOC" title="Changelog" summary="What changed, what was checked, and what’s waiting for approval." />
+  <article class="container panel prose change-log" aria-label="Project change history"><Changes /></article>
+</HubLayout>
+<style>
+.change-log {max-width:64rem;padding:clamp(1rem,4vw,2rem);margin-bottom:3rem;}
+.change-log :global(h1) {display:none;}
+.change-log :global(h2:first-of-type) {margin-top:0;}
+</style>

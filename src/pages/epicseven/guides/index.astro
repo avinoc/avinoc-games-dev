@@ -15,9 +15,9 @@ const base = import.meta.env.BASE_URL;
     <div class="card-grid">
       {guides.map((guide) => (
         <a class="content-card library-entry" href={`${base}epicseven/guides/${guide.slug}/`}>
-          <span class="eyebrow">Field guide</span><h2>{guide.title}</h2>
+          <span class="eyebrow">{guide.archiveLabel ?? "Field guide"}</span><h2>{guide.title}</h2>
           <p>{guide.summary}</p>
-          <div class="library-meta"><time datetime={guide.updatedAt}>Updated {guide.updatedAt}</time><strong>Read guide →</strong></div>
+          <div class="library-meta"><time datetime={guide.updatedAt}>{guide.archiveLabel ? "Reviewed" : "Updated"} {guide.updatedAt}</time><strong>Read guide →</strong></div>
         </a>
       ))}
     </div>

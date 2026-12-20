@@ -3,10 +3,12 @@ import HubLayout from "../layouts/HubLayout.astro";
 const base=import.meta.env.BASE_URL;
 const books=[
   {id:"osrs",name:"Old School RuneScape",type:"Character planner",text:"Turn your quest queue into training goals and an Ironman supply run.",href:"osrs/quest-planner/",action:"Open planner",art:"assets/home/workbench-key-art.webp"},
-  {id:"epic",name:"Epic Seven",type:"Guide library",text:"Browse the existing guides, including the Ancient Inheritance primer.",href:"epicseven/",action:"Explore Epic Seven",art:"assets/home/epicseven-key-art.webp"},
+  {id:"epic",name:"Epic Seven",type:"Hero builds",text:"Find Molagora priorities, gear, and tested PvP lineups.",href:"epicseven/",action:"Explore Epic Seven",art:"assets/home/epicseven-key-art.webp"},
   {id:"chaos",name:"Chaos Zero Nightmare",type:"Cards & builds",text:"Compare card overlap, review event scores, and browse saved build packs.",href:"chaoszero/",action:"Explore tools",art:"assets/chaoszero/portraits/sereniel.webp"},
+  {id:"eft",name:"Escape from Tarkov",type:"PvE pilot",text:"Ground Zero exit requirements, with a map link.",href:"eft/extract-finder/",action:"Check extracts",art:""},
+  {id:"poe2",name:"Path of Exile 2",type:"Crafting tool",text:"Compare your crafting odds and costs with a trade quote.",href:"poe2/crafting-notes/",action:"Compare costs",art:""},
 ];
-const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
+const watch=["Star Citizen","Warframe"];
 ---
 <HubLayout title="Project Avinoc | Gaming Workbench" description="Game-specific tools and reference guides, starting with the OSRS Ironman quest planner.">
   <div class="av-home">
@@ -42,6 +44,7 @@ const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
         <div id="archive"><p class="av-eyebrow">PRESERVED, NOT ACTIVELY UPDATED</p><h2>Archive</h2><ul class="av-archive">
           <li><a href={`${base}lagrange/fleet-builder/`}>Infinite Lagrange Fleet Builder →</a></li>
           <li><a href={`${base}starsavior/`}>Star Savior guides →</a></li>
+          <li><a href={`${base}epicseven/guides/ancient-inheritance-primer/`}>Ancient Inheritance · Season 16 →</a></li>
         </ul></div>
       </section>
     </div>
@@ -71,11 +74,15 @@ const watch=["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
 .av-game.osrs{--tint:#bb904a;--accent-card:#fbd499}
 .av-game.epic{--tint:#8668bd;--accent-card:#e4d4ff}
 .av-game.chaos{--tint:#ab567b;--accent-card:#ffb4d0}
+.av-game.eft{--tint:#9da751;--accent-card:#e4eaa1}
+.av-game.poe2{--tint:#bd8458;--accent-card:#f9dba0}
 .av-game-art{position:absolute;inset:0;z-index:-2;background:var(--game-art) center/cover no-repeat;transition:transform .25s ease}
 .av-game:hover .av-game-art{transform:scale(1.05)}
 .av-game.osrs .av-game-art{background-position:15% center}
 .av-game.epic .av-game-art{background-position:72% 36%;background-color:#31234e}
 .av-game.chaos .av-game-art{background-size:auto 120%;background-position:right -5px;background-color:#4c2948}
+.av-game.eft .av-game-art{background:repeating-linear-gradient(115deg,transparent 0 29px,#d5dead25 30px 31px,transparent 32px 53px),linear-gradient(145deg,#344c3d,#727a43)}
+.av-game.poe2 .av-game-art{background:radial-gradient(ellipse at 82% 0,#a86c42,transparent 76%),repeating-radial-gradient(circle at 78% 8%,#f6c57a24 0 1px,transparent 2px 22px),#392431}
 .av-game:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070c16 2%,#0a1120db 40%,transparent 93%),linear-gradient(90deg,#080e1a7d 12%,transparent 90%)}
 .av-game-body{padding:1.25rem;position:relative}
 .av-category{color:var(--accent-card);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750}

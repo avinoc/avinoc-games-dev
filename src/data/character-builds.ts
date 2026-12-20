@@ -19,7 +19,7 @@ export const epicBuilds:CharacterBuild[] = [{
     officialReference:"https://www.youtube.com/watch?v=AQveoHJNWR0",
   },
   rows:[
-    {label:"Molagora",value:"S3 +3 first · 3 Mola",detail:"5 → 4 turn cooldown. Damage upgrade: +0/+5/+3 (14 total)."},
+    {label:"Molagora",value:"S3 +3 first · 3 Mola",detail:"5 → 4 turn cooldown. Damage setup: S1 +0 / S2 +5 / S3 +3 · 14 Mola total."},
     {label:"Gear",value:"Speed + Health",detail:"Speed boots · HP%/DEF% neck · HP% or Effectiveness ring."},
     {label:"Stats",value:"Speed and bulk, no crit",detail:"20,200+ HP showed up in early RTA builds; not a minimum."},
     {label:"Artifact",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},

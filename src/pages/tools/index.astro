@@ -15,7 +15,7 @@ const base=import.meta.env.BASE_URL;
     <div class="directory-grid">
       {toolGroups.map(g=>
         <section id={`directory-${g.id}`} class:list={["tool-group",g.id]} aria-labelledby={`title-${g.id}`}>
-          <header style={`--group-art:url('${base}${g.art}')`}>
+          <header style={g.art ? `--group-art:url('${base}${g.art}')` : undefined}>
             <span>{g.label}</span><h2 id={`title-${g.id}`}>{g.name}</h2>
           </header>
           <ul>{g.tools.map(tool=><li><a href={`${base}${tool.href}`}><span><strong>{tool.name}</strong><small>{tool.summary}</small></span><b aria-hidden="true">→</b></a></li>)}</ul>
@@ -32,7 +32,9 @@ const base=import.meta.env.BASE_URL;
 .directory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start}
 .tool-group{--tint:#70b9d8;--chip:#b7ebff;border:1px solid color-mix(in srgb,var(--tint) 55%,var(--line));border-radius:.8rem;overflow:hidden;background:var(--surface-1);scroll-margin-top:8rem;box-shadow:0 12px 28px #0002}
 .tool-group.osrs{--tint:#b7945d;--chip:#ffe0a6}.tool-group.epic{--tint:#af8dd7;--chip:#efd8ff}.tool-group.chaos{--tint:#b46393;--chip:#ffc5e5}.tool-group.savior{--tint:#ceae6f;--chip:#ffe9bc}
-.tool-group header{min-height:8.5rem;display:flex;flex-direction:column;justify-content:end;padding:1.1rem;background:linear-gradient(90deg,#101624e8,#0d142044 90%),linear-gradient(0deg,#0e1524d9,transparent 95%),var(--group-art) center 40%/cover no-repeat;border-bottom:1px solid color-mix(in srgb,var(--tint) 40%,transparent)}
+.tool-group header{min-height:8.5rem;display:flex;flex-direction:column;justify-content:end;padding:1.1rem;background:linear-gradient(90deg,#101624e8,#0d142044 90%),linear-gradient(0deg,#0e1524d9,transparent 95%),var(--group-art,none) center 40%/cover no-repeat;border-bottom:1px solid color-mix(in srgb,var(--tint) 40%,transparent)}
+.tool-group.eft{--tint:#9da751;--chip:#e4eaa1}.tool-group.poe2{--tint:#bd8458;--chip:#f9dba0}
+.tool-group.eft header{background:linear-gradient(122deg,#26382d,#677045)}.tool-group.poe2 header{background:linear-gradient(122deg,#381e29,#754d36)}
 .tool-group.chaos header{background-position:center,center,right 15%;background-size:auto,auto,auto 180%;background-color:#452044}
 .tool-group header span{color:var(--chip);text-transform:uppercase;font-size:.72rem;font-weight:750;letter-spacing:.12em}
 .tool-group h2{color:#fff6f0;margin:.15rem 0 0;font:700 clamp(1.45rem,3vw,2.1rem)/1 "Space Grotesk",sans-serif}

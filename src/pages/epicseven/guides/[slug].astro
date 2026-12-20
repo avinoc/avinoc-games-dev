@@ -28,7 +28,7 @@ const relatedBuilds = getRelatedBuildsForGuide(guide.slug);
   description={guide.summary}
   game="epicseven"
 >
-  <AtlasHero tone="epic" compact eyebrow="EPIC SEVEN / FIELD GUIDE" art="assets/home/epicseven-key-art.webp"
+  <AtlasHero tone="epic" compact eyebrow={guide.archiveLabel ? `EPIC SEVEN / ${guide.archiveLabel}` : "EPIC SEVEN / FIELD GUIDE"} art="assets/home/epicseven-key-art.webp"
     title={guide.title}
     summary={guide.summary}
   />
@@ -36,7 +36,12 @@ const relatedBuilds = getRelatedBuildsForGuide(guide.slug);
   <section class="container stack field-guide">
     <DraftBadge status={guide.status} placement="inline" />
 
-    <CitationBanner sourceTabs={guide.sourceTabs} updatedAt={guide.updatedAt} />
+    {guide.archiveLabel && <p class="archive-note">Season 16 notes, preserved for reference. Check the in-game schedule for the active season.</p>}
+    {guide.slug==="ancient-inheritance-primer" ? <CitationBanner sourceTabs={guide.sourceTabs} updatedAt={guide.updatedAt} sourceContext={{
+      url:"https://www.youtube.com/watch?v=3Tp81QEdU6o",
+      lead:"Based on Tristen Wulf’s Season 16 Ancient Inheritance tutorial.",
+      citationText:"Tristen Wulf · YouTube · April 2026",
+    }} /> : <p>Reviewed <time datetime={guide.updatedAt}>{guide.updatedAt}</time></p>}
 
     <div class="field-guide-grid">
       <nav class="aside-card field-guide-nav" aria-label="Guide sections">
@@ -73,6 +78,7 @@ const relatedBuilds = getRelatedBuildsForGuide(guide.slug);
 
 <style>
 
+  .archive-note {margin:0;padding:.7rem 1rem;border-left:3px solid var(--accent);background:var(--surface-1);color:var(--text);border-radius:.35rem;}
   .field-guide {max-width:1190px;padding-bottom:3rem;}
   .field-guide-grid {display:grid;grid-template-columns:minmax(0,1fr) minmax(13rem,16rem);grid-template-areas:"content nav";align-items:start;gap:clamp(.75rem,3vw,1.5rem);}
   .field-guide-content {grid-area:content;min-width:0;padding:clamp(1rem,3.5vw,2.3rem);}

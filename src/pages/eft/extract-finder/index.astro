@@ -1,0 +1,91 @@
+---
+import HubLayout from "../../../layouts/HubLayout.astro";
+const base=import.meta.env.BASE_URL;
+const exits=[
+  {id:"nakatani",name:"Nakatani Basement Stairs",tag:"Basement",note:"Use the Nakatani building basement landmark on the map."},
+  {id:"emercom",name:"Emercom Checkpoint",tag:"Checkpoint",note:"Look for the checkpoint and medical tents."},
+  {id:"mira",name:"Mira Ave",tag:"Flare",note:"Check the green-flare requirement before committing."},
+  {id:"cordon",name:"Police Cordon V-Ex",tag:"Vehicle",note:"Bring the fee and check that the vehicle hasn’t left."},
+  {id:"coop",name:"Scav Checkpoint",tag:"Co-op",note:"Check co-op eligibility in-game. Don’t assume an AI Scav counts."},
+];
+---
+<HubLayout title="Ground Zero extracts | Escape from Tarkov" description="A manual Ground Zero extract checklist for PvE PMC raids, with conditions and a link to the map.">
+  <section class="container eft-extract" data-extract-finder>
+    <header class="brief">
+      <p class="eyebrow">ESCAPE FROM TARKOV / PVE PMC PILOT</p>
+      <h1>Ground Zero extracts</h1>
+      <p>Mark the exits your game lists and see what each one requires.</p>
+      <a class="back" href={`${base}tools/#directory-eft`}>← Tools</a>
+    </header>
+    <div class="finder-grid">
+      <form class="picker">
+        <fieldset>
+          <legend>Which exits are listed?</legend>
+          <p>Double-tap <kbd>O</kbd> with default controls. Only five extracts are covered.</p>
+          {exits.map(exit=><label class="exit">
+            <input type="checkbox" name="extract" value={exit.id}/><strong>{exit.name}</strong><span class="tag">{exit.tag}</span>
+          </label>)}
+        </fieldset>
+        <button type="reset">Clear selections</button>
+      </form>
+      <section class="report" aria-labelledby="eft-report-title">
+        <h2 id="eft-report-title">Your extract notes</h2>
+        <p data-eft-count role="status" aria-live="polite">No exits selected. The map and notes below are still available.</p>
+        <ul class="extract-notes" data-eft-notes>
+          {exits.map(exit=><li data-extract-note={exit.id}><strong>{exit.name}</strong><p>{exit.note}</p></li>)}
+        </ul>
+        <a class="map" href="https://tarkov.dev/map/ground-zero">Open Ground Zero map ↗</a>
+        <p class="lasting">Use landmarks to place yourself. This pilot doesn’t determine your spawn or confirm that an extract is open.</p>
+      </section>
+    </div>
+    <footer class="sources">Checked Dec. 20, 2026 · Web reference only. Nothing here reads or modifies the game. <a href="https://www.shacknews.com/article/141232/tarkov-ground-zero-guide">Ground Zero field guide ↗</a></footer>
+  </section>
+</HubLayout>
+<script>
+  for(const root of document.querySelectorAll<HTMLElement>("[data-extract-finder]")){
+    const form=root.querySelector<HTMLFormElement>("form");
+    const count=root.querySelector<HTMLElement>("[data-eft-count]");
+    if(!form||!count)continue;
+    const notes=root.querySelectorAll<HTMLElement>("[data-extract-note]");
+    function render(){
+      if(!form||!count)return;
+      const selected=new Set(new FormData(form).getAll("extract"));
+      for(const line of notes)line.hidden=selected.size>0&&!selected.has(line.dataset.extractNote??"");
+      count.textContent=selected.size===0?"No exits selected. The map and notes below are still available.":
+        `${selected.size} ${selected.size===1?"exit":"exits"} marked. Check the conditions in-game.`;
+    }
+    form.addEventListener("change",render);
+    form.addEventListener("submit",event=>event.preventDefault());
+    form.addEventListener("reset",()=>setTimeout(render,0));
+    window.addEventListener("pageshow",render);
+    render();
+  }
+</script>
+<style>
+.eft-extract{max-width:1190px;padding-block:1.5rem 3rem;display:grid;gap:1rem}
+.brief,.picker,.report{border:1px solid #a9af6e75;border-radius:.85rem}
+.brief{color:#faf7e6;padding:clamp(1.2rem,4vw,2.25rem);background:radial-gradient(ellipse at 95% 0,#676b34,transparent 60%),repeating-linear-gradient(116deg,transparent 0 3.55rem,#e9ed9944 3.6rem 3.68rem,transparent 3.75rem 5rem),#26322a}
+.brief h1{margin:.2rem 0 .45rem;color:#fff9e5;font:750 clamp(1.9rem,6vw,3.65rem)/1.03 "Space Grotesk",sans-serif}
+.brief p{margin:.3rem 0 .55rem;color:#f4f2d7}
+.brief .eyebrow{color:#e4e7a9}
+.back{color:#f1f1bc;font-size:.84rem;text-decoration:underline;text-underline-offset:.2em}
+.finder-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:.9rem;align-items:start}
+.picker,.report{padding:clamp(.85rem,3vw,1.35rem);background:var(--surface-1);color:var(--ink)}
+fieldset{padding:0;margin:0;min-width:0;border:0}
+legend,h2{font:750 1.3rem/1.18 "Space Grotesk",sans-serif;color:var(--ink);margin:0 0 .55rem}
+.picker p,.report p,.sources{color:var(--text-soft);margin:.4rem 0 .7rem;font-size:.88rem}
+.exit{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.55rem;min-height:48px;margin:.42rem 0;padding:.5rem .6rem;border:1px solid var(--line);background:var(--surface-2);border-radius:.48rem;cursor:pointer}
+.exit:has(input:checked){border-color:#9ea753;background:color-mix(in srgb,var(--surface-2),#9ea753 18%)}
+.exit input{width:1rem;height:1rem;accent-color:#9da745}
+.tag{font-size:.71rem;border:1px solid var(--line);color:var(--text-soft);border-radius:1rem;padding:.12rem .36rem;white-space:nowrap}
+.extract-notes{padding:0;margin:.3rem 0;list-style:none}
+.extract-notes li{border-bottom:1px solid var(--line);padding:.45rem 0}
+.extract-notes li p{margin:.12rem 0 0}
+button,.map{display:inline-flex;align-items:center;min-height:44px;margin-top:.55rem;padding:.4rem .8rem;border-radius:.42rem;font:inherit;font-weight:750}
+button{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+.map{color:#242916;background:#dfe79c;border:1px solid #dbe98c}
+.sources a{text-decoration:underline;text-underline-offset:.18em}
+kbd{border:1px solid var(--line);border-radius:.22rem;padding:0 .26rem}
+@media(max-width:740px){.finder-grid{grid-template-columns:1fr}}
+@media(max-width:390px){.exit{grid-template-columns:auto minmax(0,1fr)}.tag{grid-column:2;justify-self:start}}
+</style>

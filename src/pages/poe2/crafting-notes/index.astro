@@ -1,0 +1,78 @@
+---
+import HubLayout from "../../../layouts/HubLayout.astro";
+import AtlasHero from "../../../components/shared/AtlasHero.astro";
+const base=import.meta.env.BASE_URL;
+---
+<HubLayout title="Craft or buy? | Path of Exile 2" description="Compare your PoE2 craft odds and costs with a trade quote.">
+  <AtlasHero compact eyebrow="PATH OF EXILE 2 / CRAFTING" title="Craft or buy?" summary="Compare the average cost with your odds before you run out of attempts.">
+    <a href={`${base}tools/#directory-poe2`}>← Tools</a>
+  </AtlasHero>
+  <section class="container craft" aria-label="Craft comparison">
+    <form id="craft-inputs" class="content-card">
+      <h2>Your numbers</h2>
+      <p class="craft-note">Use the same currency throughout. The default 12.5% is an example, not verified game odds.</p>
+      <div class="craft-fields">
+        <label>Cost per attempt <input required name="cost" type="number" inputmode="decimal" min="0.000001" step="any" placeholder="e.g. 1" /></label>
+        <label>Success chance (%) <input required name="chance" type="number" inputmode="decimal" min="0.000001" max="100" step="any" value="12.5" /></label>
+        <label>Trade price <input required name="buy" type="number" inputmode="decimal" min="0.000001" step="any" placeholder="e.g. 15" /></label>
+        <label>Attempt limit <input required name="attempts" type="number" inputmode="numeric" min="1" max="1000000" step="1" value="8" /></label>
+        <label>Finishing cost if you succeed <input name="finish" type="number" inputmode="decimal" min="0" step="any" placeholder="Optional" /></label>
+      </div>
+      <button type="submit">Compare</button>
+      <noscript><p>The calculator requires JavaScript.</p></noscript>
+    </form>
+    <section class="content-card craft-results" aria-labelledby="craft-result-title" aria-live="polite">
+      <h2 id="craft-result-title">Craft vs. trade</h2>
+      <p id="craft-verdict" class="craft-verdict">Enter your costs and select Compare.</p>
+      <dl>
+        <div><dt>Average cost to succeed</dt><dd id="craft-mean">—</dd></div>
+        <div><dt>Chance by attempt limit</dt><dd id="craft-chance">—</dd></div>
+        <div><dt>Spend if every attempt misses</dt><dd id="craft-budget">—</dd></div>
+        <div><dt>Break-even odds at your trade price</dt><dd id="craft-required">—</dd></div>
+      </dl>
+      <p class="craft-note">Assumes independent attempts with fixed odds and costs, no salvage, and that you stop at the first success. The average assumes you can keep trying; it isn’t a spending cap.</p>
+    </section>
+  </section>
+</HubLayout>
+<script>
+  import {craftOrBuy} from "../../../lib/craft-or-buy.mjs";
+  const form=document.querySelector<HTMLFormElement>("#craft-inputs");
+  const number=new Intl.NumberFormat(undefined,{maximumFractionDigits:6});
+  const percent=new Intl.NumberFormat(undefined,{style:"percent",maximumFractionDigits:2});
+  const fmt=(v:number)=>Math.abs(v)>=1e9||(v!==0&&Math.abs(v)<1e-6)?v.toExponential(3):number.format(v);
+  const odds=(v:number)=>v>0&&v<.0001?"<0.01%":v<1&&v>.9999?">99.99%":percent.format(v);
+  function show(id:string,value:string){const el=document.getElementById("craft-"+id);if(el)el.textContent=value;}
+  function reset(){for(const id of ["mean","chance","budget","required"])show(id,"—");}
+  form?.addEventListener("submit",event=>{
+    event.preventDefault();
+    const inputs=new FormData(form);
+    const result=craftOrBuy({
+      cost:Number(inputs.get("cost")),probability:Number(inputs.get("chance"))/100,
+      buy:Number(inputs.get("buy")),attempts:Number(inputs.get("attempts")),finish:Number(inputs.get("finish")||0),
+    });
+    if(!result){reset();show("verdict","Check the costs, odds and attempt limit.");return;}
+    const {average,budget,success,required,difference,verdict}=result;
+    show("mean",fmt(average));show("budget",fmt(budget));show("chance",odds(success));
+    show("required",required===null?"Not reachable":odds(required));
+    show("verdict",verdict==="tie"?"Equal on average. Buying avoids the risk.":
+      verdict==="craft"?`Crafting costs ${fmt(difference)} less on average.`:`Buying costs ${fmt(-difference)} less on average.`);
+  });
+  form?.addEventListener("input",()=>{reset();show("verdict","Select Compare to use the new numbers.");});
+</script>
+<style>
+.craft{max-width:1190px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin-bottom:3rem}
+.craft .content-card{padding:clamp(.9rem,3vw,1.5rem);border-radius:.85rem;border-top:3px solid var(--accent)}
+.craft h2{font-size:clamp(1.28rem,3.8vw,1.7rem);margin:0 0 .45rem}
+.craft .craft-note{font-size:.86rem;margin:.4rem 0 .85rem;color:var(--text-soft)}
+.craft .craft-verdict{font-weight:750;margin:.35rem 0 .65rem;color:var(--accent-strong)}
+.craft-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.craft label{font-size:.88rem;display:grid;align-content:end;gap:.26rem;min-width:0}
+.craft input{width:100%;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:.36rem;background:var(--field-bg);padding:.42rem .55rem;color:var(--ink);font:inherit}
+.craft button{min-height:44px;background:var(--accent-strong);color:var(--body-start);border:1px solid var(--line);border-radius:.4rem;font:inherit;font-weight:750;padding:.45rem 1rem;margin-top:.85rem;cursor:pointer}
+.craft dl{margin:0}
+.craft dl>div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.2rem .7rem;border-bottom:1px solid var(--line);padding:.55rem 0}
+.craft dt{color:var(--text-soft)}
+.craft dd{font-weight:750;margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:720px){.craft{grid-template-columns:1fr}}
+@media(max-width:360px){.craft-fields{grid-template-columns:1fr}}
+</style>
