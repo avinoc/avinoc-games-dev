@@ -206,37 +206,38 @@ export default function QuestPlanner() {
         <label className="qp-field">Official Hiscores JSON<textarea value={officialText} onChange={e=>setOfficialText(e.target.value)} maxLength={500000} rows={3} /></label>
         <button type="button" onClick={pasteOfficial} disabled={lookup.pending||questPending||!officialText.trim()}>Import official XP</button>
       </details>
-      <div className="qp-quest-import">
+      <div className="qp-quest-import" id="qp-import-progress">
         <div><h3>Import completed quests</h3>
           <p>Hiscores only provide skills. From RuneLite’s <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/character-export">Character Export</a> plugin, choose both <code>quests.json</code> and <code>character.json</code> from the same character folder. The original <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/quest-state-exporter">Quest State Exporter</a> still works with its single JSON. Files stay in your browser.</p>
         </div>
         <div><label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" multiple onChange={importQuests} disabled={lookup.pending||questPending}/></label><ExportPaths legacy /></div>
         <div aria-live="polite">
-          {activeQuestImport && <div className="qp-import-success"><p><strong>Imported for {activeQuestImport.name}: {activeQuestImport.reportedCount} completed</strong>{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""}</p><p>{synced.size} marked complete in the planning catalog ({quests.length} supported). The quest journal below shows progress outside the catalog too.</p><button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></div>}
+          {activeQuestImport && <div className="qp-import-success"><p><strong>Imported for {activeQuestImport.name}: {activeQuestImport.reportedCount} completed</strong>{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""}</p><p>{synced.size} marked complete in the planning catalog ({quests.length} supported). The quest queue shows all imported statuses, with planning available for the catalog quests.</p><button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></div>}
           {model.questImport&&!activeQuestImport && <p>Showing a different character. {model.questImport.name}’s imported completions are not applied.</p>}
           {questPending&&<p>Reading quest export…</p>}
           {questNotice&&<p className="qp-warning">{questNotice}</p>}
         </div>
       </div>
     </section>
-    {activeQuestImport&&<QuestJournal key={activeQuestImport.name+"-"+activeQuestImport.recorded+"-"+Boolean(activeQuestImport.rows)} snapshot={activeQuestImport} quests={quests} staged={queued} onPlan={id=>choose(id,"plan")} />}
     <nav className="qp-jump" aria-label="Planner sections"><a href="#qp-load"><b>01</b> Character</a><a href="#qp-quests"><b>02</b> Quest queue</a><a href="#qp-plan"><b>03</b> Training plan</a></nav>
     <div className="qp-bar">
       <p>{storageOk?"Your quest queue and last character stay in this browser. A skills lookup sends only your character name.":"Browser storage is unavailable. This plan will not be saved."}</p>
       <div><button type="button" onClick={()=>{set({...example, lastCharacter:model.lastCharacter, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}} disabled={lookup.pending||questPending}>Load example</button>{" "}
       <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan, quest import, and remembered character?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}}} disabled={lookup.pending||questPending}>Clear plan</button></div>
     </div>
-    <section className="qp-routes">
+    {model.account==="iron"&&<section className="qp-routes" aria-label="Ironman route packs">
       <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
       <div className="qp-route-actions">
         <button type="button" onClick={()=>loadRoute(["knight","giants","crest"])}>Chaos gauntlets <small>Knight’s Sword → Foundry → Family Crest</small></button>
         <button type="button" onClick={()=>loadRoute(["bone"])}>Fossil Island <small>Dig Site → Bone Voyage</small></button>
       </div>
-    </section>
+    </section>}
     <div className="qp-columns">
       <section className="qp-panel" aria-labelledby="qp-quests">
         <p className="qp-kicker">02 / QUEST QUEUE</p><h2 id="qp-quests">Pick your quests</h2>
-        <label className="qp-field">Find a quest<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="e.g. Tower of Life" /></label>
+        {activeQuestImport&&<QuestJournal key={activeQuestImport.name+"-"+activeQuestImport.recorded+"-"+Boolean(activeQuestImport.rows)} snapshot={activeQuestImport} quests={quests} staged={queued} onPlan={id=>choose(id,"plan")} />}
+        {activeQuestImport&&<h3 className="qp-catalog-heading">Planning catalog</h3>}
+        <label className="qp-field">Find a catalog quest<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="e.g. Tower of Life" /></label>
         <div className="qp-queue-tools"><span>{completed.length} complete in catalog · {result.ordered.length} in plan</span><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
         <ul className="qp-list">
           {visibleQuests.map(q=><li key={q.id} data-status={completed.includes(q.id)?"done":queued.has(q.id)?"plan":"skip"}>
@@ -248,7 +249,7 @@ export default function QuestPlanner() {
               <option value="skip">Not selected</option><option value="plan">Plan</option><option value="done">Completed</option>
             </select>
           </li>)}
-          {visibleQuests.length===0&&<li>No matching quests.</li>}
+          {visibleQuests.length===0&&<li>{hideDone&&!filter.trim()?"No unfinished quests in the planning catalog. Imported quests are listed above when available.":"No planning catalog quests match this search."}</li>}
         </ul>
         <details className="qp-custom"><summary>Add a quest outside the starter catalog</summary>
           <form onSubmit={addCustom}>
