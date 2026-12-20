@@ -14,12 +14,12 @@ const psyche="psyche", cecilia="bunny-girl-maid-cecilia", yufine="bunny-girl-maf
 
 export const recentEpicBuilds = [
   build({slug:psyche,name:"Psyche",className:"Aether Knight",patch:"8.8",size:[800,957],official:"https://newsroom.smilegate.com/eng/1796975802"},{
-    context:"Turn-two front line · DEF scaling",confidence:"Guild War & RTA",note:"Bulk first; ER helps before transformation.",
+    context:"Turn-two front line · DEF scaling",confidence:"Guild War & RTA",note:"Bulk before ER.",
     rows:[
-      {label:"Final Molagora",value:"S1 +8 / S2 — / S3 +7 · 33 Mola",detail:"S3 +7 makes its debuff chance 100%. S2 is unenhanceable."},
+      {label:"Final Molagora",value:"S1 +8 / S2 — / S3 +7 · 33 Mola",detail:"S3 +7: 100% debuff chance."},
       {label:"Gear sets",value:"2 Defense + 2 Health + 2 Immunity",detail:"Alternate: 2 Defense + 2 Immunity + 2 Resist. HP% neck/ring · DEF% or Speed boots."},
-      {label:"Turn-two targets",value:"2,100+ DEF · ~20k HP · 100–150% ER",detail:"~105–120 Speed for slow bulk; faster if bulk holds. Skip Crit, ATK and Effectiveness."},
-      {label:"Artifact",value:"Elbris Ritual Sword",detail:"+15: 15% counter chance when an ally is attacked. +30: 20%."},
+      {label:"Turn-two targets",value:"2,100+ DEF · ~20k HP · 100–150% ER",detail:"~105–120 Speed (slow build). Skip Crit, ATK, Effectiveness."},
+      {label:"Artifact",value:"Elbris Ritual Sword",detail:"+15: 15% counter when an ally is attacked. +30: 20%."},
     ],
     playTips:["Don’t rely on allied turn-meter pushes before she transforms; her passive suppresses them.",
       "Try the Resist pair or an ER ring if HP and DEF hold. S3 ignores ER; Transcendent maxes Crit."],
