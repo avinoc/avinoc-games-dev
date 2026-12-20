@@ -65,7 +65,7 @@ const symbols: Record<string, string> = {
                   <div class="board-proof">
                     <p>{build.evidence}</p>
                     <div class="board-links">
-                      {build.sources.map(({ label, url }) => <a href={url}>{label} ↗</a>)}
+                      {build.sources.map(({ label, url }: { label: string; url: string }) => <a href={url}>{label} ↗</a>)}
                       {"local" in build && build.local && <a href={`${base}${build.local.url}`}>{build.local.label} →</a>}
                     </div>
                   </div>
