@@ -9,10 +9,10 @@ const stats=[
 ---
 <section class="creator-compare" id="compare-builds" aria-labelledby="nil-compare-heading">
   <h2 id="nil-compare-heading">Compare creator builds</h2>
-  <p><strong>Same:</strong> about 1,800 Defense and base Crit Chance. <strong>Different:</strong> Effectiveness for Fear on defense, or Health and Counter for Arena offense.</p>
+  <p><strong>Arena and RTA:</strong> Counter, 28–29k HP, and 0% sheet Effectiveness. Light adds Speed; Grass Angel favors Resistance and Immunity. <strong>Guild War defense:</strong> Vikchun stacks Effectiveness for Fear.</p>
   <table aria-label="Nil’s exact stats from creator footage">
     <thead><tr><th scope="col">Gear &amp; stats</th>{builds.map(build=><th scope="col">
-      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url}>Gear at {build.stamp} ↗</a>
+      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url}>{build.linkLabel} ↗</a>
     </th>)}</tr></thead>
     <tbody>
       <tr><th scope="row">Sets</th>{builds.map(build=><td>{build.sets}</td>)}</tr>
@@ -27,7 +27,7 @@ const stats=[
 .creator-compare p strong{color:var(--ink)}
 .creator-compare table{width:100%;table-layout:fixed;border-collapse:collapse;color:var(--ink);font-size:.81rem;font-variant-numeric:tabular-nums}
 .creator-compare th,.creator-compare td{text-align:left;vertical-align:top;padding:.28rem .3rem;border-block-end:1px solid var(--line)}
-.creator-compare thead th:first-child{width:26%}
+.creator-compare thead th:first-child{width:24%}
 .creator-compare thead th:not(:first-child){background:var(--surface-2)}
 .creator-compare thead span,.creator-compare thead a{display:block;font-size:.73rem}
 .creator-compare thead span{font-weight:500;color:var(--text-soft)}

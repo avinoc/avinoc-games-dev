@@ -98,11 +98,14 @@ test("Nil gives final skill levels, Mola cost, gear pieces and Guild War targets
 });
 
 test("Nil compares exact creator screens without treating Arena offense as Guild War",()=>{
-  const [defense,arena]=nilCreatorBuilds;
-  assert.deepEqual([defense.mode,arena.mode],["Guild War defense","Arena offense"]);
+  const [defense,arena,rta]=nilCreatorBuilds;
+  assert.deepEqual(nilCreatorBuilds.map(b=>b.mode),["Guild War defense","Arena offense","RTA"]);
   assert.deepEqual(defense.stats,{atk:2177,def:1812,hp:12862,speed:126,eff:313,res:0,crit:15});
   assert.deepEqual(arena.stats,{atk:1241,def:1847,hp:28314,speed:152,eff:0,res:82,crit:15});
+  assert.deepEqual(rta.stats,{atk:1231,def:1961,hp:28851,speed:180,eff:0,res:15,crit:23});
   assert.equal(arena.sets,"4 Counter pieces + 2 Immunity pieces");
+  assert.equal(rta.sets,"4 Counter pieces + 2 Health pieces");
+  assert.equal(rta.url,"https://www.youtube.com/watch?v=K8sXOZuAisA");
   assert.equal(arena.url,"https://www.youtube.com/watch?v=lAQas4fUiGg&t=695s");
   assert.equal(defense.url,"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s");
 });
