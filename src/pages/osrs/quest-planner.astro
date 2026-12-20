@@ -8,7 +8,7 @@ const base = import.meta.env.BASE_URL;
   <div class="container quest-workbench">
     <header class="quest-intro" style={`--atlas: url(${base}assets/osrs/field-atlas.svg)`}>
       <div class="quest-intro-copy">
-      <a href={base}>← Back to the workbench</a>
+      <a href={base}>← Back to the workbench</a> <a class="linked-workbench" href={`${base}osrs/workbench/`}>Combat &amp; bank tools →</a>
       <p class="kicker">OLD SCHOOL RUNESCAPE / PLANNER BETA</p>
       <h1>Quest &amp; AFK Grind Planner</h1>
       <p>Know what to train before you start questing, and what XP the quests will give you after.</p>
@@ -26,7 +26,7 @@ const base = import.meta.env.BASE_URL;
 .quest-intro::before{background:linear-gradient(90deg,#151d14 10%,#161f15 28%,#161d14dd 45%,#1b23174d 72%,#1b231722),var(--atlas) right center/auto 145% no-repeat}
 .quest-intro::after{inset:.65rem;border:1px solid #e2bd7760;border-radius:.65rem}
 .quest-intro-copy{max-width:39rem}.quest-intro-copy h1{max-width:13ch}.quest-intro-copy>p:not(.kicker){max-width:37ch}
-.quest-intro a{color:#f4d9a7}.quest-intro .kicker{color:#f3bd74!important;margin-top:1.1rem}
+.quest-intro a{color:#f4d9a7}.linked-workbench{display:inline-block;margin-left:.6rem}.quest-intro .kicker{color:#f3bd74!important;margin-top:1.1rem}
 .atlas-stamp{display:inline-flex;align-items:center;gap:.45rem;margin-top:.7rem;color:#f1ce8f;font-size:.66rem;letter-spacing:.19em;border:1px solid #d3a66380;padding:.22rem .46rem}.atlas-stamp i{width:.3rem;height:.3rem;background:#e8bf80;transform:rotate(45deg)}
 @media(max-width:620px){.quest-intro{min-height:17rem}.quest-intro::before{background:linear-gradient(90deg,#131b12f2,#1a2115ba 70%,#1b231785),var(--atlas) 70% center/auto 105% no-repeat}}
 .quest-intro h1{color:#fff3dc;font:700 clamp(2.1rem,6vw,4.25rem)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:.42rem 0 .7rem}

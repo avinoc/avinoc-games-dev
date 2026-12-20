@@ -27,3 +27,9 @@ CZN deadlines are reviewed records in `src/data/chaoszero/event-deadlines.ts`. L
 Build one tool that solves an actual play-session problem before adding a new game. Link to established sites for things they already do well. Verify the advice in-game against the current patch where practical; separate tested advice, first impressions, and historical material. Show sources and patch/date on the corresponding article or tool.
 
 One verified tool or guide can support both a short tip and a longer faceless walkthrough. Start with an Ironman supply route: show one easy-to-miss item pickup in the Short, then walk through the route, requirements, and fallback sources in the longer video. Use original gameplay capture and narration or cleared media; link back to the planner and primary references.
+
+## Character workbench staging
+
+Character Export is the preferred opt-in RuneLite plugin for these tools. Its separate exports are processed locally. The quest planner asks for `quests.json` and `character.json` together from the same character folder because the quest file does not include a character name. The earlier single-file quest-only export remains supported. The combat shortlist ranks reviewed tasks that appear incomplete in the selected file, grouped by activity. It does not infer partial kill counts, equipment, or quest access.
+
+Bank valuation joins against the public OSRS Wiki market snapshot in `public/data/osrs/market.json`. Run `node scripts/refresh-osrs-market.mjs` to refresh it before release; it requests the complete public price feed once, with no player data. No-price stacks are excluded, and the stated total uses observed sell prices before tax. Beginner emote clue flags use canonical IDs; no match is not a recommendation to dispose of an item.

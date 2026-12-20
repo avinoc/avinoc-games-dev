@@ -1,0 +1,44 @@
+---
+import HubLayout from "../../layouts/HubLayout.astro";
+import AtlasHero from "../../components/shared/AtlasHero.astro";
+import CharacterWorkbench from "../../components/osrs/CharacterWorkbench.jsx";
+const base=import.meta.env.BASE_URL;
+---
+<HubLayout game="osrs" title="OSRS Character Workbench | Project Avinoc" description="Choose your next Combat Achievements, estimate bank value, and check beginner clue items with a local RuneLite export.">
+  <AtlasHero tone="osrs" eyebrow="OSRS / FIELD ATLAS" title="Character workbench" summary="Find your next combat goal and check what’s worth keeping in the bank." art="assets/osrs/field-atlas.svg">
+    <a href="#combat">Combat Achievements ↓</a><a href="#bank">Bank check ↓</a><a href={`${base}osrs/quest-planner/`}>Quest planner →</a>
+  </AtlasHero>
+  <div class="container cb-shell"><CharacterWorkbench base={base} client:load /></div>
+</HubLayout>
+<style>
+.cb-shell{max-width:1190px;padding-bottom:2rem}
+:global(.cb){--cb-warm:#d6aa68;--cb-ink:#fff2d6;--cb-soft:#ddd0b0;--cb-paper:#282d21;--cb-field:#1c2219;--cb-line:#857952;--cb-green:#c5d9a3;color:var(--cb-ink)}
+:global(html[data-theme=light] .cb){--cb-warm:#70471e;--cb-ink:#34291d;--cb-soft:#5f533e;--cb-paper:#f5ead0;--cb-field:#fff7e6;--cb-line:#9b845d;--cb-green:#3d5727}
+:global(.cb-privacy),:global(.cb-panel){padding:clamp(.9rem,3vw,1.4rem);border:1px solid var(--cb-line);border-radius:.75rem;background:var(--cb-paper);margin:0 0 1rem}
+:global(.cb-privacy){font-size:.88rem;color:var(--cb-soft)}
+:global(.cb-panel){scroll-margin-top:8rem;box-shadow:0 8px 24px #0002}
+:global(.cb-panel h2),:global(.cb-panel h3){font-family:Georgia,serif;color:var(--cb-ink);margin:.24rem 0}
+:global(.cb-panel .eyebrow),:global(.cb-kicker){color:var(--cb-warm);font-size:.72rem;font-weight:750;letter-spacing:.13em;margin:0}
+:global(.cb-panel > p),:global(.cb-card > p:not(.cb-kicker)){color:var(--cb-soft);margin:.45rem 0 .8rem;font-size:.89rem}
+:global(.cb a){color:var(--cb-warm);text-decoration:underline;text-underline-offset:.2em}
+:global(.cb-head){display:flex;align-items:start;justify-content:space-between;flex-wrap:wrap;gap:.45rem}
+:global(.cb-field){display:grid;gap:.35rem;font-size:.85rem;font-weight:700;max-width:31rem}
+:global(.cb-field input),:global(.cb-field select),:global(.cb button){background:var(--cb-field);color:var(--cb-ink);min-width:0;min-height:42px;padding:.45rem;border:1px solid var(--cb-line);border-radius:.38rem}
+:global(.cb button){cursor:pointer}
+:global(.cb-stat){border-block:1px solid var(--cb-line);padding:.6rem 0}
+:global(.cb-stat strong),:global(.cb-keep){color:var(--cb-green)}
+:global(.cb-chips),:global(.cb-tools){display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 .8rem}
+:global(.cb-chips label){display:flex;align-items:center;gap:.35rem;background:var(--cb-field);padding:.38rem .55rem;font-size:.84rem;border-radius:.35rem}
+:global(.cb-chips input){accent-color:var(--cb-warm)}
+:global(.cb-grid){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.65rem}
+:global(.cb-card){padding:.8rem;background:var(--cb-field);border:1px solid var(--cb-line);border-radius:.55rem}
+:global(.cb-card ul){padding:0;margin:.5rem 0 .8rem;list-style:none}
+:global(.cb-card li){padding:.34rem 0;border-bottom:1px solid var(--cb-line)}
+:global(.cb-card li strong){display:flex;justify-content:space-between;gap:.35rem;font-size:.85rem}
+:global(.cb-card li strong span){color:var(--cb-green)}
+:global(.cb-card small),:global(.cb-panel p.cb-note){color:var(--cb-soft);font-size:.78rem}
+:global(.cb-alert){border-left:3px solid var(--cb-warm);padding-left:.6rem}
+:global(.cb-table){overflow:auto}
+:global(.cb-table table){width:100%;border-collapse:collapse;text-align:left;font-size:.83rem}
+:global(.cb-table :is(th,td)){padding:.53rem .45rem;border-bottom:1px solid var(--cb-line)}
+</style>

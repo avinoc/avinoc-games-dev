@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import catalog from "../../data/osrs-quests.json";
 import { MAX_QUEST_FILE, characterKey, importedQuestIds, readQuestExport } from "../../lib/osrs-quest-import.mjs";
+import { pairQuestExport, readLocalFile } from "../../lib/osrs-character-export.mjs";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
 import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
@@ -93,13 +94,27 @@ export default function QuestPlanner() {
   const completed=[...new Set([...model.completed,...synced])];
   const visibleQuests=quests.filter(q=>q.name.toLowerCase().includes(filter.trim().toLowerCase()) && (!hideDone||!completed.includes(q.id)));
   async function importQuests(e) {
-    const file=e.currentTarget.files?.[0];
+    const files=[...e.currentTarget.files];
+    const file=files[0];
     e.currentTarget.value="";
     if (!file) return;
     setQuestPending(true);
     try {
       if (file.size>MAX_QUEST_FILE) throw new Error("That file is too large. Choose the Quest State Exporter JSON.");
-      const snapshot=readQuestExport(await file.text(),skillIdentity);
+      let raw;
+      if(files.length===1) {
+        if(file.name==="quests.json") {
+          const data=await readLocalFile(file);
+          if(Array.isArray(data.quests)) throw Error("Select both quests.json and character.json from the same Character Export folder (Ctrl-click on Windows).");
+        }
+        raw=await file.text();
+      } else if(files.length===2) {
+        const questsFile=files.find(f=>f.name==="quests.json"), identityFile=files.find(f=>f.name==="character.json");
+        if(!questsFile||!identityFile) throw Error("Choose quests.json and character.json from the same Character Export folder.");
+        const [q,identity]=await Promise.all([readLocalFile(questsFile),readLocalFile(identityFile)]);
+        raw=JSON.stringify(pairQuestExport(q,identity));
+      } else throw Error("Select only the quest export, or the two Character Export files.");
+      const snapshot=readQuestExport(raw,skillIdentity);
       set(m=>{
         const currentName=m.imported?.identity ?? (m.imported?.name!=="Character" ? m.imported?.name : null);
         return currentName && characterKey(currentName)!==characterKey(snapshot.name) ? m : {...m,questImport:snapshot,lastCharacter:currentName||snapshot.name};
@@ -191,11 +206,11 @@ export default function QuestPlanner() {
       </details>
       <div className="qp-quest-import">
         <div><h3>Import completed quests</h3>
-          <p>Hiscores only provide skills. Install <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/quest-state-exporter">Quest State Exporter</a> from RuneLite’s Plugin Hub, log in, then choose your character’s JSON from <code>.runelite/quest-state-exporter</code>. The file stays in your browser.</p>
+          <p>Hiscores only provide skills. From RuneLite’s <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/character-export">Character Export</a> plugin, choose both <code>quests.json</code> and <code>character.json</code> from the same character folder. The original <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/quest-state-exporter">Quest State Exporter</a> still works with its single JSON. Files stay in your browser.</p>
         </div>
-        <label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" onChange={importQuests} disabled={lookup.pending||questPending}/></label>
+        <label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" multiple onChange={importQuests} disabled={lookup.pending||questPending}/></label>
         <div aria-live="polite">
-          {activeQuestImport && <p><strong>{activeQuestImport.name}</strong> · {synced.size} matches in this planner · {activeQuestImport.reportedCount} completed in export{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""} <button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></p>}
+          {activeQuestImport && <p><strong>{activeQuestImport.name}</strong> · {synced.size} {synced.size===1?"match":"matches"} in this planner · {activeQuestImport.reportedCount} completed in export{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""} <button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></p>}
           {model.questImport&&!activeQuestImport && <p>Showing a different character. {model.questImport.name}’s imported completions are not applied.</p>}
           {questPending&&<p>Reading quest export…</p>}
           {questNotice&&<p className="qp-warning">{questNotice}</p>}

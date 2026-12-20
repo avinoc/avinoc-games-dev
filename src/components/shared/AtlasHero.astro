@@ -4,7 +4,7 @@ interface Props {
   title: string;
   summary: string;
   art?: string;
-  tone?: "hub" | "epic" | "chaos";
+  tone?: "hub" | "epic" | "chaos" | "osrs";
 }
 const {eyebrow,title,summary,art,tone="hub"}=Astro.props;
 const base=import.meta.env.BASE_URL;
@@ -22,7 +22,7 @@ const base=import.meta.env.BASE_URL;
 <style>
 .atlas-frame{max-width:1190px;margin:1.55rem auto 1.35rem}
 .atlas-hero{--hud:#9dd5ec;--shade:#091926;min-height:clamp(15rem,25vw,21rem);position:relative;isolation:isolate;overflow:hidden;display:grid;align-items:center;border-radius:1rem;border:1px solid color-mix(in srgb,var(--hud) 58%,transparent);background:var(--shade);padding:clamp(1.25rem,5vw,3.5rem);color:#f4f0ed;box-shadow:0 14px 32px #0003}
-.atlas-epic{--hud:#e2c5fc;--shade:#1e142e}.atlas-chaos{--hud:#ffb2db;--shade:#200f24}
+.atlas-osrs{--hud:#eed194;--shade:#20261a}.atlas-osrs h1{font-family:Georgia,serif}.atlas-epic{--hud:#e2c5fc;--shade:#1e142e}.atlas-chaos{--hud:#ffb2db;--shade:#200f24}
 .atlas-hero::before,.atlas-hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .atlas-hero::before{background:linear-gradient(90deg,var(--shade) 3%,color-mix(in srgb,var(--shade) 94%,transparent) 29%,color-mix(in srgb,var(--shade) 36%,transparent) 74%,color-mix(in srgb,var(--shade) 15%,transparent)),var(--art,linear-gradient(135deg,var(--shade),var(--hud))) center 45%/cover no-repeat}
 .atlas-epic::before,.atlas-chaos::before{background-position:center,right 36%;background-size:auto,auto 150%}

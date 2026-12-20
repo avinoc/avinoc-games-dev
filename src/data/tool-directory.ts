@@ -1,6 +1,6 @@
 export const toolGroups = [
   { id:"osrs", name:"Old School RuneScape", label:"Field atlas", art:"assets/osrs/field-atlas.svg",
-    tools:[{href:"osrs/quest-planner/", name:"Quest & AFK Grind Planner", summary:"Import skills and completed quests, then plan training and Ironman supply pickups."}] },
+    tools:[{href:"osrs/quest-planner/", name:"Quest & AFK Grind Planner", summary:"Import skills and completed quests, then plan training and Ironman supply pickups."},{href:"osrs/workbench/#combat",name:"Combat Achievement Routes",summary:"Find unfinished tasks worth pairing in one trip."},{href:"osrs/workbench/#bank",name:"Bank Value & Clue Check",summary:"Estimate bank value and flag beginner emote clue items."}] },
   { id:"epic", name:"Epic Seven", label:"Adventurer’s archive",art:"assets/home/epicseven-key-art.webp",
     tools:[{href:"epicseven/guides/", name:"Epic Seven Guides", summary:"Start with the Ancient Inheritance primer."}] },
   { id:"chaos", name:"Chaos Zero Nightmare", label:"Combat lab",art:"assets/chaoszero/portraits/sereniel.webp",
