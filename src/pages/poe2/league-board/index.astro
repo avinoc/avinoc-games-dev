@@ -1,0 +1,171 @@
+---
+import HubLayout from "../../../layouts/HubLayout.astro";
+import { league, lenses, snapshots, tiers } from "../../../data/poe2-league-board.mjs";
+const base = import.meta.env.BASE_URL;
+const symbols: Record<string, string> = {
+  plants: "M12 21V10m0 5C6 15 3 11 3 4c6 0 9 3 9 10m0 1c0-6 3-9 9-9 0 6-3 9-9 9",
+  rot: "M12 3c4 5 7 8 7 12a7 7 0 1 1-14 0c0-4 3-7 7-12Zm-3 13c0 2 1 3 3 3",
+  wind: "M3 7h13a3 3 0 1 0-3-3M3 12h17a2 2 0 1 1-2 2M3 17h9a2 2 0 1 1-2 2",
+  ice: "M12 2v20m-8-5 16-10M4 7l16 10M9 4l3 3 3-3M9 20l3-3 3 3",
+  trap: "m12 3 3 5 6 2-4 5v6l-5-3-5 3v-6l-4-5 6-2 3-5Zm0 8v3",
+  blade: "m7 17 10-10m-6 9 9-11V3h-2L7 12m-2 1 6 6m-4-2-4 4",
+};
+---
+<HubLayout title="PoE 2 League Build Board | Project Avinoc" description="Week-by-week Path of Exile 2 recommendations for late starters, budget rerolls, and endgame.">
+  <main class="container build-board" data-board>
+    <header class="board-banner">
+      <a class="board-back" href={`${base}poe2/`}>← Path of Exile 2</a>
+      <p class="eyebrow">CONQUERORS OF WRAECLAST <span>·</span> {league.mode}</p>
+      <h1>League Build Board</h1>
+      <p>Pick a build for the gear and budget you have now.</p>
+    </header>
+    <div class="board-controls" data-controls hidden>
+      <div class="board-filters" role="group" aria-label="Build stage">
+        {lenses.map(({ id, label }, index) => <button data-lens={id} type="button" aria-pressed={index === 0 ? "true" : "false"}>{label}</button>)}
+      </div>
+      {snapshots.length > 1 && <label class="board-date">Snapshot <select data-pick-date>{snapshots.map(({ id, label }) => <option value={id}>{label}</option>)}</select></label>}
+    </div>
+    {snapshots.map(snapshot => (
+      <section class="board-snapshot" data-snapshot={snapshot.id} aria-labelledby={`date-${snapshot.id}`}>
+        <div class="board-stamp">
+          <h2 id={`date-${snapshot.id}`}>{snapshot.label}</h2>
+          <a href={snapshot.patchSource}>Patch {snapshot.patch} ↗</a>
+        </div>
+        <aside class="board-callout">
+          <p class="eyebrow">FIRST PICK</p>
+          {Object.entries(snapshot.picks).map(([lens, pick]) => (
+            <p data-pick={lens} hidden={lens !== "all"}>{pick.text} <a href={`#${snapshot.id}-${pick.build}`}>See the build ↓</a></p>
+          ))}
+        </aside>
+        <ul class="board-grid" data-build-grid>
+          {snapshot.builds.map((build, index) => (
+            <li id={`${snapshot.id}-${build.id}`} class="board-card" data-build data-order={index} data-tiers={JSON.stringify(build.lenses)} data-art={build.icon}>
+              <div class="board-card-head">
+                <span class="build-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d={symbols[build.icon]} /></svg></span>
+                <div><p class="board-class">{build.className}</p><h3>{build.name}</h3></div>
+              </div>
+              <div class="board-tags">
+                <span class="board-role">{build.role}</span>
+                {Object.entries(build.lenses).map(([lens, tier]) => <span class="board-tier" data-tier-name={lens} data-grade={tier} hidden>{tiers[tier as keyof typeof tiers].label}</span>)}
+              </div>
+              <p class="board-cost">{build.cost}</p>
+              <p>{build.fit}</p>
+              <p class="board-watch">{build.caveat}</p>
+              {"market" in build && build.market && <p class="board-market">
+                <a href={build.market.url} title={`${build.market.basis} · Checked ${build.market.checked}`}>{build.market.item}: ~{build.market.amount} {build.market.currency} ↗</a><span>optional</span>
+              </p>}
+              <div class="board-proof">
+                <p>{build.evidence}</p>
+                <div class="board-links">
+                  {build.sources.map(({ label, url }) => <a href={url}>{label} ↗</a>)}
+                  {"local" in build && build.local && <a href={`${base}${build.local.url}`}>{build.local.label} →</a>}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="board-notes">
+          <p><strong>This checkpoint:</strong> {snapshot.change}</p>
+          <p>Ranks are editorial, not ladder share. <a href={league.priceSource}>Item prices</a> are dated economy estimates, not total build costs. Guide results aren’t head-to-head tests.</p>
+        </div>
+      </section>
+    ))}
+  </main>
+</HubLayout>
+<script>
+  import { tiers } from "../../../data/poe2-league-board.mjs";
+  const root = document.querySelector<HTMLElement>("[data-board]");
+  if (root) {
+    const controls = root.querySelector<HTMLElement>("[data-controls]")!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-lens]")];
+    const pages = [...root.querySelectorAll<HTMLElement>("[data-snapshot]")];
+    const date = root.querySelector<HTMLSelectElement>("[data-pick-date]");
+    const initial = new URL(location.href);
+    const allowed = (lens: string | null) => buttons.some(button => button.dataset.lens === lens);
+    const linkedPage = pages.find(page => initial.hash.startsWith(`#${page.dataset.snapshot}-`));
+    let selected = linkedPage?.dataset.snapshot ?? pages.find(page => page.dataset.snapshot === initial.searchParams.get("snapshot"))?.dataset.snapshot ?? pages[0].dataset.snapshot;
+    let lens = allowed(initial.searchParams.get("lens")) ? initial.searchParams.get("lens")! : "all";
+    const render = () => {
+      if (date && selected) date.value = selected;
+      for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.lens === lens));
+      for (const page of pages) {
+        page.hidden = page.dataset.snapshot !== selected;
+        for (const note of page.querySelectorAll<HTMLElement>("[data-pick]")) note.hidden = note.dataset.pick !== lens;
+        const grid = page.querySelector("[data-build-grid]")!;
+        const cards = [...grid.querySelectorAll<HTMLElement>("[data-build]")].map(card => ({
+          card, tier: JSON.parse(card.dataset.tiers || "{}")[lens] as keyof typeof tiers | undefined,
+        }));
+        cards.sort((a,b) => (a.tier ? tiers[a.tier].order : 3) - (b.tier ? tiers[b.tier].order : 3) ||
+          Number(a.card.dataset.order) - Number(b.card.dataset.order));
+        for (const { card, tier } of cards) {
+          card.hidden = lens !== "all" && !tier;
+          for (const tag of card.querySelectorAll<HTMLElement>("[data-tier-name]")) tag.hidden = tag.dataset.tierName !== lens;
+          grid.append(card);
+        }
+      }
+    };
+    const syncLocation = () => {
+      const next = new URL(location.href);
+      if (lens === "all") next.searchParams.delete("lens"); else next.searchParams.set("lens",lens);
+      if (selected && selected !== pages[0].dataset.snapshot) next.searchParams.set("snapshot",selected); else next.searchParams.delete("snapshot");
+      if (next.hash) next.hash = "";
+      history.replaceState(null, "", next.href);
+    };
+    for (const button of buttons) button.onclick = () => { lens = button.dataset.lens!; render(); syncLocation(); };
+    if (date) date.onchange = () => { selected = date.value; render(); syncLocation(); };
+    render();
+    controls.hidden = false;
+  }
+</script>
+<style>
+.build-board{max-width:1190px;display:grid;gap:.85rem;padding-block:1rem 2.5rem}
+.build-board [hidden]{display:none!important}
+.board-banner{overflow:hidden;position:relative;isolation:isolate;padding:clamp(1rem,3.5vw,2rem);border:1px solid #aa7650;border-bottom:3px solid #c58d5d;border-radius:.85rem;color:#fff0d9;background:radial-gradient(ellipse at 90% 15%,#8a4e2e 0%,transparent 48%),linear-gradient(118deg,#211b21,#3a2422 55%,#593627)}
+.board-banner::after{content:"";position:absolute;z-index:-1;right:4%;top:-42%;width:min(35vw,24rem);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#edb57500 0 17px,#ebb77935 18px 19px,#edb57500 20px 33px);opacity:.75;transform:rotate(-24deg) scaleX(.78)}
+.board-back{display:flex;width:max-content;align-items:center;min-height:35px;margin-bottom:.2rem;font-size:.84rem;color:#f5bb8c;text-underline-offset:.2em}
+.board-banner .eyebrow{display:block;font-size:.72rem;letter-spacing:.12em;color:#ffc892;margin:0}
+.board-banner h1{font:700 clamp(2rem,6vw,3.5rem)/1.02 Fraunces,Georgia,serif;margin:.35rem 0 .55rem}
+.board-banner p:last-child{margin:0;color:#f5d9c2}
+.board-controls{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.board-filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.board-filters button,.board-date select{min-height:44px;padding:.4rem .8rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface-1);color:var(--text);font-weight:680}
+.board-filters button{cursor:pointer}
+.board-filters button:hover{border-color:#be8b5e}
+.board-filters button[aria-pressed=true]{color:#2c1b13;background:#f3c392;border-color:#f3c392}
+.board-date{font-size:.85rem}
+.board-snapshot{display:grid;gap:.7rem}
+.board-stamp{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem;color:var(--text-soft)}
+.board-stamp h2{font-size:.93rem;margin:0;color:var(--ink)}
+.board-stamp a,.board-links a,.board-callout a,.board-notes a,.board-market a{font-size:.8rem;color:var(--accent-strong);text-underline-offset:.2em;text-decoration:underline}
+.board-callout{padding:.65rem .85rem;background:linear-gradient(110deg,#b5763430,transparent 74%),var(--surface-2);border-left:3px solid #d2a16f;border-radius:.4rem}
+.board-callout p{margin:0}
+.board-callout .eyebrow{font-size:.67rem;letter-spacing:.11em;margin:0 0 .2rem;color:var(--accent-strong)}
+.board-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:0;padding:0;list-style:none}
+.board-card{--art:#d2a16f;display:flex;flex-direction:column;gap:.44rem;min-width:0;padding:.8rem .85rem;border:1px solid var(--line);border-top:2px solid var(--art);border-radius:.65rem;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--art) 16%,transparent),transparent 47%),var(--surface-1);scroll-margin-top:6rem}
+.board-card[data-art=plants]{--art:#71a083}.board-card[data-art=rot]{--art:#a292c7}.board-card[data-art=wind]{--art:#d9a56a}.board-card[data-art=ice]{--art:#76a8cb}.board-card[data-art=trap]{--art:#c5796e}.board-card[data-art=blade]{--art:#bca774}
+.board-card-head{display:flex;align-items:center;gap:.65rem}
+.build-icon{display:grid;place-items:center;flex:0 0 2.25rem;height:2.25rem;border:1px solid var(--art);border-radius:.5rem;color:var(--ink);background:color-mix(in srgb,var(--art) 20%,transparent)}
+.build-icon svg{width:1.25rem;height:1.25rem}
+.board-class{font-size:.75rem;color:var(--text-soft);margin:0 0 .05rem!important}
+.board-card h3{margin:0;color:var(--ink);font:700 clamp(1.1rem,2.2vw,1.38rem)/1.15 Fraunces,Georgia,serif}
+.board-card p{margin:0;font-size:.86rem;line-height:1.34}
+.board-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.board-tags span{font-size:.66rem;line-height:1.35;font-weight:750;border:1px solid var(--line);border-radius:999px;padding:.14rem .42rem}
+.board-role{color:var(--text-soft)}
+.board-tier[data-grade=pick]{background:#c4e5c6;color:#163d26}
+.board-tier[data-grade=conditional]{background:#f1d3a7;color:#503311}
+.board-tier[data-grade=watch]{background:#e5d9e8;color:#4d3558}
+.board-cost{font-weight:750;color:var(--ink)}
+.board-market{display:flex;align-items:center;gap:.45rem;color:var(--text-soft)}
+.board-market a{display:inline-flex;align-items:center;min-height:34px;font-weight:700}
+.board-market span{font-size:.72rem}
+.board-watch{color:var(--text-soft)}
+.board-proof{margin-top:auto;border-top:1px solid var(--line);padding-top:.4rem}
+.board-proof p,.board-notes p{color:var(--text-soft);font-size:.77rem}
+.board-links{display:flex;align-items:center;gap:0 .55rem;flex-wrap:wrap}
+.board-links a{display:inline-flex;align-items:center;min-height:37px}
+.board-notes p{margin:.15rem 0}
+.board-card:target{outline:2px solid var(--accent-strong);outline-offset:2px}
+@media(max-width:930px){.board-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:595px){.board-grid{grid-template-columns:1fr}.board-controls{align-items:flex-start;flex-direction:column}.board-filters{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.board-banner::after{width:55vw;right:-16%;top:-26%}}
+</style>

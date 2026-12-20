@@ -3,6 +3,7 @@ import HubLayout from "../../../../layouts/HubLayout.astro";
 import NextItem from "../../../../components/poe2/NextItem.astro";
 import {plantGuide as guide} from "../../../../data/poe2-plant-oracle.mjs";
 const base=import.meta.env.BASE_URL;
+const showNextItemBeta = process.env.GITHUB_REF_NAME === "dev";
 ---
 <HubLayout title="Plant Oracle upgrade tracker | Path of Exile 2" description="An endgame Plant Oracle upgrade path with Entangle, Thrashing Vines, Divine Orb targets and a browser-saved tracker.">
   <div class="container plant">
@@ -11,14 +12,14 @@ const base=import.meta.env.BASE_URL;
       <h1>Plant Oracle</h1>
       <p>Clear with Entangle. Start bosses with Thrashing Vines, then alternate both skills.</p>
       <div class="plant-links">
-        <a href="#next-item">Find my next item ↓</a>
+        {showNextItemBeta && <a href="#next-item">Next item beta ↓</a>}
         <a href="#upgrade-tracker">Track upgrades ↓</a>
         <a href={guide.baseGuide}>Raxx’s starting build ↗</a>
       </div>
       <p class="plant-meta">{guide.league} · <a href={guide.patchNotes}>Patch {guide.patch}</a> · Dec. 19 snapshot</p>
     </header>
 
-    <NextItem />
+    {showNextItemBeta && <NextItem />}
 
     <section class="panel plant-tracker" id="upgrade-tracker" data-plant-tracker aria-labelledby="tracker-title">
       <header class="tracker-head">

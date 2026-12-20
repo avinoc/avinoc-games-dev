@@ -3,13 +3,13 @@ import HubLayout from "../../layouts/HubLayout.astro";
 import AtlasHero from "../../components/shared/AtlasHero.astro";
 const base=import.meta.env.BASE_URL;
 ---
-<HubLayout title="Path of Exile 2 | Project Avinoc" description="Path of Exile 2 build guides, currency targets, and an upgrade tracker.">
-  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="Find your next upgrade and see what’s left to farm." />
-  <section class="container plant-feature" aria-label="Plant Oracle tools">
-    <a class="content-card" href={`${base}poe2/builds/plant-oracle/#next-item`}>
-      <span class="eyebrow">POB2 IMPORT</span><h2>Next item goal</h2>
-      <p>Use your current gear and budget to find a Plant Oracle upgrade without losing elemental caps.</p>
-      <strong>Find my next item →</strong>
+<HubLayout title="Path of Exile 2 | Project Avinoc" description="Path of Exile 2 league picks, build guides, currency targets, and an upgrade tracker.">
+  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="Pick a league build or see what’s left to farm." />
+  <section class="container plant-feature" aria-label="Path of Exile 2 guides and tools">
+    <a class="content-card" href={`${base}poe2/league-board/`}>
+      <span class="eyebrow">WEEKLY LEAGUE PICKS</span><h2>League Build Board</h2>
+      <p>Compare fresh starters, budget rerolls, and endgame builds for the current league.</p>
+      <strong>See this week’s picks →</strong>
     </a>
     <a class="content-card" href={`${base}poe2/builds/plant-oracle/`}>
       <span class="eyebrow">CONQUERORS OF WRAECLAST</span><h2 id="plant-feature-title">Plant Oracle</h2>
