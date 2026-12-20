@@ -1,0 +1,288 @@
+{
+  "x-marks": [
+    [
+      "Spade",
+      1,
+      "pack",
+      "Bring one or buy it from the Lumbridge General Store."
+    ]
+  ],
+  "client": [
+    [
+      "Feather",
+      1,
+      "buy",
+      "Buy from Gerrant in Port Sarim or kill a chicken."
+    ]
+  ],
+  "daddy": [
+    [
+      "Planks",
+      10,
+      "buy",
+      "Take 10 regular logs to the sawmill, or collect regular plank spawns."
+    ],
+    [
+      "Bolts of cloth",
+      5,
+      "buy",
+      "Buy from the sawmill operator."
+    ],
+    [
+      "Nails",
+      "16+",
+      "buy",
+      "The sawmill shop sells nails. Bring extras because nails can bend."
+    ],
+    [
+      "Hammer and saw",
+      1,
+      "pack",
+      "Bring a hammer and saw; Yarlo can supply a saw."
+    ],
+    [
+      "Waxwood planks",
+      3,
+      "quest",
+      "Get the logs from the quest and have the sawmill operator cut them."
+    ]
+  ],
+  "tower": [
+    [
+      "Regular beer",
+      1,
+      "buy",
+      "Buy from the Flying Horse Inn in East Ardougne."
+    ],
+    [
+      "Hammer and saw",
+      1,
+      "pack",
+      "Bring a hammer and saw; the sawmill shop sells saws."
+    ]
+  ],
+  "waterfall": [
+    [
+      "Rope",
+      1,
+      "buy",
+      "Buy rope from Ned in Draynor Village."
+    ],
+    [
+      "Air runes",
+      6,
+      "buy",
+      "Shop for runes at a rune store such as Betty’s in Port Sarim."
+    ],
+    [
+      "Earth runes",
+      6,
+      "buy",
+      "Shop for runes at a rune store such as Betty’s in Port Sarim."
+    ],
+    [
+      "Water runes",
+      6,
+      "buy",
+      "Shop for runes at a rune store such as Betty’s in Port Sarim."
+    ],
+    [
+      "Glarial’s urn and amulet",
+      1,
+      "quest",
+      "Retrieve both in Glarial’s Tomb during the quest."
+    ]
+  ],
+  "knight": [
+    [
+      "Redberry pie",
+      1,
+      "buy",
+      "Mootrius route: buy a whole pie from Romily in the Cooks’ Guild (32 Cooking and chef’s hat). Earlier option: bake it at 10 Cooking with a dish, pastry dough and redberries."
+    ],
+    [
+      "Iron bars",
+      2,
+      "buy",
+      "Mootrius route: pick up an iron bar at Thurid’s Brain Buckets on Sunset Coast, then hop for the second. Requires access to Varlamore via Children of the Sun. Alternative: smelt at 15 Smithing."
+    ],
+    [
+      "Pickaxe",
+      1,
+      "pack",
+      "Bring a pickaxe for the blurite ore."
+    ],
+    [
+      "Blurite ore",
+      1,
+      "quest",
+      "Mine it during the quest; requires 10 Mining without boosts."
+    ]
+  ],
+  "druid": [
+    [
+      "Raw beef",
+      1,
+      "buy",
+      "Kill a cow."
+    ],
+    [
+      "Raw chicken",
+      1,
+      "buy",
+      "Kill a chicken."
+    ],
+    [
+      "Raw rat meat",
+      1,
+      "buy",
+      "Kill a giant rat."
+    ],
+    [
+      "Raw bear meat",
+      1,
+      "buy",
+      "Kill a bear."
+    ]
+  ],
+  "bone": [
+    [
+      "Marrentill potion (unf)",
+      1,
+      "buy",
+      "Mix clean marrentill with a vial of water at 5 Herblore. Chaos druids can drop grimy marrentill."
+    ],
+    [
+      "Vodka",
+      2,
+      "buy",
+      "Buy from Heckel Funch in the Grand Tree."
+    ]
+  ],
+  "giants": [
+    [
+      "Oak logs",
+      3,
+      "buy",
+      "Chop ordinary oak trees (15 Woodcutting), e.g. around the Lumbridge–Draynor road."
+    ],
+    [
+      "Wool",
+      1,
+      "buy",
+      "Shear a sheep at Fred’s farm north of Lumbridge. Bring wool, not a ball of wool."
+    ],
+    [
+      "Nails",
+      10,
+      "buy",
+      "Buy nails from the sawmill northeast of Varrock; any metal works."
+    ],
+    [
+      "Hammer and chisel",
+      1,
+      "pack",
+      "Bring one of each; check a general store in Lumbridge or Varrock."
+    ],
+    [
+      "Bucket of water",
+      1,
+      "buy",
+      "Fill a bucket at a sink or fountain. Ice gloves are an alternative."
+    ]
+  ],
+  "crest": [
+    [
+      "Cooked shrimp",
+      1,
+      "buy",
+      "Buy raw shrimp from Frankie’s Fishing Emporium in Port Piscarilius, then cook it (1 Cooking)."
+    ],
+    [
+      "Cooked salmon",
+      1,
+      "buy",
+      "Buy cooked salmon from the West Ardougne General Store if you have access, or fly-fish for it (30 Fishing) and cook it (25 Cooking)."
+    ],
+    [
+      "Cooked tuna",
+      1,
+      "buy",
+      "Buy it cooked at the Shrimp and Parrot in Brimhaven, or buy raw tuna from Frankie and cook it (30 Cooking)."
+    ],
+    [
+      "Cooked bass",
+      1,
+      "buy",
+      "Buy cooked bass at the Warriors’ Guild Food Shop if you have access. Otherwise buy raw bass from Frankie and cook it (43 Cooking), or loot cooked bass from gourmet implings (28 Hunter)."
+    ],
+    [
+      "Cooked swordfish",
+      1,
+      "buy",
+      "Buy one cooked at the Shrimp and Parrot in Brimhaven while you’re getting the tuna, or use one of the five from Tribal Totem."
+    ],
+    [
+      "Cut rubies",
+      2,
+      "buy",
+      "Check your bank first. Uncut rubies can come from gem rocks or reward loot and take 34 Crafting to cut. Cut rubies work directly."
+    ],
+    [
+      "Ring mould and necklace mould",
+      1,
+      "pack",
+      "Bring one of each from a crafting shop."
+    ],
+    [
+      "Pickaxe",
+      1,
+      "pack",
+      "Bring your best pickaxe for the Witchaven Dungeon ore."
+    ],
+    [
+      "Runes for all four Blast spells",
+      "1+ cast each",
+      "pack",
+      "Bring the runes for Wind, Water, Earth, and Fire Blast. Pack extra for missed casts and check whether your staff covers an element."
+    ],
+    [
+      "Perfect gold ore",
+      2,
+      "quest",
+      "Mine both from the Witchaven Dungeon during the quest. Normal gold ore won’t work."
+    ]
+  ],
+  "dig": [
+    [
+      "Cup of tea",
+      1,
+      "buy",
+      "Buy a cup from the tea stall in Varrock or use the one in your bank."
+    ],
+    [
+      "Rope",
+      2,
+      "buy",
+      "Buy from Ned in Draynor Village."
+    ],
+    [
+      "Pestle and mortar",
+      1,
+      "pack",
+      "Buy one from a Herblore shop, such as Jatix in Taverley."
+    ],
+    [
+      "Tinderbox",
+      1,
+      "pack",
+      "Bring your own or buy it from a general store."
+    ],
+    [
+      "Vial, charcoal and dig tools",
+      "as needed",
+      "quest",
+      "The quest guide shows which tools to collect on site and when to take them. Bring a vial if you already have one."
+    ]
+  ]
+}

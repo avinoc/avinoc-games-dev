@@ -6,12 +6,13 @@ import SiteFooter from "../components/shared/SiteFooter.astro";
 interface Props {
   title?: string;
   description?: string;
+  game?: string;
 }
 
-const { title = "Project Avinoc", description } = Astro.props;
+const { title = "Project Avinoc", description, game } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} game={game}>
   <SiteHeader slot="header" currentPath={Astro.url.pathname} />
   <slot />
   <SiteFooter slot="footer" />

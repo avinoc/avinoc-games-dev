@@ -4,13 +4,14 @@ import Planner from "../../components/osrs/QuestPlanner.jsx";
 import catalog from "../../data/osrs-quests.json";
 const base = import.meta.env.BASE_URL;
 ---
-<HubLayout title="OSRS Quest & AFK Grind Planner | Project Avinoc" description="Plan what to train before questing and see where your OSRS quest XP goes.">
+<HubLayout game="osrs" title="OSRS Quest & AFK Grind Planner | Project Avinoc" description="Plan what to train before questing and see where your OSRS quest XP goes.">
   <div class="container quest-workbench">
     <header class="quest-intro">
       <a href={base}>← Back to the workbench</a>
       <p class="kicker">OLD SCHOOL RUNESCAPE / PLANNER BETA</p>
       <h1>Quest &amp; AFK Grind Planner</h1>
       <p>Know what to train before you start questing, and what XP the quests will give you after.</p>
+      <div class="quest-orb" aria-hidden="true"><span>OSRS</span><small>IRONMAN FIELD NOTES</small></div>
     </header>
     <Planner client:load />
     <p class="catalog-foot">Starter catalog: {catalog.quests.length} quests · Sources reviewed <time datetime={catalog.reviewedOn}>{catalog.reviewedOn}</time> · <a href={`${base}api/v1/osrs/quests.json`}>Catalog JSON</a></p>
@@ -18,12 +19,43 @@ const base = import.meta.env.BASE_URL;
 </HubLayout>
 <style>
 .quest-workbench{padding-block:2rem 4rem;max-width:1120px}
-.quest-intro{margin-bottom:1.5rem}
-.quest-intro h1{color:var(--ink);font:700 clamp(2.1rem,6vw,4.25rem)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:.42rem 0 .7rem}
-.quest-intro p,.catalog-foot{color:var(--text-soft)}
+.quest-intro{position:relative;isolation:isolate;overflow:hidden;padding:clamp(1.1rem,4vw,2.5rem);margin-bottom:1rem;border:1px solid #4b4336;border-radius:22px;color:#fff3dc;background:radial-gradient(ellipse at 82% 42%,#6d5126 0%,#3c482c 34%,#242a1c 64%,#171c13 100%);box-shadow:var(--shadow)}
+.quest-intro a,.quest-intro p{position:relative;z-index:1}
+.quest-intro .kicker{color:#f3bd74!important}
+.quest-orb{position:absolute;top:50%;right:8%;transform:translateY(-50%);display:grid;place-content:center;place-items:center;width:clamp(9rem,20vw,15rem);aspect-ratio:1;color:#ffe0a6;border:1px solid #b9894d;border-radius:50%;box-shadow:0 0 0 12px #ba915526,0 0 0 36px #ba915514,0 0 80px #f9b6592b;background:radial-gradient(#c8904839,#1a241890);font:700 2.4rem "Space Grotesk",sans-serif;letter-spacing:.07em;z-index:-1}
+.quest-orb small{font:700 .63rem "Space Grotesk",sans-serif;letter-spacing:.2em}
+@media(max-width:760px){.quest-orb{opacity:.22;right:-1rem}.quest-intro p{max-width:32ch}}
+.quest-intro h1{color:#fff3dc;font:700 clamp(2.1rem,6vw,4.25rem)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:.42rem 0 .7rem}
+.quest-intro p{color:#d7d9e2}.catalog-foot{color:var(--text-soft)}
 .kicker,:global(.qp-kicker){font-size:.75rem;font-weight:700;letter-spacing:.13em;color:var(--accent-strong)!important;margin:.85rem 0 .25rem}
 .quest-intro a,.catalog-foot a,:global(.qp a){text-decoration:underline;text-underline-offset:.2em}
 .catalog-foot{margin-top:1rem;font-size:.85rem}
+:global(html[data-game="osrs"]){--accent:#c49753;--accent-strong:#f3ca86;--accent-ice:#a9be86;--surface-1:#272b1f;--surface-2:#2e3425;--field-bg:#1f251b;--line:#82775665;--ink:#fff1d5;--text:#efdfc6;--text-soft:#c0b59b;--body-start:#181d14;--body-end:#252b20;--body-spot-cool:#535e3c5e;--body-spot-warm:#98753e36}
+:global(html[data-game="osrs"][data-theme="light"]){--accent:#91642c;--accent-strong:#6f471d;--accent-ice:#4f6530;--surface-1:#fbf3e2;--surface-2:#efe5ce;--field-bg:#fffaf0;--line:#96794f66;--ink:#302319;--text:#3d3424;--text-soft:#62533d;--body-start:#f3e8cc;--body-end:#e6d4ae;--body-spot-cool:#9fa47b32;--body-spot-warm:#d8b57646}
+:global(.qp-routes){display:grid;grid-template-columns:1.15fr 1fr;gap:.7rem;align-items:center;padding:1rem;margin-bottom:1rem;border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-2)}
+:global(.qp-routes p:not(.qp-kicker)){color:var(--text-soft);font-size:.85rem}
+:global(.qp-route-actions){display:grid;gap:.45rem}
+:global(.qp-route-actions button){text-align:left}
+@media(max-width:620px){:global(.qp-routes){grid-template-columns:1fr}}
+:global(.qp-import){padding:clamp(.9rem,3vw,1.4rem);margin-bottom:1rem;background:var(--surface-1);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-md)}
+:global(.qp-import-info p:not(.qp-kicker)),:global(.qp-import-meta p),:global(.qp-official p){color:var(--text-soft);font-size:.9rem;margin:.35rem 0}
+:global(.qp-lookup){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.6rem;align-items:end;max-width:36rem;margin:.75rem 0}
+:global(.qp .qp-lookup-submit){background:#edb768;color:#221609;border-color:#c18e41}
+:global(.qp button:disabled){opacity:.55;cursor:default}
+:global(.qp-import-meta){display:flex;align-items:end;flex-wrap:wrap;gap:.3rem 1rem;margin-top:.65rem}
+:global(.qp-import-meta legend){color:var(--text-soft);font-size:.8rem;font-weight:700}
+:global(.qp-import-meta fieldset label){display:inline-flex;align-items:center;gap:.35rem;margin-right:.85rem;min-height:34px}
+:global(.qp .qp-import-meta input),:global(.qp .supply-groups input){width:1rem;min-height:unset;accent-color:var(--accent);flex:none}
+:global(.qp-lookup-state p){margin:.45rem 0;font-size:.9rem}
+:global(.qp-official){margin-top:.55rem}
+:global(.qp-official textarea){width:100%;background:var(--field-bg);border:1px solid var(--line);border-radius:.5rem;padding:.5rem;color:var(--text);margin-bottom:.5rem}
+:global(.qp-supplies){margin-top:1rem}
+:global(.supply-groups){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.6rem;margin:.65rem 0}
+:global(.supply-groups details){padding:.65rem;background:var(--surface-2);border:1px solid var(--line);border-radius:.7rem}
+:global(.supply-groups li){padding:.45rem 0;border-bottom:1px solid var(--line)}
+:global(.supply-groups label){display:flex;align-items:start;gap:.45rem;font-size:.86rem;cursor:pointer}
+:global(.supply-groups label input){margin-top:.2rem}
+:global(.supply-source){display:inline-block;margin-top:.55rem;font-size:.8rem}
 :global(.qp h2){margin:0 0 .75rem;font-size:1.45rem;font-weight:700;color:var(--ink)}
 :global(.qp-bar),:global(.qp-summary){display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
 :global(.qp-bar p),:global(.qp-muted){color:var(--text-soft);font-size:.88rem}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" fill="none">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#101933"/><stop offset=".5" stop-color="#142e4d"/><stop offset="1" stop-color="#081220"/></linearGradient>
+<linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#183a51"/><stop offset="1" stop-color="#07131e"/></linearGradient>
+<radialGradient id="flare"><stop stop-color="#82e6fd" stop-opacity=".6"/><stop offset="1" stop-color="#67baf8" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" stroke="#79c0f0" stroke-opacity=".12"/></pattern>
+<pattern id="dust" width="182" height="141" patternUnits="userSpaceOnUse" fill="#e2f8ff"><circle cx="21" cy="25" r="1" opacity=".52"/><circle cx="67" cy="105" r="1.4" opacity=".64"/><circle cx="118" cy="44" r=".8" opacity=".6"/><circle cx="159" cy="9" r="1" opacity=".32"/><circle cx="144" cy="113" r="1" opacity=".52"/></pattern>
+</defs>
+<path d="M0 0h1440v620H0z" fill="url(#sky)"/>
+<path d="M0 0h1440v360H0z" fill="url(#dust)"/>
+<ellipse cx="1030" cy="268" rx="565" ry="360" fill="url(#flare)"/>
+<g stroke="#a3e5fc" opacity=".38">
+<circle cx="1026" cy="253" r="194"/><circle cx="1026" cy="253" r="224" stroke-dasharray="2 6"/>
+<circle cx="1026" cy="253" r="155" opacity=".6"/><path d="M1026 18v470M789 253h475" opacity=".4"/>
+<path d="M822 104q272 45 347 293M827 389q180-254 423-196" stroke-dasharray="6 10"/>
+</g>
+<path d="M0 350 121 326l110 18 100-70 113 52 190-104 96 79 122-105 92 95 126-128 111 61 90-89 169 151v334H0z" fill="#25475d"/>
+<path d="m0 411 178-64 123 34 87-38 150 33 180-118 108 55 154-70 112 63 115-64 113 29 120-44v393H0z" fill="#16354b"/>
+<path d="m0 429 164-25 149 33 154-36 191 20 111-57 123 16 131-61 93 52 120-44 204 20v273H0z" fill="url(#ocean)"/>
+<path d="M0 380h1440v240H0z" fill="url(#grid)"/>
+<path d="m681 494 181-71 83 32 177-97 146 44 132-55" stroke="#e8b477" stroke-width="2" stroke-dasharray="5 10"/>
+<g fill="#ffdcaa" stroke="#21364a" stroke-width="3">
+<circle cx="681" cy="494" r="6"/><circle cx="862" cy="423" r="7"/><circle cx="945" cy="455" r="6"/><circle cx="1122" cy="358" r="8"/><circle cx="1268" cy="402" r="6"/><circle cx="1400" cy="347" r="7"/>
+</g>
+<path d="M0 512h1440M0 555h1440M0 591h1440" stroke="#71b8e3" stroke-opacity=".15"/>
+</svg>

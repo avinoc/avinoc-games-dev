@@ -40,3 +40,11 @@ test("Homepage example shows the actual planner arithmetic", () => {
   const row = run(["client","tower"],[],{Construction:100}).rows.find(r=>r.skill==="Construction");
   assert.equal(row.train,1054); assert.equal(row.reward+row.lamp,2300); assert.equal(levelAt(row.end),17);
 });
+test("Iron route counts early quest XP before later training", () => {
+  const result=plan(quests,["knight","giants","crest"],[],{}, "Construction","as-needed");
+  const row=result.rows.find(r=>r.skill==="Smithing");
+  assert.equal(row.train,Math.max(0,xpAt(40)-12725-6000));
+  assert.deepEqual(result.before.giants,[]);
+  assert.equal(result.before.crest.find(r=>r.skill==="Smithing").level,40);
+  assert.equal(run(["knight","giants","crest"]).rows.find(r=>r.skill==="Smithing").train,xpAt(40));
+});

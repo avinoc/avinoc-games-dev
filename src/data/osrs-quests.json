@@ -164,6 +164,39 @@
       "notes": [
         "Shilo Village and Rune Mysteries must already be completed (not in this catalog)."
       ]
+    },
+    {
+      "id": "giants",
+      "name": "Sleeping Giants",
+      "source": "https://oldschool.runescape.wiki/w/Sleeping_Giants",
+      "requirements": {
+        "Smithing": 15
+      },
+      "rewards": {
+        "Smithing": 6000
+      },
+      "prereqs": [],
+      "lamps": [],
+      "notes": [
+        "Unlocks Giants’ Foundry for the next Smithing grind."
+      ]
+    },
+    {
+      "id": "crest",
+      "name": "Family Crest",
+      "source": "https://oldschool.runescape.wiki/w/Family_Crest",
+      "requirements": {
+        "Mining": 40,
+        "Smithing": 40,
+        "Crafting": 40,
+        "Magic": 59
+      },
+      "rewards": {},
+      "prereqs": [],
+      "lamps": [],
+      "notes": [
+        "Bring the four elemental Blast spells for Chronozon. The 59 Magic target assumes no boosts."
+      ]
     }
   ]
 }

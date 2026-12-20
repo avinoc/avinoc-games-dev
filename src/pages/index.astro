@@ -2,23 +2,23 @@
 import HubLayout from "../layouts/HubLayout.astro";
 const base = import.meta.env.BASE_URL;
 const current = [
-  { name:"Old School RuneScape", kind:"Planner · Beta", text:"Separate AFK training targets from the XP your quest queue will award.", href:"osrs/quest-planner/" },
-  { name:"Epic Seven", kind:"Guides", text:"Open the existing guide library, including Ancient Inheritance.", href:"epicseven/guides/" },
-  { name:"Chaos Zero Nightmare", kind:"Tools", text:"Compare cards, review event scores, and browse saved build packs.", href:"chaoszero/" },
+  { name:"Old School RuneScape", kind:"Planner · Beta", theme:"osrs", text:"Separate AFK training targets from the XP your quest queue will award.", href:"osrs/quest-planner/" },
+  { name:"Epic Seven", kind:"Guides", theme:"epic", text:"Open the existing guide library, including Ancient Inheritance.", href:"epicseven/guides/" },
+  { name:"Chaos Zero Nightmare", kind:"Tools", theme:"czn", text:"Compare cards, review event scores, and browse saved build packs.", href:"chaoszero/" },
 ];
 const watchlist = ["Path of Exile 2","Escape from Tarkov","Star Citizen","Warframe"];
 ---
 <HubLayout title="Project Avinoc | Gaming Workbench" description="Practical planners and reference tools for the games Project Avinoc follows.">
   <div class="container workbench">
-    <section class="bench-hero">
+    <section class="bench-hero" style={`--hero-art: url('${base}assets/home/workbench-horizon.svg')`}>
       <div class="bench-copy">
-        <p class="bench-label"><span></span> PROJECT AVINOC / GAMING WORKBENCH</p>
-        <h1>Know what to<br /> do next.</h1>
-        <p class="bench-lead">Game tools that turn your next unlock, build, or quest into a plan.</p>
+        <p class="bench-label"><span></span> THE GAMING WORKBENCH</p>
+        <h1>Project Avinoc</h1>
+        <p class="bench-lead">Plan your next unlock.  Pack for the quest.  Get back in the game.</p>
         <div class="bench-actions"><a class="bench-primary" href={`${base}osrs/quest-planner/`}>Open OSRS Quest Planner <span aria-hidden="true">→</span></a><a href="#game-sections">Browse tools ↓</a></div>
       </div>
       <aside class="bench-preview" aria-label="Example of the OSRS planner">
-        <div class="bench-preview-top"><strong>OSRS / QUEST PLANNER</strong><span>EXAMPLE</span></div>
+        <div class="bench-preview-top"><strong>OSRS / QUEST PLANNER</strong><span>FIELD NOTE 01</span></div>
         <dl>
           <div><dt>TRAIN BEFORE QUESTS</dt><dd>1,054 XP <small>to Construction 10</small></dd></div>
           <div><dt>GAIN FROM QUESTS</dt><dd>2,300 XP <small>fixed + lamps</small></dd></div>
@@ -30,8 +30,8 @@ const watchlist = ["Path of Exile 2","Escape from Tarkov","Star Citizen","Warfra
     <section id="game-sections" class="bench-section" aria-labelledby="tools-heading">
       <p class="bench-label">AVAILABLE NOW</p><h2 id="tools-heading">Tools &amp; guides</h2>
       <div class="bench-grid">
-        {current.map((game) => <a class="bench-card" href={`${base}${game.href}`}>
-          <span class="bench-tag">{game.kind}</span><h3>{game.name}</h3><p>{game.text}</p><span class="bench-arrow" aria-hidden="true">↗</span>
+        {current.map((game) => <a class:list={["bench-card",game.theme]} href={`${base}${game.href}`}>
+          <span class:list={["bench-tag",game.theme]}>{game.kind}</span><h3>{game.name}</h3><p>{game.text}</p><span class="bench-arrow" aria-hidden="true">↗</span>
         </a>)}
       </div>
     </section>
@@ -45,30 +45,36 @@ const watchlist = ["Path of Exile 2","Escape from Tarkov","Star Citizen","Warfra
   </div>
 </HubLayout>
 <style>
-.workbench{max-width:1160px;padding-block:2rem 3.5rem}
-.bench-hero{display:grid;grid-template-columns:1.23fr .92fr;gap:clamp(1.2rem,5vw,3.4rem);align-items:center;padding:clamp(1.1rem,5vw,3.1rem);border:1px solid var(--hero-border);border-radius:var(--radius-lg);background:var(--hero-surface);box-shadow:var(--shadow)}
+.workbench{max-width:1240px;padding-block:1.35rem 3.5rem}
+.bench-hero{display:grid;grid-template-columns:1.23fr .92fr;gap:clamp(1.2rem,5vw,3.4rem);align-items:center;padding:clamp(1.1rem,5vw,3.1rem);border:1px solid var(--hero-border);border-radius:var(--radius-lg);background:linear-gradient(90deg,#070e1af5 4%,#0a1826d9 40%,#0b172926 100%), var(--hero-art) center / cover no-repeat,#0b1729;box-shadow:0 20px 70px #020916a3;min-height:420px}
 .bench-label,.bench-preview-top,.bench-preview dt,.bench-tag{font-size:.74rem;font-weight:700;letter-spacing:.115em;color:var(--accent-strong)}
 .bench-label span{display:inline-block;width:.56rem;height:.56rem;margin-right:.35rem;border-radius:50%;background:var(--accent);vertical-align:.04rem}
-.bench-hero h1{margin:.3rem 0 .8rem;font:700 clamp(2.5rem,7vw,5.35rem)/.93 "Space Grotesk",sans-serif;letter-spacing:-.065em;color:var(--ink)}
-.bench-lead{font-size:clamp(1rem,2vw,1.27rem);max-width:34ch;color:var(--text);line-height:1.5}
+.bench-hero h1{margin:.3rem 0 .8rem;font:700 clamp(2.5rem,7vw,5.35rem)/.93 "Space Grotesk",sans-serif;letter-spacing:-.065em;color:#f8f5ed;text-shadow:0 12px 36px #02070b}
+.bench-hero .bench-label{color:#91deff}
+.bench-hero .bench-copy .bench-actions a:not(.bench-primary){color:#e5f3fa}
+.bench-lead{font-size:clamp(1rem,2vw,1.27rem);max-width:34ch;color:#cbdcea;line-height:1.5}
 .bench-actions{display:flex;align-items:center;gap:.7rem 1.15rem;flex-wrap:wrap;margin-top:1.4rem;font-weight:700}
 .bench-actions a{display:inline-flex;align-items:center;min-height:44px}
 .bench-primary{gap:.6rem;border-radius:.7rem;padding:.6rem .85rem;background:var(--button-end);color:#231604}
 .bench-actions a:hover,.bench-links a:hover{text-decoration:underline;text-underline-offset:.22em}
-.bench-preview{padding:1rem 1.2rem;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius-md)}
+.bench-preview{padding:1rem 1.2rem;background:#0b1725e8;border:1px solid #6299b374;border-radius:var(--radius-md);backdrop-filter:blur(10px);box-shadow:0 14px 42px #030b14ab}
 .bench-preview-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.4rem}
-.bench-preview-top span{color:var(--text-soft)}
+.bench-preview-top strong{color:#ffd096}.bench-preview-top span{color:#9abacf}
 .bench-preview dl{margin:.75rem 0}
 .bench-preview dl>div{padding:.6rem 0;border-top:1px solid var(--line)}
-.bench-preview dt{color:var(--text-soft)}
-.bench-preview dd{margin:0;color:var(--ink);font-size:1.37rem;font-weight:700;letter-spacing:-.035em}
-.bench-preview small{font-weight:500;font-size:.78rem;letter-spacing:0;color:var(--text-soft)}
-.bench-preview p,.bench-card p,.bench-info p:not(.bench-label){color:var(--text-soft);font-size:.9rem}
+.bench-preview dt{color:#a7c4dc}
+.bench-preview dd{margin:0;color:#ffefdb;font-size:1.37rem;font-weight:700;letter-spacing:-.035em}
+.bench-preview small{font-weight:500;font-size:.78rem;letter-spacing:0;color:#a7c4dc}
+.bench-preview p{color:#a7c4dc;font-size:.85rem}.bench-card p,.bench-info p:not(.bench-label){color:var(--text-soft);font-size:.9rem}
 .bench-section{margin-top:1.8rem;scroll-margin-top:5.5rem}
 .bench-section h2{font-size:clamp(1.38rem,4vw,1.9rem);margin:.15rem 0 .65rem;font-weight:700;color:var(--ink)}
 .bench-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem}
 .bench-card,.bench-info{display:block;background:var(--surface-1);border:1px solid var(--line);border-radius:var(--radius-md);padding:1rem}
-.bench-card{position:relative;padding-right:2rem}
+.bench-card{position:relative;padding:1.4rem 2rem 1.2rem 1rem;min-height:145px;border-top:3px solid var(--lane)}
+.bench-card.osrs{--lane:#c19052;background:linear-gradient(130deg,#7e5b2a25,transparent 80%),var(--surface-1)}
+.bench-card.epic{--lane:#9774d3;background:linear-gradient(130deg,#8965c825,transparent 80%),var(--surface-1)}
+.bench-card.czn{--lane:#ca557a;background:linear-gradient(130deg,#8d395b33,transparent 80%),var(--surface-1)}
+.bench-tag{color:var(--text-soft)}
 .bench-card:hover,.bench-card:focus-visible{border-color:var(--accent-ice)}
 .bench-card h3{font-size:1.12rem;font-weight:700;color:var(--ink);margin:.25rem 0}
 .bench-arrow{position:absolute;right:1rem;top:.9rem;color:var(--accent-strong)}
@@ -77,5 +83,5 @@ const watchlist = ["Path of Exile 2","Escape from Tarkov","Star Citizen","Warfra
 .bench-chips li{background:var(--surface-2);border:1px solid var(--line);padding:.31rem .55rem;border-radius:999px;font-size:.83rem}
 .bench-links li{margin:.36rem 0}
 #archive{scroll-margin-top:5.5rem}
-@media(max-width:760px){.bench-hero,.bench-grid,.bench-secondary{grid-template-columns:1fr}}
+@media(max-width:760px){.bench-hero,.bench-grid,.bench-secondary{grid-template-columns:1fr}.bench-hero{min-height:unset;background-position:center,right center}.bench-preview{padding:.8rem 1rem}.bench-preview dl{margin:.35rem 0}.bench-preview dl>div{padding:.38rem 0}.bench-card{min-height:unset}}
 </style>
