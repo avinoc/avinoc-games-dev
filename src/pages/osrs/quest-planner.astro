@@ -1,0 +1,59 @@
+---
+import HubLayout from "../../layouts/HubLayout.astro";
+import Planner from "../../components/osrs/QuestPlanner.jsx";
+import catalog from "../../data/osrs-quests.json";
+const base = import.meta.env.BASE_URL;
+---
+<HubLayout title="OSRS Quest & AFK Grind Planner | Project Avinoc" description="Plan what to train before questing and see where your OSRS quest XP goes.">
+  <div class="container quest-workbench">
+    <header class="quest-intro">
+      <a href={base}>← Back to the workbench</a>
+      <p class="kicker">OLD SCHOOL RUNESCAPE / PLANNER BETA</p>
+      <h1>Quest &amp; AFK Grind Planner</h1>
+      <p>Know what to train before you start questing, and what XP the quests will give you after.</p>
+    </header>
+    <Planner client:load />
+    <p class="catalog-foot">Starter catalog: {catalog.quests.length} quests · Sources reviewed <time datetime={catalog.reviewedOn}>{catalog.reviewedOn}</time> · <a href={`${base}api/v1/osrs/quests.json`}>Catalog JSON</a></p>
+  </div>
+</HubLayout>
+<style>
+.quest-workbench{padding-block:2rem 4rem;max-width:1120px}
+.quest-intro{margin-bottom:1.5rem}
+.quest-intro h1{color:var(--ink);font:700 clamp(2.1rem,6vw,4.25rem)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em;margin:.42rem 0 .7rem}
+.quest-intro p,.catalog-foot{color:var(--text-soft)}
+.kicker,:global(.qp-kicker){font-size:.75rem;font-weight:700;letter-spacing:.13em;color:var(--accent-strong)!important;margin:.85rem 0 .25rem}
+.quest-intro a,.catalog-foot a,:global(.qp a){text-decoration:underline;text-underline-offset:.2em}
+.catalog-foot{margin-top:1rem;font-size:.85rem}
+:global(.qp h2){margin:0 0 .75rem;font-size:1.45rem;font-weight:700;color:var(--ink)}
+:global(.qp-bar),:global(.qp-summary){display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;margin-bottom:.8rem}
+:global(.qp-bar p),:global(.qp-muted){color:var(--text-soft);font-size:.88rem}
+:global(.qp-columns){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+:global(.qp-panel){border:1px solid var(--line);border-radius:var(--radius-md);background:var(--surface-1);padding:clamp(.85rem,3vw,1.4rem);min-width:0}
+:global(.qp-panel .qp-kicker){margin-top:0}
+:global(.qp-list){list-style:none;padding:0;margin:.6rem 0}
+:global(.qp-list li){display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.38rem 0;border-bottom:1px solid var(--line)}
+:global(.qp-list li select){max-width:9rem}
+:global(.qp small){display:block;font-size:.78rem;color:var(--text-soft)}
+:global(.qp-field){display:grid;gap:.3rem;font-weight:600;font-size:.87rem;min-width:0}
+:global(.qp input),:global(.qp select),:global(.qp button){border:1px solid var(--line);background:var(--field-bg);color:var(--text);border-radius:.6rem;padding:.5rem .65rem;min-height:42px}
+:global(.qp input),:global(.qp-field select){width:100%;min-width:0}
+:global(.qp button){cursor:pointer;font-weight:700}
+:global(.qp button:hover){border-color:var(--accent-ice)}
+:global(.qp :focus-visible){outline:2px solid var(--accent-ice);outline-offset:2px}
+:global(.qp-settings),:global(.qp-inputs){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin:.65rem 0}
+:global(.qp-cost){margin-top:.8rem}
+:global(.qp-custom){margin-top:.8rem}
+:global(.qp-custom form){display:grid;gap:.65rem;margin-top:.6rem}
+:global(.qp summary){cursor:pointer;font-weight:700}
+:global(.qp-result){margin-top:1rem}
+:global(.qp-result > p),:global(.qp-result details){margin:.65rem 0}
+:global(.qp-summary){justify-content:flex-start;border-block:1px solid var(--line);padding:.75rem 0}
+:global(.qp-summary > *){background:var(--surface-2);padding:.4rem .6rem;border-radius:.5rem}
+:global(.qp-table-wrap){overflow-x:auto}
+:global(.qp table){width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+:global(.qp th),:global(.qp td){border-bottom:1px solid var(--line);text-align:left;padding:.5rem .35rem}
+:global(.qp-order){list-style:decimal;padding-left:1.5rem}
+:global(.qp-order li){padding:.25rem 0}
+:global(.qp-warning){border-left:3px solid var(--accent);padding-left:.75rem}
+@media(max-width:700px){:global(.qp-columns){grid-template-columns:1fr}}
+</style>

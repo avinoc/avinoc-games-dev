@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "reviewedOn": "2026-12-20",
+  "scope": "Starter catalog only. Not a full quest list; items, combat and non-skill gates are not calculated.",
+  "quests": [
+    {
+      "id": "x-marks",
+      "name": "X Marks the Spot",
+      "source": "https://oldschool.runescape.wiki/w/X_Marks_the_Spot",
+      "requirements": {},
+      "rewards": {},
+      "prereqs": [],
+      "lamps": [
+        {
+          "xp": 300,
+          "min": 1
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "client",
+      "name": "Client of Kourend",
+      "source": "https://oldschool.runescape.wiki/w/Client_of_Kourend",
+      "requirements": {},
+      "rewards": {},
+      "prereqs": [
+        "x-marks"
+      ],
+      "lamps": [
+        {
+          "xp": 500,
+          "min": 1,
+          "count": 2
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "daddy",
+      "name": "Daddy’s Home",
+      "source": "https://oldschool.runescape.wiki/w/Daddy%27s_Home",
+      "requirements": {},
+      "rewards": {
+        "Construction": 400
+      },
+      "prereqs": [],
+      "lamps": [],
+      "notes": [
+        "Construction XP earned while building the furniture is not counted."
+      ]
+    },
+    {
+      "id": "tower",
+      "name": "Tower of Life",
+      "source": "https://oldschool.runescape.wiki/w/Tower_of_Life",
+      "requirements": {
+        "Construction": 10
+      },
+      "rewards": {
+        "Construction": 1000,
+        "Crafting": 500,
+        "Thieving": 500
+      },
+      "prereqs": [],
+      "lamps": [],
+      "notes": []
+    },
+    {
+      "id": "waterfall",
+      "name": "Waterfall Quest",
+      "source": "https://oldschool.runescape.wiki/w/Waterfall_Quest",
+      "requirements": {},
+      "rewards": {
+        "Attack": 13750,
+        "Strength": 13750
+      },
+      "prereqs": [],
+      "lamps": [],
+      "notes": []
+    },
+    {
+      "id": "knight",
+      "name": "The Knight’s Sword",
+      "source": "https://oldschool.runescape.wiki/w/The_Knight%27s_Sword",
+      "requirements": {
+        "Mining": 10
+      },
+      "rewards": {
+        "Smithing": 12725
+      },
+      "prereqs": [],
+      "lamps": [],
+      "notes": []
+    },
+    {
+      "id": "druid",
+      "name": "Druidic Ritual",
+      "source": "https://oldschool.runescape.wiki/w/Druidic_Ritual",
+      "requirements": {},
+      "rewards": {
+        "Herblore": 250
+      },
+      "prereqs": [],
+      "lamps": [],
+      "notes": []
+    },
+    {
+      "id": "dig",
+      "name": "The Dig Site",
+      "source": "https://oldschool.runescape.wiki/w/The_Dig_Site",
+      "requirements": {
+        "Agility": 10,
+        "Herblore": 10,
+        "Thieving": 25
+      },
+      "rewards": {
+        "Mining": 15300,
+        "Herblore": 2000
+      },
+      "prereqs": [
+        "druid"
+      ],
+      "lamps": [],
+      "notes": [
+        "Skill boosts are not assumed. Druidic Ritual is included to unlock Herblore for training."
+      ]
+    },
+    {
+      "id": "bone",
+      "name": "Bone Voyage",
+      "source": "https://oldschool.runescape.wiki/w/Bone_Voyage",
+      "requirements": {},
+      "rewards": {},
+      "prereqs": [
+        "dig"
+      ],
+      "lamps": [],
+      "notes": [
+        "100 Varrock Museum kudos needed."
+      ]
+    },
+    {
+      "id": "favour",
+      "name": "One Small Favour",
+      "source": "https://oldschool.runescape.wiki/w/One_Small_Favour",
+      "requirements": {
+        "Agility": 36,
+        "Crafting": 25,
+        "Herblore": 18,
+        "Smithing": 30
+      },
+      "rewards": {},
+      "prereqs": [
+        "druid"
+      ],
+      "lamps": [
+        {
+          "xp": 10000,
+          "min": 30,
+          "count": 2
+        }
+      ],
+      "notes": [
+        "Shilo Village and Rune Mysteries must already be completed (not in this catalog)."
+      ]
+    }
+  ]
+}

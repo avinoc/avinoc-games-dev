@@ -24,12 +24,14 @@ const items = [
     icon: "search",
   },
   {
-    label: "Games",
+    label: "Tools",
     href: `${base}#game-sections`,
     active:
       normalizedCurrentPath.startsWith(normalizePath(`${base}starsavior/`)) ||
       normalizedCurrentPath.startsWith(normalizePath(`${base}lagrange/`)) ||
-      normalizedCurrentPath.startsWith(normalizePath(`${base}chaoszero/`)),
+      normalizedCurrentPath.startsWith(normalizePath(`${base}chaoszero/`)) ||
+      normalizedCurrentPath.startsWith(normalizePath(`${base}epicseven/`)) ||
+      normalizedCurrentPath.startsWith(normalizePath(`${base}osrs/`)),
     icon: "games",
   },
   {
