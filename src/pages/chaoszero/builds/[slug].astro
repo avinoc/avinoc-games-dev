@@ -6,6 +6,6 @@ export function getStaticPaths(){return chaosBuilds.map(build=>({params:{slug:bu
 const {build}=Astro.props;
 const base=import.meta.env.BASE_URL;
 ---
-<GameLayout title={`${build.name} Build · Chaos Zero Nightmare`} description={build.summary} game="chaoszero">
+<GameLayout title={`${build.name} Build · Chaos Zero Nightmare`} description={`${build.name} starter build: ${build.context}. ${build.rows[0].value}.`} game="chaoszero" hideSubnav>
   <CharacterBuildCard build={build} back={`${base}chaoszero/builds/`}/>
 </GameLayout>

@@ -2,82 +2,45 @@
 import AtlasHero from "./AtlasHero.astro";
 import type { CharacterBuild } from "../../data/character-builds";
 const {build, back}: {build:CharacterBuild;back:string} = Astro.props;
-const art=build.tone==="epic"?"assets/home/epicseven-key-art.webp":"assets/chaoszero/hero-story.webp";
-const friendlyDate=(d:string)=>new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(d));
-const sections=[
-  {id:"play",label:"Play order & upgrades"},
-  {id:"gear",label:"Gear & stats"},
-  {id:"team",label:build.tone==="epic"?"Artifact & matchups":"Partner & team"}
-] as const;
+const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(build.reviewed));
 ---
-<AtlasHero tone={build.tone} compact eyebrow={`${build.archetype} / ${build.patch}`} title={build.name} summary={build.summary} art={art} />
-<div class="container build-sheet" data-build={build.slug}>
-  <section class="content-card build-overview" aria-labelledby="build-start">
-    <header><h2 id="build-start">Starter build</h2><span>{build.confidence}</span></header>
-    <dl class="quick-specs" aria-label="Build at a glance">
-      {build.highlights.map(spec=><div><dt>{spec.label}</dt><dd>{spec.value}</dd></div>)}
-    </dl>
-    <p class="build-pick">{build.pick} <span>{build.warning}</span></p>
-  </section>
-  <div class="build-detail-list">
-    {sections.map(section=><details class="content-card build-details">
-      <summary>{section.label}</summary>
-      {section.id==="play"&&<ol class="build-order">
-        {build.steps.map(step=><li><strong>{step.name}</strong><span>{step.text}</span></li>)}
-      </ol>}
-      {[...build.blocks,...build.alternatives].filter(block=>block.section===section.id).map(block=><section class="build-subsection">
-        <h3>{block.title}</h3>
-        <dl>{block.rows.map(row=><div><dt>{row.name}{row.label&&<small>{row.label}</small>}</dt><dd>{row.text}</dd></div>)}</dl>
-        <div class="block-links" aria-label={block.title+" sources"}>
-          {block.sources.map((id)=>{const source=build.sources.find(s=>s.id===id);return source&&<a href={source.url}>{source.label} ↗</a>;})}
+<section class="container build-shell" data-build={build.slug} aria-label={`${build.name} build`}>
+  <article class="content-card build-card">
+    <AtlasHero tone={build.tone} compact embedded portrait={build.portrait}
+      eyebrow={`${build.archetype} / ${build.patch}`} title={build.name} summary={build.context} />
+    <div class="build-body">
+      <div class="build-label"><strong>Starter build</strong><span>{build.confidence}</span></div>
+      <dl class="build-facts">
+        {build.rows.map(row=><div><dt>{row.label}</dt><dd><strong>{row.value}</strong>{row.detail&&<span>{row.detail}</span>}</dd></div>)}
+      </dl>
+      <p class="build-note">{build.note}</p>
+      <footer class="build-credits">
+        <div class="build-sources" aria-label="Build sources">
+          {build.sources.map(source=><a href={source.url}>{source.label} ↗</a>)}
         </div>
-      </section>)}
-    </details>)}
-    <details class="content-card build-details">
-      <summary>Sources &amp; dates</summary>
-      <p>Released <time datetime={build.released}>{friendlyDate(build.released)}</time> · Reviewed <time datetime={build.reviewed}>{friendlyDate(build.reviewed)}</time></p>
-      <p>Publisher facts and community play informed these recommendations. Avinoc hasn’t tested them in-game.</p>
-      <ul class="source-list">{build.sources.map(s=><li><span>{s.kind}</span><a href={s.url}>{s.label} ↗</a></li>)}</ul>
-    </details>
-  </div>
+        <p>Reviewed <time datetime={build.reviewed}>{review}</time><span aria-hidden="true"> · </span><a href={build.portrait.source}>Art: {build.portrait.credit}</a></p>
+      </footer>
+    </div>
+  </article>
   <a class="build-back" href={back}>← {build.gameName} builds</a>
-</div>
+</section>
 <style>
-.build-sheet{max-width:1190px;padding-bottom:2.5rem}
-.build-overview{padding:clamp(.75rem,2.7vw,1.15rem)}
-.build-overview header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.18rem .55rem}
-.build-overview h2{margin:0;font-size:clamp(1.25rem,3vw,1.6rem);color:var(--ink)}
-.build-overview header span{color:var(--text-soft);font-size:.76rem}
-.quick-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:.5rem 0;background:var(--surface-1);border:1px solid var(--line);border-radius:.48rem}
-.quick-specs div{padding:.46rem .65rem;min-width:0}
-.quick-specs div+div{border-left:1px solid var(--line)}
-.quick-specs dt{color:var(--text-soft);font-size:.71rem}
-.quick-specs dd{margin:.12rem 0 0;color:var(--ink);font-size:clamp(.84rem,2vw,1rem);font-weight:750}
-.build-overview .build-pick{font-size:.84rem;color:var(--ink)}
-.build-pick span{color:var(--text-soft)}
-.build-detail-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:.55rem;margin:.75rem 0}
-.build-details{padding:.58rem .85rem}
-.build-details[open]{grid-column:1/-1}
-.build-details summary{cursor:pointer;color:var(--ink);font-weight:750;padding:.1rem 0}
-.build-details summary:hover{color:var(--accent-strong)}
-.build-details summary:focus-visible{outline:2px solid var(--accent-strong);outline-offset:3px}
-.build-details[open] > summary{margin-bottom:.55rem}
-.build-details > p{font-size:.83rem;margin:.3rem 0}
-.build-order{padding-left:1.35rem;margin:.35rem 0}
-.build-order li{padding:.25rem 0;color:var(--ink);font-size:.87rem}
-.build-order li span{display:block;color:var(--text-soft);font-size:.83rem}
-.build-subsection{margin:.55rem 0;padding-top:.4rem;border-top:1px solid var(--line)}
-.build-subsection h3{font-size:1rem;margin:.125rem 0}
-.build-subsection dl{margin:.25rem 0}
-.build-subsection dl > div{margin:.45rem 0}
-.build-subsection dt{color:var(--ink);font-size:.87rem;font-weight:750}
-.build-subsection dt small{font-weight:650;font-size:.7rem;color:var(--accent-strong);margin-left:.35rem}
-.build-subsection dd{margin:.08rem 0 0;color:var(--text-soft);font-size:.83rem}
-.block-links{display:flex;gap:.15rem .65rem;flex-wrap:wrap;font-size:.73rem;margin-top:.35rem}
-.build-sheet a{text-decoration:underline;text-underline-offset:.18em}
-.source-list{list-style:none;padding:0;margin:.35rem 0 0;font-size:.8rem}
-.source-list li{display:flex;flex-wrap:wrap;gap:.1rem .5rem;padding:.2rem 0}
-.source-list li span{color:var(--text-soft);font-size:.71rem;min-width:6rem}
-.build-back{font-size:.81rem}
-@media(max-width:580px){.build-detail-list{grid-template-columns:1fr;gap:.38rem}.quick-specs div{padding:.38rem .37rem}.build-details{padding:.43rem .68rem}.build-overview .build-pick{line-height:1.4}}
+.build-shell{max-width:945px;padding-block:1.2rem 2rem}
+.build-card{padding:0;border-radius:.84rem}
+.build-body{padding:.76rem clamp(.75rem,3vw,1.35rem) .9rem}
+.build-label{display:flex;justify-content:space-between;align-items:baseline;gap:.25rem .5rem;flex-wrap:wrap}
+.build-label strong{color:var(--ink);font-size:1.06rem}
+.build-label span{color:var(--accent-strong);font-size:.75rem}
+.build-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.32rem .78rem;margin:.5rem 0 .65rem}
+.build-facts div{background:var(--surface-1);border:1px solid var(--line);border-radius:.48rem;padding:.38rem .56rem;min-width:0}
+.build-facts dt{color:var(--text-soft);font-size:.7rem}
+.build-facts dd{color:var(--ink);font-size:.92rem;margin:.08rem 0 0}
+.build-facts dd span{display:block;color:var(--text-soft);font-size:.78rem;margin:.12rem 0 0;line-height:1.36}
+.build-body .build-note{color:var(--ink);font-size:.82rem;margin:.48rem 0 .7rem}
+.build-credits{border-top:1px solid var(--line);padding-top:.5rem}
+.build-sources{display:flex;flex-wrap:wrap;gap:.15rem .62rem;font-size:.75rem}
+.build-credits p{font-size:.7rem;margin:.32rem 0 0;color:var(--text-soft)}
+.build-card a,.build-back{text-decoration:underline;text-underline-offset:.18em}
+.build-back{display:inline-block;font-size:.8rem;margin-top:.65rem}
+@media(max-width:550px){.build-shell{padding-top:.75rem}.build-body{padding:.53rem .56rem .64rem}.build-facts{gap:.32rem}.build-facts div{padding:.32rem .39rem}.build-facts dd{font-size:.83rem}.build-facts dd span{font-size:.73rem}}
 </style>

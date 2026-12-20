@@ -5,13 +5,16 @@ interface Props {
   summary: string;
   art?: string;
   compact?: boolean;
+  embedded?: boolean;
+  portrait?: {src:string;alt:string;width:number;height:number};
   tone?: "hub" | "epic" | "chaos" | "osrs";
 }
-const {eyebrow,title,summary,art,tone="hub",compact=false}=Astro.props;
+const {eyebrow,title,summary,art,tone="hub",compact=false,embedded=false,portrait}=Astro.props;
 const base=import.meta.env.BASE_URL;
 ---
-<div class="container atlas-frame">
-  <header class:list={["atlas-hero", `atlas-${tone}`, compact && "atlas-compact"]} style={art ? `--art:url('${base}${art}')` : undefined}>
+<div class:list={[embedded?"atlas-embedded":"container atlas-frame"]}>
+  <header class:list={["atlas-hero", `atlas-${tone}`, compact && "atlas-compact", portrait && "atlas-with-portrait"]} style={art ? `--art:url('${base}${art}')` : undefined}>
+    {portrait&&<img class="atlas-portrait" src={`${base}${portrait.src}`} alt={portrait.alt} width={portrait.width} height={portrait.height} fetchpriority="high" decoding="async" />}
     <div class="atlas-copy">
       <p class="atlas-index">{eyebrow}</p>
       <h1>{title}</h1>
@@ -33,6 +36,11 @@ const base=import.meta.env.BASE_URL;
 .atlas-epic::before,.atlas-chaos::before{background-position:center,right 36%;background-size:auto,auto 150%}
 .atlas-hero::after{inset:.55rem;border:1px solid color-mix(in srgb,var(--hud) 42%,transparent);border-radius:.65rem;background:repeating-linear-gradient(90deg,#d6edff07 0 1px,transparent 1px 4rem)}
 .atlas-hero.atlas-compact::before{background-image:linear-gradient(90deg,var(--shade) 5%,color-mix(in srgb,var(--shade) 93%,transparent) 39%,color-mix(in srgb,var(--shade) 25%,transparent) 100%),var(--art,none);background-position:center,right 43%;background-size:auto,cover}
+.atlas-embedded .atlas-hero{border:0;border-radius:.75rem .75rem 0 0;box-shadow:none;min-height:11.4rem}
+.atlas-hero.atlas-with-portrait::before{background:radial-gradient(ellipse at 80% 36%,color-mix(in srgb,var(--hud) 28%,var(--shade)),transparent 57%),linear-gradient(95deg,var(--shade),color-mix(in srgb,var(--hud) 12%,var(--shade)))}
+.atlas-with-portrait .atlas-copy{position:relative;z-index:1;max-width:62%}
+.atlas-portrait{position:absolute;z-index:0;right:4%;top:1%;width:auto;height:125%;max-width:47%;object-fit:contain;object-position:right center;filter:drop-shadow(0 5px 18px #0b092b88)}
+@media(max-width:600px){.atlas-embedded .atlas-hero{min-height:9.25rem}.atlas-portrait{right:1.5%;height:96%;max-width:43%}.atlas-with-portrait .atlas-copy{max-width:63%}}
 .atlas-index{font:700 .75rem/1.3 "Space Grotesk",sans-serif;color:var(--hud);letter-spacing:.18em;text-transform:uppercase;margin:0 0 .55rem}
 .atlas-copy{max-width:43rem}
 .atlas-copy h1{font:700 clamp(2.2rem,6vw,4.65rem)/.97 "Space Grotesk",sans-serif;margin:0;letter-spacing:-.06em;color:#fff7ee;text-wrap:balance}
