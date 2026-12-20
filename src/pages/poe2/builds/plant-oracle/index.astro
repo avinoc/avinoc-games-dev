@@ -1,0 +1,190 @@
+---
+import HubLayout from "../../../../layouts/HubLayout.astro";
+import {plantGuide as guide} from "../../../../data/poe2-plant-oracle.mjs";
+const base=import.meta.env.BASE_URL;
+---
+<HubLayout title="Plant Oracle upgrade tracker | Path of Exile 2" description="An endgame Plant Oracle upgrade path with Entangle, Thrashing Vines, Divine Orb targets and a browser-saved tracker.">
+  <div class="container plant">
+    <header class="plant-hero">
+      <p class="eyebrow">POE 2 / ENDGAME UPGRADE PATH</p>
+      <h1>Plant Oracle</h1>
+      <p>Clear with Entangle. Start bosses with Thrashing Vines, then alternate both skills.</p>
+      <div class="plant-links">
+        <a href="#upgrade-tracker">Track upgrades ↓</a>
+        <a href={guide.baseGuide}>Raxx’s starting build ↗</a>
+      </div>
+      <p class="plant-meta">{guide.league} · <a href={guide.patchNotes}>Patch {guide.patch}</a> · Dec. 19 snapshot</p>
+    </header>
+
+    <section class="panel plant-tracker" id="upgrade-tracker" data-plant-tracker aria-labelledby="tracker-title">
+      <header class="tracker-head">
+        <div><p class="eyebrow">PROGRESS TRACKER</p><h2 id="tracker-title">What should I upgrade next?</h2></div>
+        <label class="plant-bank">Divines on hand <input data-plant-bank type="number" min="0" max="1000000000" step="any" inputmode="decimal" placeholder="Enter amount" /></label>
+      </header>
+      <div class="plant-next" aria-live="polite">
+        <p class="eyebrow">NEXT UPGRADE</p><strong data-plant-next>{guide.stages[0].title}</strong>
+        <p data-plant-goal>22 div target. Enter your balance to see what’s left to farm.</p>
+      </div>
+      <div class="plant-stages">
+        {guide.stages.map((stage,i)=><article class="plant-step" data-stage={stage.id}>
+          <header>
+            <div><p class="eyebrow">0{i+1} / {stage.type}</p><h3>{stage.title}</h3></div>
+            <label class="plant-check"><input data-stage-done type="checkbox" aria-label={`Mark ${stage.title} complete`} /> Done</label>
+          </header>
+          <p class="plant-cue">{stage.cue}</p>
+          <p class="plant-effect">{stage.effect}</p>
+          <div class="plant-entry">
+            <label>Target (div) <input data-stage-target type="number" min="0" max="1000000000" step="any" inputmode="decimal" value={stage.target??undefined} placeholder="Set target" /></label>
+            <label>Paid (div) <input data-stage-paid type="number" min="0" max="1000000000" step="any" inputmode="decimal" placeholder="Optional" /></label>
+            {stage.id==="entangle-21"&&<label>Craft attempts <input data-plant-attempts type="number" min="0" max="1000000000" step="1" inputmode="numeric" placeholder="Optional" /></label>}
+          </div>
+          <p class="plant-basis">{stage.basis}</p>
+          <details><summary>Upgrade details</summary><p>{stage.detail}</p></details>
+        </article>)}
+      </div>
+      <p class="plant-total" data-plant-total aria-live="polite">No purchases logged.</p>
+      <p class="plant-foot" data-save-info>Progress saves in this browser. Targets are editable benchmarks, not live prices.</p>
+      <noscript><p>The guide is readable here; tracking requires JavaScript.</p></noscript>
+    </section>
+
+    <section class="panel plant-measured" aria-labelledby="plant-measured">
+      <h2 id="plant-measured">What changed</h2>
+      <dl class="plant-stat">
+        <div><dt>Entangle DPS</dt><dd>110k → 243.8k</dd></div>
+        <div><dt>Thrashing Vines DPS</dt><dd>145k → 247.4k</dd></div>
+        <div><dt>Life + Energy Shield</dt><dd>6,882 → 7,489</dd></div>
+        <div><dt>Resists with charm off</dt><dd>Uncapped → 75% all</dd></div>
+      </dl>
+      <p class="plant-foot">Before and after on one endgame character. DPS is a profile estimate, not measured boss damage. PoB gains are comparisons for this setup.</p>
+      <details><summary>Where this path differs from the starting guide</summary>
+        <ul>
+          <li><strong>Extra Chaos staff:</strong> With Brutality II and the tested boss resistances, the cold and lightning alternatives lost damage in the PoB comparison. <a href="https://pathofexile2.com/en/community/post/683">Brutality II still allows Chaos; Pure Brutality does not.</a></li>
+          <li><strong>Keep crit chance on the shortlist:</strong> The crit setup still gained damage from spell crit chance in the recorded PoB.</li>
+          <li><strong>Gear rather than resist runes:</strong> Cap resistances on rares, then use armour sockets for Energy Shield.</li>
+          <li><strong>Bossing swap:</strong> Use Ravenous Swarm for close-range damage or swap to Convalescence when sustain matters more.</li>
+          <li><strong>Skip these on this setup:</strong> The Heart of the Well and the alternative staff both lost in the PoB comparison. Prefer the +1 skill jewel over the lower-gain damage jewel.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="panel plant-future" aria-labelledby="plant-future">
+      <h2 id="plant-future">What to test next</h2>
+      <ul>{guide.next.map(item=><li><strong>{item.name}</strong><p>{item.target}.</p><small>{item.condition}</small></li>)}</ul>
+    </section>
+    <a class="plant-back" href={`${base}poe2/`}>← Path of Exile 2</a>
+  </div>
+</HubLayout>
+<script>
+  import {plantGuide} from "../../../../data/poe2-plant-oracle.mjs";
+  import {readAmount, normalizeTracker, nextUpgrade, paidTotal} from "../../../../lib/poe2-upgrade-tracker.mjs";
+  const root = document.querySelector<HTMLElement>("[data-plant-tracker]");
+  if(root){
+    const key="avinoc:poe2:conquerors:plant-oracle:v1";
+    const bank=root.querySelector<HTMLInputElement>("[data-plant-bank]")!;
+    const runs=root.querySelector<HTMLInputElement>("[data-plant-attempts]")!;
+    const nextLabel=root.querySelector<HTMLElement>("[data-plant-next]")!;
+    const nextGoal=root.querySelector<HTMLElement>("[data-plant-goal]")!;
+    const total=root.querySelector<HTMLElement>("[data-plant-total]")!;
+    const saveInfo=root.querySelector<HTMLElement>("[data-save-info]")!;
+    const cards=Array.from(root.querySelectorAll<HTMLElement>("[data-stage]"));
+    const number=new Intl.NumberFormat(undefined,{maximumFractionDigits:3});
+    let value=null;
+    try{const saved=localStorage.getItem(key);value=saved?JSON.parse(saved):null;}catch{}
+    let state=normalizeTracker(value,plantGuide.stages);
+    const text=(value:number|null)=>value===null?"":String(value);
+    bank.value=text(state.bank);runs.value=text(state.craftAttempts);
+    for(const card of cards){
+      const id=card.dataset.stage!;
+      const entry=state.entries[id];
+      card.querySelector<HTMLInputElement>("[data-stage-done]")!.checked=entry.complete;
+      card.querySelector<HTMLInputElement>("[data-stage-target]")!.value=text(entry.target);
+      card.querySelector<HTMLInputElement>("[data-stage-paid]")!.value=text(entry.paid);
+    }
+    function render(){
+      const next=nextUpgrade(plantGuide.stages,state);
+      nextLabel.textContent=next?.stage.title??"Upgrade path complete";
+      nextGoal.textContent=!next?"See what to test next.":next.goal===null?"Set a target for this upgrade first.":
+        next.remaining===null?`${number.format(next.goal)} div target. Enter your balance to see what’s left to farm.`:
+        next.remaining===0?`${number.format(next.goal)} div target covered. Check the listing or craft cost before spending.`:
+        `${number.format(next.remaining)} div left to farm toward a ${number.format(next.goal)} div target.`;
+      for(const card of cards){
+        const entry=state.entries[card.dataset.stage!];
+        card.classList.toggle("is-complete",entry.complete);
+      }
+      const paid=paidTotal(state);
+      total.textContent=paid===null?"No purchases logged.":`${number.format(paid)} div logged as paid.`;
+    }
+    function persist(){
+      try{localStorage.setItem(key,JSON.stringify(state));}
+      catch{saveInfo.textContent="Couldn’t save in this browser. Changes will only last in this tab.";}
+    }
+    root.addEventListener("input",event=>{
+      const el=event.target;
+      if(!(el instanceof HTMLInputElement))return;
+      if(el===bank)state.bank=readAmount(el.value);
+      else if(el===runs){
+        const n=readAmount(el.value);state.craftAttempts=Number.isSafeInteger(n)?n:null;
+      }else{
+        const card=el.closest<HTMLElement>("[data-stage]");
+        if(!card)return;
+        const entry=state.entries[card.dataset.stage!];
+        if(el.hasAttribute("data-stage-done"))entry.complete=el.checked;
+        if(el.hasAttribute("data-stage-target"))entry.target=readAmount(el.value);
+        if(el.hasAttribute("data-stage-paid"))entry.paid=readAmount(el.value);
+      }
+      render();persist();
+    });
+    render();
+  }
+</script>
+<style>
+.plant{max-width:1190px;padding-block:1.35rem 3rem;display:grid;gap:1rem}
+.plant-hero{padding:clamp(1rem,4vw,2.35rem);border:1px solid #b57b54;border-radius:.9rem;color:#fdf1df;background:radial-gradient(ellipse at right top,#805f38,transparent 66%),repeating-radial-gradient(ellipse at 90% 120%,#f3d39e28 0 1px,transparent 2px 23px),#352735}
+.plant-hero h1{margin:.34rem 0;font:700 clamp(2.2rem,8vw,4.2rem)/.96 Fraunces,Georgia,serif;color:#fff5df}
+.plant-hero .eyebrow,.plant-hero a{color:#ffe0a3}
+.plant-hero p{margin:.3rem 0 .6rem}
+.plant-hero .plant-meta{margin:.42rem 0 0;font-size:.78rem}
+.plant-links{display:flex;flex-wrap:wrap;gap:.4rem}
+.plant-links a{min-height:44px;display:inline-flex;align-items:center;padding:.45rem .7rem;border:1px solid #e3ad73;border-radius:.36rem;background:#35222abf;color:#fff4db}
+.plant-links a:first-child{background:#ffdb9d;color:#361d17;font-weight:750}
+.plant .panel{padding:clamp(.9rem,3vw,1.45rem);border-radius:.85rem}
+.plant h2,.plant h3{color:var(--ink);margin:.25rem 0 .45rem;line-height:1.12}
+.plant h2{font-size:clamp(1.3rem,4vw,1.85rem)}
+.plant h3{font-size:1.05rem}
+#upgrade-tracker{scroll-margin-top:8.5rem}
+.tracker-head,.plant-step header{display:flex;justify-content:space-between;gap:.55rem;align-items:start;flex-wrap:wrap}
+.plant input[type=number]{width:100%;min-width:0;min-height:44px;background:var(--field-bg);color:var(--ink);border:1px solid var(--line);border-radius:.35rem;padding:.45rem .5rem;font:inherit}
+.plant label{font-size:.81rem;color:var(--text-soft)}
+.plant label:not(.plant-check){display:grid;gap:.22rem}
+.plant-bank{width:min(9rem,100%)}
+.plant-next{margin:.75rem 0;background:linear-gradient(110deg,#b47c5634,transparent 85%),var(--surface-2);padding:.68rem .85rem;border-left:3px solid var(--accent);border-radius:.5rem}
+.plant-next p{margin:.12rem 0 .28rem}
+.plant-next .eyebrow{display:block;margin:0 0 .22rem}
+.plant-next strong{font-size:1.11rem;color:var(--ink)}
+.plant-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.plant-step{display:flex;flex-direction:column;min-width:0;padding:.72rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--surface-1);gap:.3rem}
+.plant-step.is-complete{border-color:#789a66}
+.plant-check{display:inline-flex;align-items:center;gap:.3rem;min-height:32px;cursor:pointer}
+.plant-check input{width:1rem;height:1rem;accent-color:#88aa72}
+.plant-step p{margin:0}
+.plant-cue{font-size:.87rem}
+.plant-effect{color:var(--accent-strong);font-weight:700;font-size:.82rem}
+.plant-entry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:auto;padding-top:.25rem}
+.plant-basis,.plant-foot{color:var(--text-soft);font-size:.77rem}
+.plant .plant-foot{margin:.4rem 0}
+.plant details{font-size:.83rem;margin:.28rem 0}
+.plant details summary{cursor:pointer;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.2em}
+.plant details p{margin:.35rem 0 0}
+.plant-total{margin:.65rem 0 .25rem;font-weight:700}
+.plant-stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem;margin:.65rem 0}
+.plant-stat div{background:var(--surface-1);border:1px solid var(--line);border-radius:.45rem;padding:.48rem .55rem}
+.plant-stat dt{font-size:.76rem;color:var(--text-soft)}
+.plant-stat dd{font-weight:700;color:var(--ink);margin:.15rem 0 0}
+.plant-future ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.plant-future li{border-top:1px solid var(--line);padding:.45rem .25rem}
+.plant-future p{margin:.24rem 0;font-size:.86rem}
+.plant-future small{display:block;color:var(--text-soft)}
+.plant-back{text-decoration:underline;text-underline-offset:.17em;font-size:.84rem}
+@media(max-width:750px){.plant-stages,.plant-future ul{grid-template-columns:1fr}.plant-stat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:410px){.plant-entry{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>

@@ -6,7 +6,7 @@
 - **Epic Seven:** Archived the Season 16 Ancient Inheritance primer without changing its URL, corrected the source credit, and clarified Nil’s Molagora costs.
 - **Chaos Zero Nightmare:** Removed build score comparisons from the game hub and kept the original deck screenshots in the Archive.
 - **Escape from Tarkov:** Added a Ground Zero PvE extract checklist with five exit notes, plus direct links to 13 Tarkov.dev maps.
-- **Path of Exile 2:** Added a craft-or-buy calculator as an optional reference.
+- **Path of Exile 2:** Added the Plant Oracle endgame guide and upgrade tracker, with editable Divine Orb targets and actual spend. The craft-or-buy calculator remains a reference.
 - **Site:** Added a sitemap and crawler settings.
 
 ## Production · 2026-12-20

@@ -9,7 +9,7 @@ export const toolGroups = [
   { id:"eft", name:"Escape from Tarkov", label:"PvE field guide", art:"",
     tools:[{href:"eft/maps/",name:"Tarkov Map Links",summary:"Open any of the 13 interactive maps on Tarkov.dev."},{href:"eft/extract-finder/",name:"Ground Zero Extracts",summary:"Check exit conditions against the list shown in your raid."}] },
   { id:"poe2", name:"Path of Exile 2", label:"Crafting bench", art:"",
-    tools:[{href:"poe2/crafting-notes/",name:"Craft or Buy?",summary:"Compare your own trade price with the cost and risk of crafting."}] },
+    tools:[{href:"poe2/builds/plant-oracle/",name:"Plant Oracle Upgrade Tracker",summary:"Track your next gear purchase, currency target, and recorded spend."},{href:"poe2/crafting-notes/",name:"Craft or Buy?",summary:"Compare your own trade price with the cost and risk of crafting."}] },
   { id:"lagrange", name:"Infinite Lagrange", label:"Preserved tool",art:"assets/home/lagrange-card.jpg",
     tools:[{href:"lagrange/fleet-builder/",name:"Fleet Builder",summary:"Compose fleets, budget command points, and save drafts."}] },
   { id:"savior", name:"Star Savior", label:"Preserved guides",art:"assets/home/starsavior-card.jpg",
