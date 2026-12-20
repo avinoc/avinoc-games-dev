@@ -8,7 +8,7 @@ const build=(meta:{slug:string;name:string;official:string;className:string;patc
   reviewed:"2026-12-20",cardLabel:"Build to try",...data,
   portrait:{src:`assets/builds/${meta.slug}.webp`,alt:`${meta.name} from Epic Seven`,width:meta.size[0],height:meta.size[1],
     credit:"Smilegate / Super Creative, via Epic7Tools",source:tools(meta.slug),officialReference:meta.official},
-  sources:[{label:"Official kit",url:meta.official},...data.sources],
+  sources:[{label:"Official kit",url:meta.official},...data.sources,{label:"Smilegate RTA Hero Analysis",url:"https://epic7.onstove.com/en/gg/herorecord"}],
 });
 const psyche="psyche", cecilia="bunny-girl-maid-cecilia", yufine="bunny-girl-mafia-yufine", moro="bunny-girl-great-detective-moro";
 
@@ -58,6 +58,7 @@ export const recentEpicBuilds = [
        source:[{label:"azallea · match at 10:46",url:you("JUdFNLCEJG8",646)}]},
     ],
     samples:[
+      {name:"White Heart, Blanc",mode:"Paladia Guild War",detail:"2 Pursuit / 2 Health / 2 Immunity. 30,069 HP · 1,719 DEF · 190 Speed · 31% ER.",label:"Post-match build at 12:20",url:you("9zpWXDHMbis",740)},
       {name:"Grass Angel",mode:"Speed variant",detail:"4 Speed / 2 Pursuit. 27,676 HP · 1,550 DEF · 232 Speed · 37% ER. Covert Service +15.",label:"Gear at 9:22",url:you("rhhIvo_Zw2E",562)},
       {name:"azallea",mode:"Arena offense",detail:"A bulk-first alternative to the Speed setup.",label:"Gear at 5:41",url:you("JUdFNLCEJG8",341)},
       {name:"Gear usage",mode:"RTA sample",detail:"Pursuit pairs with both Speed and two defensive sets.",label:"RTA gear data",url:rta(cecilia)},
@@ -85,6 +86,7 @@ export const recentEpicBuilds = [
        source:[{label:"Grass Angel · Arena replay",url:you("-4HUcVm5mVU")}]},
     ],
     samples:[
+      {name:"White Heart, Blanc",mode:"Paladia Guild War",detail:"4 Speed / 2 Immunity. 29,092 HP · 1,725 DEF · 202 Speed · 126% ER.",label:"Post-match build at 12:20",url:you("9zpWXDHMbis",740)},
       {name:"azallea",mode:"RTA build",detail:"4 Speed / 2 Immunity. 28,908 HP · 1,347 DEF · 184 Speed · 191% ER (SSS imprint). Artifact +18.",label:"Gear at 26:43",url:you("9q5_Fd0IHus",1603)},
       {name:"azallea",mode:"Build examples",detail:"Speed/Immunity to cycle faster, Counter/Immunity for return hits.",label:"Counter example at 17:16",url:you("O4CAij1kfAE",1036)},
       {name:"Gear usage",mode:"RTA sample",detail:"Both Speed and Counter appear with Immunity and A Boss’s Dignity.",label:"RTA gear data",url:rta(yufine)},
