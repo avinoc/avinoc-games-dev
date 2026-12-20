@@ -14,15 +14,15 @@ const psyche="psyche", cecilia="bunny-girl-maid-cecilia", yufine="bunny-girl-maf
 
 export const recentEpicBuilds = [
   build({slug:psyche,name:"Psyche",className:"Aether Knight",patch:"8.8",size:[800,957],official:"https://newsroom.smilegate.com/eng/1796975802"},{
-    context:"Turn-two front line · DEF scaling",confidence:"Guild War & RTA",note:"Survive until transformation.",
+    context:"Turn-two front line · DEF scaling",confidence:"Guild War & RTA",note:"Bulk first; ER helps before transformation.",
     rows:[
       {label:"Final Molagora",value:"S1 +8 / S2 — / S3 +7 · 33 Mola",detail:"S3 +7 makes its debuff chance 100%. S2 is unenhanceable."},
-      {label:"Gear sets",value:"2 Defense + 2 Health + 2 Immunity",detail:"HP% neck/ring · DEF% boots. Swap a main stat to meet your weaker target."},
-      {label:"Target stats",value:"2,100 DEF · 20k HP",detail:"Skip crit; Transcendent maxes it."},
+      {label:"Gear sets",value:"2 Defense + 2 Health + 2 Immunity",detail:"HP% neck/ring · DEF% boots. Try an ER ring or 2 Resist if bulk holds."},
+      {label:"Turn-two targets",value:"2,100+ DEF · ~20k HP · 100–150% ER",detail:"~105–120 Speed for slow bulk. Skip Crit, ATK and Effectiveness."},
       {label:"Artifact",value:"Elbris Ritual Sword",detail:"+15: 15% counter chance when an ally is attacked. +30: 20%."},
     ],
     playTips:["Don’t rely on allied turn-meter pushes before she transforms; her passive suppresses them.",
-      "Stay alive until Mana fills. S3 heals, strips buffs and transforms her; transformed S2 hits AoE and heals."],
+      "ER helps against control before Mana fills, but not effects that ignore ER. S3 ignores enemy ER; Transcendent maxes Crit."],
     notice:{label:"Psyche’s Revelation",detail:"Six-star awakening rewards 35 MolaGora. Ends Jan 7, 02:59 UTC.",url:"https://page.onstove.com/epicseven/global/view/14670033",end:"2027-01-07T02:59:00Z"},
     uses:[
       {mode:"Guild War defense · recorded",names:["Aube + Frieren + Psyche"],reason:"Vikchun’s opposing defense. Nil / Lisette / Estelle beat it in this round.",
@@ -32,8 +32,8 @@ export const recentEpicBuilds = [
     ],
     samples:[
       {name:"azallea",mode:"RTA",detail:"2 Defense / 2 Health / 2 Immunity. 31,100 HP · 2,428 DEF · 107 Speed · 172% ER (SSS imprint). Noble Oath +30.",label:"Build at 1:26",url:you("AJlG-hnkRXU",86)},
-      {name:"Grass Angel",mode:"Faster variant",detail:"Speed with A Precious Connection instead of Elbris.",label:"Speed showcase",url:you("7CBXKlzaZFQ")},
-      {name:"Gear usage",mode:"RTA sample",detail:"Defense/Health/Immunity and Counter/Immunity both appear with Elbris.",label:"RTA gear data",url:rta(psyche)},
+      {name:"Grass Angel",mode:"Faster variant",detail:"Speed with A Precious Connection instead of Elbris.",label:"Gear at 12:10",url:you("7CBXKlzaZFQ",730)},
+      {name:"Gear usage",mode:"RTA sample",detail:"Dec. 20: 30% of sampled builds land at 90–158% ER. Resist sets appear, but azallea gets high ER without one.",label:"RTA stat and gear data",url:rta(psyche)},
     ],
     sources:[{label:"Skill costs",url:tools(psyche)},{label:"Elbris upgrade rates",url:"https://epic7db.com/artifacts/elbris-ritual-sword"},{label:"RTA gear",url:rta(psyche)}],
   }),
