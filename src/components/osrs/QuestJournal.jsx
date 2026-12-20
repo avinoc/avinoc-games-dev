@@ -23,7 +23,7 @@ export default function QuestJournal({snapshot,quests,staged,onPlan}){
       {matches.slice(0,limit).map(q=>{
        const planQuest=planning.get(questKey(q.name));
        return <li key={q.id} data-status={q.state==="FINISHED"?"done":"skip"}>
-         <span><strong>{planQuest?.name??q.name}</strong><small>{labels[q.state]}{planQuest?" · In planner catalog":""}</small></span>
+         <span><a href={planQuest?.source??("https://oldschool.runescape.wiki/w/Special:Search?"+new URLSearchParams({search:q.name,go:"Go"}))} aria-label={`Requirements and items for ${planQuest?.name??q.name}`} target="_blank" rel="noreferrer"><strong>{planQuest?.name??q.name}</strong> ↗</a><small>{labels[q.state]}{planQuest?" · In planner catalog":""}</small></span>
          {planQuest&&q.state!=="FINISHED"&&<button type="button" disabled={staged.has(planQuest.id)} onClick={()=>onPlan(planQuest.id)}>{staged.has(planQuest.id)?"In plan":"Add to plan"}</button>}
        </li>;
       })}

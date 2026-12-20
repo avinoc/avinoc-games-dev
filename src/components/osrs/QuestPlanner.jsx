@@ -4,12 +4,13 @@ import { MAX_QUEST_FILE, characterKey, importedQuestIds, readQuestExport } from 
 import { pairQuestExport, readLocalFile } from "../../lib/osrs-character-export.mjs";
 import ExportPaths from "./ExportPaths.jsx";
 import QuestJournal from "./QuestJournal.jsx";
+import FossilIslandPrep from "./FossilIslandPrep.jsx";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
 import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
 
 const key = "avinoc-osrs-plan-v1";
-const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null, lastCharacter: "" };
+const initial = { selected: [], completed: [], entries: {}, preferred: "auto", lampPreferenceVersion: 2, rate: "", mode: "xp", custom: [], account: "main", accountOverride: false, strategy: "first", packed: {}, imported: null, questImport: null, lastCharacter: "", museumKudos: "" };
 const fmt = new Intl.NumberFormat("en-US");
 const comma = n => fmt.format(n);
 const example = { ...initial, selected:["client","tower","bone"], completed:["druid"], entries:{ Construction:"100", Agility:"1154", Herblore:"1154", Thieving:"4000", Mining:"2500", Crafting:"0" } };
@@ -229,14 +230,16 @@ export default function QuestPlanner() {
       <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
       <div className="qp-route-actions">
         <button type="button" onClick={()=>loadRoute(["knight","giants","crest"])}>Chaos gauntlets <small>Knight’s Sword → Foundry → Family Crest</small></button>
-        <button type="button" onClick={()=>loadRoute(["bone"])}>Fossil Island <small>Dig Site → Bone Voyage</small></button>
+        {!completed.includes("bone")&&<a className="qp-route-link" href="#qp-fossil" onClick={()=>{const route=document.getElementById("qp-fossil");if(route instanceof HTMLDetailsElement) route.open=true;}}>Fossil Island <small>Pickup route, prerequisites &amp; kudos</small></a>}
       </div>
+      <FossilIslandPrep completed={completed} packed={model.packed} onPack={pack} onLoad={()=>loadRoute(["bone"])} kudos={model.museumKudos} onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))change("museumKudos",v);}} />
     </section>}
     <div className="qp-columns">
       <section className="qp-panel" aria-labelledby="qp-quests">
         <p className="qp-kicker">02 / QUEST QUEUE</p><h2 id="qp-quests">Pick your quests</h2>
         {activeQuestImport&&<QuestJournal key={activeQuestImport.name+"-"+activeQuestImport.recorded+"-"+Boolean(activeQuestImport.rows)} snapshot={activeQuestImport} quests={quests} staged={queued} onPlan={id=>choose(id,"plan")} />}
         {activeQuestImport&&<h3 className="qp-catalog-heading">Planning catalog</h3>}
+        {model.account==="main"&&<p className="qp-muted">Use RuneLite Quest Helper for the walkthrough. Imported quests have a Wiki link for requirements and items.</p>}
         <label className="qp-field">Find a catalog quest<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="e.g. Tower of Life" /></label>
         <div className="qp-queue-tools"><span>{completed.length} complete in catalog · {result.ordered.length} in plan</span><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
         <ul className="qp-list">

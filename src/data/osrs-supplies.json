@@ -279,10 +279,28 @@
       "Bring your own or buy it from a general store."
     ],
     [
-      "Vial, charcoal and dig tools",
+      "Empty vial",
+      1,
+      "pack",
+      "Buy one from Jatix in Taverley; keep it empty for the liquid barrel."
+    ],
+    [
+      "Opal or uncut opal",
+      1,
+      "pack",
+      "Bring either from your bank or pan for an uncut opal on site."
+    ],
+    [
+      "Charcoal",
+      1,
+      "quest",
+      "Bring one from your bank or search the tray near the liquid barrel during the quest."
+    ],
+    [
+      "Specimen brush, jar, panning tray and trowel",
       "as needed",
       "quest",
-      "The quest guide shows which tools to collect on site and when to take them. Bring a vial if you already have one."
+      "Obtain these while doing the quest."
     ]
   ]
 }
