@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { league, lenses, rankBuilds, snapshots, tiers } from "../src/data/poe2-league-board.mjs";
+import { combatTypes, league, lenses, stageChoices, snapshots } from "../src/data/poe2-league-board.mjs";
 
 test("league snapshots are dated, reverse ordered and link to their patch", () => {
   assert.equal(new Set(snapshots.map(s => s.id)).size, snapshots.length);
@@ -12,14 +12,13 @@ test("league snapshots are dated, reverse ordered and link to their patch", () =
     assert.match(s.patch, /^\d+\.\d+\.\d+/);
     assert.equal(new URL(s.patchSource).hostname, "pathofexile2.com");
     assert.equal(new Set(s.builds.map(b => b.id)).size, s.builds.length);
-    assert.ok(s.builds.length >= 3);
     for (const b of s.builds) {
-      assert.ok(b.evidence && b.cost && b.caveat && b.fit && b.sources.length > 0);
+      assert.ok(b.evidence && b.role && b.sources.length > 0);
       assert.ok(Date.parse(b.reviewed) <= Date.parse(s.id));
       assert.ok(b.sources.every(source => new URL(source.url).protocol === "https:"));
-      assert.ok(Object.values(b.lenses).every(t => t in tiers));
       if (b.market) {
         assert.ok(b.market.amount > 0 && b.market.basis);
+        assert.ok(b.market.stages.every(stage=>stageChoices(s,stage).some(p=>p.build.id===b.id)));
         assert.equal(b.market.checked, s.id);
         assert.equal(new URL(b.market.url).hostname,"poe.ninja");
       }
@@ -27,15 +26,17 @@ test("league snapshots are dated, reverse ordered and link to their patch", () =
   }
 });
 
-test("each view has a valid editorial pick and sorts recommended ahead of watchlist", () => {
-  for (const s of snapshots) for (const {id} of lenses) {
-    const cards = rankBuilds(s, id);
-    assert.ok(cards.some(c => c.id === s.picks[id].build));
-    if (id !== "all") assert.equal(cards.find(c => c.id === s.picks[id].build).lenses[id], "pick");
-    if (id !== "all") assert.deepEqual(cards.map(c => tiers[c.lenses[id]].order), cards.map(c => tiers[c.lenses[id]].order).sort((a,b) => a-b));
+test("each stage has exactly one sourced melee, ranged, magic and summoning pick", () => {
+  for (const snapshot of snapshots) {
+    for (const {id} of lenses.filter(({id})=>id!=="all")) {
+      const picks=stageChoices(snapshot,id);
+      assert.deepEqual(Object.keys(snapshot.stagePicks[id]).sort(),combatTypes.map(x=>x.id).sort());
+      assert.deepEqual(picks.map(x=>x.type.id),["melee","ranged","magic","summoning"]);
+      assert.equal(new Set(picks.map(x=>x.build.id)).size,4);
+      assert.ok(picks.every(p=>p.step && p.caution && p.build.sources.length));
+    }
   }
-  assert.equal(rankBuilds(snapshots[0]).length, 6);
-  assert.equal(rankBuilds(snapshots[0], "invalid").length, 6);
+  assert.deepEqual(stageChoices(snapshots[0],"invalid"),[]);
 });
 
 test("PoE hub links to the board, while the next-item beta stays on dev", () => {

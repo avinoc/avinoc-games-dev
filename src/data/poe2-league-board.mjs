@@ -13,11 +13,12 @@ export const lenses = [
   { id: "endgame", label: "Endgame" },
 ];
 
-export const tiers = {
-  pick: { label: "Recommended", order: 0 },
-  conditional: { label: "Conditional", order: 1 },
-  watch: { label: "Watchlist", order: 2 },
-};
+export const combatTypes = [
+  { id: "melee", label: "Melee", icon: "blade" },
+  { id: "ranged", label: "Ranged", icon: "ice" },
+  { id: "magic", label: "Magic", icon: "plants" },
+  { id: "summoning", label: "Summoning", icon: "summon" },
+];
 
 // Keep this record intact when adding the next checkpoint. A source's date is not a playtest date.
 export const snapshots = [{
@@ -25,23 +26,34 @@ export const snapshots = [{
   label: "Week 2 · Dec 20",
   patch: "1.0.0c",
   patchSource: "https://pathofexile2.com/br/community/post/12865",
-  change: "First snapshot. Screamcatcher is a cheap alternative to a rare spell weapon. Save the Cluster Trap swap for after the third Ascendancy.",
-  picks: {
-    all: { build: "plant-oracle", text: "Starting from scratch? Plant Oracle is my first pick. Pick ED/Contagion instead if you like spreading damage through packs." },
-    starter: { build: "plant-oracle", text: "Plant Oracle gets my pick for a late start: clear from range, use a rare spell weapon, and keep the same build into maps." },
-    reroll: { build: "whirling-monk", text: "Try Whirling Assault for a melee reroll. Use Killing Palm for charges before paying for the deluxe setup." },
-    endgame: { build: "plant-oracle", text: "Plant Oracle is the most documented endgame path here. Cluster Trap is the alternative if you already have the third Ascendancy." },
+  change: "Arsonists are the campaign summoner pick. Move to a Spirit-supported spectre setup for maps, then consider Wasps for a higher-investment version.",
+  stagePicks: {
+    starter: {
+      melee: { build: "charged-slash", step: "Start with Bloodied Blade into Charged Slash.", caution: "Upgrade your weapon as you go; don’t wait for Cyclone." },
+      ranged: { build: "ice-shot", step: "Level into Ice Shot and Snipe for freeze-and-burst.", caution: "On bosses, freeze first and time Snipe." },
+      magic: { build: "plant-oracle", step: "Start with a rare spell weapon; add Vines for tougher targets.", caution: "The full plant rotation comes together in Act 3." },
+      summoning: { build: "arsonists", step: "Start with Skeleton Snipers, then transition into Arsonists in Act 1.", caution: "Expect a slower opening until you have minion levels and Spirit." },
+    },
+    reroll: {
+      melee: { build: "whirling-monk", step: "Use Killing Palm on Hollow Focus bells for charges.", caution: "Ailith’s Chimes is optional; bossing still takes setup." },
+      ranged: { build: "gas-arrow", step: "Buy the build-enabling bow before respeccing.", caution: "The Flame of Hope is required at level 50. Its quote isn’t the whole build cost." },
+      magic: { build: "ed-lich", step: "Pick the early mapping variant to spread damage through packs.", caution: "Skip the low-life setup until you’ve priced its gear." },
+      summoning: { build: "powered-zealot", step: "Switch to Powered Zealot spectres once the Spirit budget supports it.", caution: "Check reservation before you respec. Don’t price it like the high-Spirit Wasp setup." },
+    },
+    endgame: {
+      melee: { build: "whirling-monk", step: "Keep Whirling Assault for maps; pair Hollow Form with Tempest Bell on hard fights.", caution: "Balance your elemental damage before committing to Trinity." },
+      ranged: { build: "ice-shot", step: "Follow the endgame bow and defenses setup for ranged mapping.", caution: "A better bow doesn’t remove the freeze-and-Snipe timing on bosses." },
+      magic: { build: "plant-oracle", step: "Scale spell levels, then compare staff and gem upgrades in PoB.", caution: "Budget the damage upgrades separately from your Energy Shield and resists." },
+      summoning: { build: "wasp-spectres", step: "Follow Ghazzy’s high-budget spectre setup for a dedicated army.", caution: "Check the Spirit reservation and exact spectre before buying gear." },
+    },
   },
   builds: [
     {
-      id: "plant-oracle", name: "Plant Oracle", className: "Druid · Oracle", icon: "plants",
-      lenses: { starter: "pick", reroll: "pick", endgame: "pick" },
-      role: "Ranged clear + bosses", cost: "Rare spell weapon to start",
-      fit: "Entangle clears packs; add Thrashing Vines for tougher targets.",
-      caveat: "Endgame gem levels and staff upgrades are separate investments.",
+      id: "plant-oracle", name: "Plant Oracle", className: "Druid · Oracle",
+      role: "Ranged clear + bosses",
       evidence: "Campaign guide + creator-reported T15 boss clear",
       reviewed: "2026-12-19",
-      market: { item: "Screamcatcher", amount: 2, currency: "ex", basis: "Optional campaign weapon",
+      market: { item: "Screamcatcher", amount: 2, currency: "ex", basis: "Optional campaign weapon", stages: ["starter"],
         checked: "2026-12-20", url: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-weapons/screamcatcher-roaring-staff" },
       sources: [
         { label: "Raxx’s leveling guide", url: "https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide" },
@@ -50,33 +62,24 @@ export const snapshots = [{
       local: { label: "Upgrade tracker", url: "poe2/builds/plant-oracle/#upgrade-tracker" },
     },
     {
-      id: "ed-lich", name: "ED / Contagion Lich", className: "Witch · Lich", icon: "rot",
-      lenses: { starter: "pick", reroll: "pick", endgame: "conditional" },
-      role: "Damage-over-time clear", cost: "Start with the leveling setup",
-      fit: "Spread damage through packs instead of targeting every enemy.",
-      caveat: "Use the early mapping setup first. Low-life gear is a separate endgame path.",
+      id: "ed-lich", name: "ED / Contagion Lich", className: "Witch · Lich",
+      role: "Damage-over-time clear",
       evidence: "Leveling and T1–T15 setups from the guide author",
       reviewed: "2026-12-19",
       sources: [{ label: "DEADRABB1T’s guide", url: "https://mobalytics.gg/poe-2/builds/chaos-dot-lich-starter-deadrabbit" }],
     },
     {
-      id: "whirling-monk", name: "Whirling Assault Monk", className: "Monk · Martial Artist", icon: "wind",
-      lenses: { starter: "conditional", reroll: "pick", endgame: "conditional" },
-      role: "Melee mapping", cost: "Deluxe charge setup optional",
-      fit: "Spin through maps. Killing Palm on Hollow Focus bells is the cheaper charge route.",
-      caveat: "Bossing adds setup. Don’t buy Ailith’s Chimes just to start.",
+      id: "whirling-monk", name: "Whirling Assault Monk", className: "Monk · Martial Artist",
+      role: "Melee mapping",
       evidence: "Separate early-map and endgame setups in the guide",
       reviewed: "2026-12-18",
-      market: { item: "Ailith’s Chimes", amount: 6, currency: "ex", basis: "Optional charge gem",
+      market: { item: "Ailith’s Chimes", amount: 6, currency: "ex", basis: "Optional charge gem", stages: ["reroll", "endgame"],
         checked: "2026-12-20", url: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/ailiths-chimes" },
       sources: [{ label: "PaintMaster’s guide", url: "https://mobalytics.gg/poe-2/builds/martial-artist-monk-build-league-starter-to-endgame" }],
     },
     {
-      id: "ice-shot", name: "Ice Shot Deadeye", className: "Ranger · Deadeye", icon: "ice",
-      lenses: { starter: "conditional", reroll: "conditional", endgame: "pick" },
-      role: "Ranged clear", cost: "Price the bow before rerolling",
-      fit: "Freeze packs from range. Ice Shot has a separate leveling route.",
-      caveat: "Boss damage depends on freezing the target and timing Snipe.",
+      id: "ice-shot", name: "Ice Shot Deadeye", className: "Ranger · Deadeye",
+      role: "Ranged clear",
       evidence: "Post-launch leveling and endgame guides",
       reviewed: "2026-12-20",
       sources: [
@@ -85,21 +88,8 @@ export const snapshots = [{
       ],
     },
     {
-      id: "cluster-trap", name: "Cluster Trap Infiltrator", className: "Shadow · Infiltrator", icon: "trap",
-      lenses: { starter: "watch", reroll: "conditional", endgame: "pick" },
-      role: "Trap progression", cost: "Six Ascendancy points for the swap",
-      fit: "A clear upgrade path if you already leveled a trap Shadow.",
-      caveat: "Stay on Freezing and Concussive Trap until Maligaro’s Workshop.",
-      evidence: "Creator’s level 65, 75 and 90 variants",
-      reviewed: "2026-12-18",
-      sources: [{ label: "Fubgun’s trap progression", url: "https://mobalytics.gg/poe-2/builds/fubgun-shadow-endgame-build-guide" }],
-    },
-    {
-      id: "charged-slash", name: "Charged Slash Duelist", className: "Duelist · Master at Arms", icon: "blade",
-      lenses: { starter: "conditional", reroll: "watch", endgame: "watch" },
-      role: "Melee campaign", cost: "Weapon damage matters",
-      fit: "Use Bloodied Blade into Charged Slash for stance-based melee.",
-      caveat: "Treat Cyclone as a later option, not a reason to pay for a reroll.",
+      id: "charged-slash", name: "Charged Slash Duelist", className: "Duelist · Master at Arms",
+      role: "Melee campaign",
       evidence: "Two creator guides; less evidence for endgame",
       reviewed: "2026-12-19",
       sources: [
@@ -107,10 +97,47 @@ export const snapshots = [{
         { label: "Rob’s Cyclone follow-up", url: "https://mobalytics.gg/poe-2/builds/robs-bleed-spin-2-win-cyclone-duelist" },
       ],
     },
+    {
+      id: "gas-arrow", name: "Gas Arrow Infiltrator", className: "Shadow · Infiltrator",
+      role: "Bow clear", evidence: "Creator’s level-50 transition and progression variants",
+      reviewed: "2026-12-20",
+      market: { item: "The Flame of Hope", amount: 54, currency: "ex", basis: "Required bow · uncorrupted estimate", stages: ["reroll"], checked: "2026-12-20",
+        url: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-weapons/the-flame-of-hope-tribal-bow" },
+      sources: [{ label: "Fubgun’s Gas Arrow guide", url: "https://mobalytics.gg/poe-2/builds/gas-arrow-shadow" }],
+    },
+    {
+      id: "arsonists", name: "Arsonist Infernalist", className: "Witch · Infernalist",
+      role: "Campaign minion army", evidence: "Act 1–6 creator leveling guide",
+      reviewed: "2026-12-16",
+      sources: [{ label: "AaronActionRPG’s guide", url: "https://mobalytics.gg/poe-2/builds/aaron-action-rpg-minion-infernalist-levelling" }],
+    },
+    {
+      id: "powered-zealot", name: "Powered Zealot Infernalist", className: "Witch · Infernalist",
+      role: "Spectre minion army", evidence: "Creator’s early-to-mid endgame progression and build demonstration",
+      reviewed: "2026-12-13",
+      sources: [
+        { label: "Mattjestic’s progression", url: "https://mobalytics.gg/poe-2/builds/god-slayer-minions-mattjestic" },
+        { label: "Spectre build demonstration", url: "https://www.youtube.com/watch?v=uwVend6Z3h0" },
+      ],
+    },
+    {
+      id: "wasp-spectres", name: "Wasp Spectre Infernalist", className: "Witch · Infernalist",
+      role: "High-budget minion army", evidence: "Creator’s gameplay and Dec 19 high-budget follow-up",
+      reviewed: "2026-12-19",
+      sources: [
+        { label: "Ghazzy’s Spectre guide", url: "https://www.youtube.com/watch?v=E_SfMRhlzvE" },
+        { label: "Ghazzy’s high-budget update", url: "https://www.youtube.com/watch?v=CMQKc594a20" },
+      ],
+    },
   ],
 }];
 
-export function rankBuilds(snapshot, lens = "all") {
-  if (lens === "all" || !lenses.some(option => option.id === lens)) return snapshot.builds.slice();
-  return snapshot.builds.filter(build => build.lenses[lens]).sort((a,b) => tiers[a.lenses[lens]].order - tiers[b.lenses[lens]].order);
+export function stageChoices(snapshot, stage) {
+  const picks = snapshot.stagePicks[stage];
+  if (!picks) return [];
+  return combatTypes.flatMap(type => {
+    const choice = picks[type.id];
+    const build = choice && snapshot.builds.find(entry => entry.id === choice.build);
+    return build ? [{ type, build, step: choice.step, caution: choice.caution }] : [];
+  });
 }
