@@ -2,9 +2,9 @@
 import { nilCreatorBuilds as builds } from "../../data/nil-creator-builds";
 const numbers=new Intl.NumberFormat("en-US");
 const groups=[
-  {className:"wide-compare",label:"All four creator builds",columns:builds},
+  {className:"wide-compare",label:"All five creator builds",columns:builds},
   {className:"compact-compare",label:"Guild War defense and Arena offense",columns:builds.slice(0,2)},
-  {className:"compact-compare",label:"RTA showcase and RTA recommendation",columns:builds.slice(2)},
+  {className:"compact-compare",label:"RTA creator builds",columns:builds.slice(2)},
 ];
 const stats=[
   {id:"atk", label:"Attack"}, {id:"def", label:"Defense"}, {id:"hp", label:"Health"},
@@ -14,10 +14,10 @@ const stats=[
 ---
 <section class="creator-compare" id="compare-builds" aria-labelledby="nil-compare-heading">
   <h2 id="nil-compare-heading">Compare creator builds</h2>
-  <p><strong>Shared:</strong> the three non-defense builds have 24–29k HP and 0–7% sheet Effectiveness. <strong>Choose:</strong> Counter for return hits, Speed for earlier turns, or Vikchun’s Hit sets to threaten high-Resistance attackers.</p>
+  <p><strong>Shared:</strong> 24–33k HP and 0–14% sheet Effectiveness outside Guild War defense. <strong>RTA split:</strong> Tristen goes slow at 111 Speed, light runs Counter at 180, and Valky recommends Speed at 204.</p>
   {groups.map(({className,label,columns})=><table class={className} aria-label={label}>
     <thead><tr><th scope="col">Gear &amp; stats</th>{columns.map(build=><th scope="col">
-      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url} aria-label={build.linkLabel}>{build.mode==="RTA"?"Replay":build.mode==="RTA recommendation"?"Guide":build.linkLabel.replace("Gear at ","")}</a>
+      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url} aria-label={build.linkLabel}>{build.mode==="RTA"?"Replay":build.mode==="RTA recommendation"?"Guide":build.mode==="RTA review"?"38:59":build.linkLabel.replace("Gear at ","")}</a>
     </th>)}</tr></thead>
     <tbody>
       <tr><th scope="row">Sets</th>{columns.map(build=><td>{build.sets}</td>)}</tr>

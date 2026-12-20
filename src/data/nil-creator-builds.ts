@@ -23,4 +23,10 @@ export const nilCreatorBuilds = [
     sets:"4 Speed pieces + 2 Immunity pieces",
     stats:{atk:1209,def:2399,hp:24003,speed:204,eff:7,res:77,crit:20},
   },
+  {
+    creator:"Tristen Wulf", mode:"RTA review", linkLabel:"Tristen Wulf’s review at 38:59",
+    url:"https://www.youtube.com/watch?v=R6BTjG4Pa8M&t=2339s",
+    sets:"2 Health pieces + 4 flex pieces",
+    stats:{atk:1264,def:1656,hp:32802,speed:111,eff:14,res:33,crit:37},
+  },
 ] as const;

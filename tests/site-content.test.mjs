@@ -98,8 +98,8 @@ test("Nil gives final skill levels, Mola cost, gear pieces and Guild War targets
 });
 
 test("Nil compares exact creator screens without treating Arena offense as Guild War",()=>{
-  const [defense,arena,rta,speed]=nilCreatorBuilds;
-  assert.deepEqual(nilCreatorBuilds.map(b=>b.mode),["Guild War defense","Arena offense","RTA","RTA recommendation"]);
+  const [defense,arena,rta,speed,slow]=nilCreatorBuilds;
+  assert.deepEqual(nilCreatorBuilds.map(b=>b.mode),["Guild War defense","Arena offense","RTA","RTA recommendation","RTA review"]);
   assert.deepEqual(defense.stats,{atk:2177,def:1812,hp:12862,speed:126,eff:313,res:0,crit:15});
   assert.deepEqual(arena.stats,{atk:1241,def:1847,hp:28314,speed:152,eff:0,res:82,crit:15});
   assert.deepEqual(rta.stats,{atk:1231,def:1961,hp:28851,speed:180,eff:0,res:15,crit:23});
@@ -109,6 +109,9 @@ test("Nil compares exact creator screens without treating Arena offense as Guild
   assert.deepEqual(speed.stats,{atk:1209,def:2399,hp:24003,speed:204,eff:7,res:77,crit:20});
   assert.equal(speed.sets,"4 Speed pieces + 2 Immunity pieces");
   assert.equal(speed.url,"https://www.youtube.com/watch?v=FLIeDrZBAX4");
+  assert.deepEqual(slow.stats,{atk:1264,def:1656,hp:32802,speed:111,eff:14,res:33,crit:37});
+  assert.equal(slow.sets,"2 Health pieces + 4 flex pieces");
+  assert.equal(slow.url,"https://www.youtube.com/watch?v=R6BTjG4Pa8M&t=2339s");
   assert.equal(arena.url,"https://www.youtube.com/watch?v=lAQas4fUiGg&t=695s");
   assert.equal(defense.url,"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s");
 });
