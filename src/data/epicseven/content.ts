@@ -30,7 +30,7 @@ const guideEntries: GuideMeta[] = [
       { id: "element-strategy", title: "Element strategy" },
       { id: "unit-priorities", title: "Unit priorities" },
       { id: "solo-column-units", title: "Solo column units" },
-      { id: "team-comps", title: "Team comps for bosses" },
+      { id: "team-comps-for-bosses", title: "Team comps for bosses" },
       { id: "guild-coordination", title: "Guild coordination" }
     ]
   },
