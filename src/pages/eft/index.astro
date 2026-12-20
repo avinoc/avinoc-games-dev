@@ -1,10 +1,3 @@
 ---
-import HubLayout from "../../layouts/HubLayout.astro";
-import GameLanding from "../../components/shared/GameLanding.astro";
-const items=[
-  {href:"eft/extract-finder/",label:"PVE PMC PILOT",title:"Ground Zero extracts",summary:"Notes on the exits listed in your raid.",action:"Open checklist"},
-];
+return Astro.redirect(`${import.meta.env.BASE_URL}#game-sections`, 301);
 ---
-<HubLayout noindex title="Escape from Tarkov | Project Avinoc" description="Ground Zero PvE extract checklist.">
-  <GameLanding eyebrow="TARKOV / GROUND ZERO" title="Escape from Tarkov" summary="Ground Zero extract checklist." items={items} accent="#a2ad5e" wash="#96a65b33" />
-</HubLayout>

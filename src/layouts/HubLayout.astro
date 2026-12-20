@@ -7,13 +7,12 @@ interface Props {
   title?: string;
   description?: string;
   game?: string;
-  noindex?: boolean;
 }
 
-const { title = "Project Avinoc", description, game, noindex } = Astro.props;
+const { title = "Project Avinoc", description, game } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} game={game} noindex={noindex}>
+<BaseLayout title={title} description={description} game={game}>
   <SiteHeader slot="header" currentPath={Astro.url.pathname} />
   <slot />
   <SiteFooter slot="footer" />
