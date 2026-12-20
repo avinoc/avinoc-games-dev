@@ -45,3 +45,17 @@ test("PoE hub links to the board, while the next-item beta stays on dev", () => 
   assert.doesNotMatch(read("../src/pages/poe2/index.astro"), /#next-item/);
   assert.match(read("../src/pages/poe2/builds/plant-oracle/index.astro"), /GITHUB_REF_NAME === "dev"/);
 });
+
+test("endgame qualifies only when both current-setup checks are documented", () => {
+  const snapshot = snapshots[0], picks = stageChoices(snapshot, "endgame");
+  assert.deepEqual(picks.filter(p=>p.both).map(p=>p.type.id), ["melee","magic"]);
+  for (const pick of picks) {
+    assert.ok(pick.proof?.juice || pick.proof?.pinnacle);
+    for (const proof of Object.values(pick.proof)) {
+      assert.ok(proof.text && new URL(proof.url).protocol === "https:");
+    }
+  }
+  assert.equal(picks.find(p=>p.type.id==="ranged").proof.juice.older, true);
+  assert.equal(picks.find(p=>p.type.id==="summoning").both, false);
+  assert.equal(stageChoices(snapshot,"reroll").find(x=>x.type.id==="magic").build.id,"plant-oracle");
+});

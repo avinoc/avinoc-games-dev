@@ -26,25 +26,39 @@ export const snapshots = [{
   label: "Week 2 · Dec 20",
   patch: "1.0.0c",
   patchSource: "https://pathofexile2.com/br/community/post/12865",
-  change: "Arsonists are the campaign summoner pick. Move to a Spirit-supported spectre setup for maps, then consider Wasps for a higher-investment version.",
+  change: "Plant Oracle moves to budget reroll. Endgame now requires a pinnacle clear and a heavily juiced map on the same setup.",
   stagePicks: {
     starter: {
       melee: { build: "charged-slash", step: "Start with Bloodied Blade into Charged Slash.", caution: "Upgrade your weapon as you go; don’t wait for Cyclone." },
       ranged: { build: "ice-shot", step: "Level into Ice Shot and Snipe for freeze-and-burst.", caution: "On bosses, freeze first and time Snipe." },
-      magic: { build: "plant-oracle", step: "Start with a rare spell weapon; add Vines for tougher targets.", caution: "The full plant rotation comes together in Act 3." },
+      magic: { build: "ed-lich", step: "Level with Essence Drain and Contagion to spread damage through packs.", caution: "Use the campaign setup; leave low-life gear for later." },
       summoning: { build: "arsonists", step: "Start with Skeleton Snipers, then transition into Arsonists in Act 1.", caution: "Expect a slower opening until you have minion levels and Spirit." },
     },
     reroll: {
       melee: { build: "whirling-monk", step: "Use Killing Palm on Hollow Focus bells for charges.", caution: "Ailith’s Chimes is optional; bossing still takes setup." },
       ranged: { build: "gas-arrow", step: "Buy the build-enabling bow before respeccing.", caution: "The Flame of Hope is required at level 50. Its quote isn’t the whole build cost." },
-      magic: { build: "ed-lich", step: "Pick the early mapping variant to spread damage through packs.", caution: "Skip the low-life setup until you’ve priced its gear." },
+      magic: { build: "plant-oracle", step: "Start with a rare spell weapon. Entangle clears, and Vines handles tougher targets.", caution: "A path into maps, not proof of pinnacle or 200% Delirium performance." },
       summoning: { build: "powered-zealot", step: "Switch to Powered Zealot spectres once the Spirit budget supports it.", caution: "Check reservation before you respec. Don’t price it like the high-Spirit Wasp setup." },
     },
     endgame: {
-      melee: { build: "whirling-monk", step: "Keep Whirling Assault for maps; pair Hollow Form with Tempest Bell on hard fights.", caution: "Balance your elemental damage before committing to Trinity." },
-      ranged: { build: "ice-shot", step: "Follow the endgame bow and defenses setup for ranged mapping.", caution: "A better bow doesn’t remove the freeze-and-Snipe timing on bosses." },
-      magic: { build: "plant-oracle", step: "Scale spell levels, then compare staff and gem upgrades in PoB.", caution: "Budget the damage upgrades separately from your Energy Shield and resists." },
-      summoning: { build: "wasp-spectres", step: "Follow Ghazzy’s high-budget spectre setup for a dedicated army.", caution: "Check the Spirit reservation and exact spectre before buying gear." },
+      melee: { build: "agnar-eviscerate", step: "Start with Lazy Exile’s exact filmed variant, not the pricier guide variant.",
+        caution: "The creator’s ~5 div is a dated build cost, not a current quote.",
+        proof: {
+          pinnacle: { text: "Bodach and Raven Trickster clears (creator’s showcase)", url: "https://www.youtube.com/watch?v=qjxL_h0ah8o" },
+          juice: { text: "200% Delirium Abyss · 10:59", url: "https://www.youtube.com/watch?v=qjxL_h0ah8o&t=659s" },
+        } },
+      ranged: { build: "incendiary-gemling", step: "Incendiary Shot and Oil Grenade are worth watching for dense maps.",
+        caution: "The 200% Delirium footage predates 1.0.0c. No matching current-patch pinnacle kill confirmed.",
+        proof: { juice: { text: "200% Delirium T15 showcase · Dec 14", url: "https://www.youtube.com/watch?v=3LyR1r8Qao4&t=94s", older: true } } },
+      magic: { build: "spark-comet", step: "Use Bigdaddy’s endgame Spark/Comet setup as the reference, not its budget variant.",
+        caution: "The clips establish the content it can tackle, not how cheaply or consistently it farms it.",
+        proof: {
+          pinnacle: { text: "Uber boss clips · video opening", url: "https://www.youtube.com/watch?v=56zsTAX5Ahc" },
+          juice: { text: "Live 200% Delirium map · 3:12", url: "https://www.youtube.com/watch?v=56zsTAX5Ahc&t=192s" },
+        } },
+      summoning: { build: "life-squire", step: "A life-stacking Knight lets the Squire do the damage.",
+        caution: "A 200% map showcase is available. I haven’t found a pinnacle clear on that same setup.",
+        proof: { juice: { text: "200% Delirium T15 showcase", url: "https://pobarchives.com/build/rhcpe6Fy" } } },
     },
   },
   builds: [
@@ -53,7 +67,7 @@ export const snapshots = [{
       role: "Ranged clear + bosses",
       evidence: "Campaign guide + creator-reported T15 boss clear",
       reviewed: "2026-12-19",
-      market: { item: "Screamcatcher", amount: 2, currency: "ex", basis: "Optional campaign weapon", stages: ["starter"],
+      market: { item: "Screamcatcher", amount: 2, currency: "ex", basis: "Optional campaign weapon", stages: ["reroll"],
         checked: "2026-12-20", url: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/unique-weapons/screamcatcher-roaring-staff" },
       sources: [
         { label: "Raxx’s leveling guide", url: "https://mobalytics.gg/poe-2/builds/plant-oracle-druid-leveling-build-guide" },
@@ -73,7 +87,7 @@ export const snapshots = [{
       role: "Melee mapping",
       evidence: "Separate early-map and endgame setups in the guide",
       reviewed: "2026-12-18",
-      market: { item: "Ailith’s Chimes", amount: 6, currency: "ex", basis: "Optional charge gem", stages: ["reroll", "endgame"],
+      market: { item: "Ailith’s Chimes", amount: 6, currency: "ex", basis: "Optional charge gem", stages: ["reroll"],
         checked: "2026-12-20", url: "https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems/ailiths-chimes" },
       sources: [{ label: "PaintMaster’s guide", url: "https://mobalytics.gg/poe-2/builds/martial-artist-monk-build-league-starter-to-endgame" }],
     },
@@ -121,13 +135,28 @@ export const snapshots = [{
       ],
     },
     {
-      id: "wasp-spectres", name: "Wasp Spectre Infernalist", className: "Witch · Infernalist",
-      role: "High-budget minion army", evidence: "Creator’s gameplay and Dec 19 high-budget follow-up",
+      id: "agnar-eviscerate", name: "Agnar Eviscerate Assassin", className: "Shadow · Assassin",
+      role: "Melee burst", evidence: "Dec 19 gameplay and shopping breakdown",
       reviewed: "2026-12-19",
-      sources: [
-        { label: "Ghazzy’s Spectre guide", url: "https://www.youtube.com/watch?v=E_SfMRhlzvE" },
-        { label: "Ghazzy’s high-budget update", url: "https://www.youtube.com/watch?v=CMQKc594a20" },
-      ],
+      sources: [{ label: "Lazy Exile’s filmed setup", url: "https://www.youtube.com/watch?v=qjxL_h0ah8o&t=357s" }],
+    },
+    {
+      id: "incendiary-gemling", name: "Incendiary Gemling", className: "Mercenary · Gemling Legionnaire",
+      role: "Crossbow mapping", evidence: "Pre-1.0.0c creator footage",
+      reviewed: "2026-12-14",
+      sources: [{ label: "josiahyeet’s gear and skill setup", url: "https://www.youtube.com/watch?v=3LyR1r8Qao4&t=174s" }],
+    },
+    {
+      id: "spark-comet", name: "Spark / Comet Varashta", className: "Sorceress · Disciple of Varashta",
+      role: "Triggered spells", evidence: "Dec 19 footage and a separate endgame gear profile",
+      reviewed: "2026-12-19",
+      sources: [{ label: "Bigdaddy’s endgame guide", url: "https://mobalytics.gg/poe-2/builds/crit-spark-starter-bigdaddy" }],
+    },
+    {
+      id: "life-squire", name: "Life-Stacking Squire Knight", className: "Duelist · Knight",
+      role: "Summoned Squire", evidence: "Creator’s 1.0 map showcase and PoB",
+      reviewed: "2026-12-19",
+      sources: [{ label: "Trần Bần Huy’s setup", url: "https://pobarchives.com/build/rhcpe6Fy" }],
     },
   ],
 }];
@@ -138,6 +167,7 @@ export function stageChoices(snapshot, stage) {
   return combatTypes.flatMap(type => {
     const choice = picks[type.id];
     const build = choice && snapshot.builds.find(entry => entry.id === choice.build);
-    return build ? [{ type, build, step: choice.step, caution: choice.caution }] : [];
+    const proof = choice?.proof;
+    return build ? [{ type, build, step: choice.step, caution: choice.caution, proof, both: Boolean(proof?.pinnacle && !proof.pinnacle.older && proof?.juice && !proof.juice.older) }] : [];
   });
 }
