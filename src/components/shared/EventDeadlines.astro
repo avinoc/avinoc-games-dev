@@ -10,7 +10,7 @@ const utc=new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeStyle:"short",
       <p class="event-action">{d.action}</p><h3>{d.name}</h3>
       {"end" in d ? <time datetime={d.end}>{utc.format(new Date(d.end))} UTC</time> : <strong>Before {d.maintenance}</strong>}
       <p class="event-detail">{d.detail}</p>
-      {"end" in d && <div class="deadline-actions"><span data-remaining></span><a href={`${base}chaoszero/calendar/${d.id}.ics`} download>Add to calendar</a></div>}
+      {"end" in d && <div class="deadline-actions"><span data-remaining></span><a href={`${base}chaoszero/calendar/${d.id}.ics`} download>Add to calendar</a>{"source" in d && <a href={d.source}>Official coupon notice ↗</a>}</div>}
     </article>)}
   </div>
   <p class="deadline-foot" data-empty hidden>No upcoming deadlines verified yet. Check the publisher’s notices for the latest events.</p>

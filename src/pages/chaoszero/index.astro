@@ -1,16 +1,19 @@
 ---
 import AtlasHero from "../../components/shared/AtlasHero.astro";
+import CuratedWatch from "../../components/shared/CuratedWatch.astro";
+import { curated } from "../../data/curated-watch.mjs";
 import EventDeadlines from "../../components/shared/EventDeadlines.astro";
 import GameLayout from "../../layouts/GameLayout.astro";
 const base = import.meta.env.BASE_URL;
 ---
 
 <GameLayout title="Chaos Zero Nightmare" description="Chaos Zero Nightmare combatant builds, event deadlines, and mode guides." game="chaoszero" hideSubnav>
-  <AtlasHero tone="chaos" eyebrow="COMBAT LAB" title="Chaos Zero Nightmare" summary="Find a build or check what’s ending soon." portrait={{src:"assets/builds/dahlia.webp",alt:"Dahlia from Chaos Zero Nightmare",width:804,height:924}}>
+  <AtlasHero tone="chaos" eyebrow="COMBAT LAB" title="Chaos Zero Nightmare" summary="Creator builds, official updates, and what’s ending soon." portrait={{src:"assets/builds/dahlia.webp",alt:"Dahlia from Chaos Zero Nightmare",width:804,height:924}}>
     <a href={`${base}chaoszero/builds/dahlia/`}>Dahlia’s build →</a>
     <a href="#event-deadlines">Event deadlines ↓</a>
   </AtlasHero>
   <EventDeadlines />
+  <CuratedWatch {...curated.chaoszero} />
   <section class="container cz-current" aria-label="Chaos Zero Nightmare references">
     <a class="content-card" href={`${base}chaoszero/builds/`}>
       <span class="eyebrow">Builds</span>

@@ -2,9 +2,30 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { epicBuilds, chaosBuilds } from "../src/data/character-builds.ts";
+import { curated, minutesLeft } from "../src/data/curated-watch.mjs";
+import { deadlines } from "../src/data/chaoszero/event-deadlines.ts";
 
 const words=(value)=>value.trim().split(/\s+/u).filter(token=>/[\p{L}\p{N}]/u.test(token)).length;
 const all=[...epicBuilds,...chaosBuilds];
+test("CZN and PoE 2 keep creator picks and official timings separate",()=>{
+  for(const game of Object.values(curated)){
+    assert.equal(game.creators.length,2);
+    assert.ok(game.official.length>0);
+    for(const pick of [...game.creators,...game.official]){
+      assert.ok(words(pick.detail)<=20);
+      assert.ok(pick.links.every(link=>new URL(link.url).protocol==="https:"));
+    }
+  }
+  assert.equal(curated.poe2.official[0].end,"2026-12-26T10:59:00Z");
+  assert.equal(curated.chaoszero.official[0].end,undefined);
+  const coupon=deadlines.find(d=>d.id==="roadmap-code-dec26");
+  assert.equal(coupon.end,"2026-12-31T14:59:00Z");
+  assert.match(coupon.detail,/ROAD2027MAP/);
+  assert.equal(minutesLeft(curated.poe2.official[0].end,Date.parse("2026-12-26T10:58:00Z")),1);
+  assert.equal(minutesLeft(curated.poe2.official[0].end,Date.parse("2026-12-26T10:59:00Z")),0);
+  assert.equal(minutesLeft("unknown"),null);
+});
+
 for (const card of all) {
   test(`${card.name}: one short, attributed card with its own portrait`,()=>{
     assert.ok(card.rows.length>=(card.slug==="dahlia"?2:3) && card.rows.length<=4,"Keep the overview to essential rows");

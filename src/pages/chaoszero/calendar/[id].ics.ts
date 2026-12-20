@@ -9,7 +9,7 @@ export const GET: APIRoute = ({props}) => {
   return new Response([
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Project Avinoc//CZN Deadlines//EN","CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",`UID:czn-${d.id}@projectavinoc.com`,`DTSTAMP:${stamp(reviewed+"T00:00:00Z")}`,
-    `DTSTART:${stamp(d.end)}`,`SUMMARY:${escape(d.name+" — "+d.action)}`,`URL:${updateNotice}`,`DESCRIPTION:${escape(d.detail)}`,"TRANSP:TRANSPARENT",
+    `DTSTART:${stamp(d.end)}`,`SUMMARY:${escape(d.name+" — "+d.action)}`,`URL:${d.source ?? updateNotice}`,`DESCRIPTION:${escape(d.detail)}`,"TRANSP:TRANSPARENT",
     "BEGIN:VALARM","TRIGGER:-P1D","ACTION:DISPLAY",`DESCRIPTION:${escape(d.name+" ends tomorrow")}`,"END:VALARM",
     "END:VEVENT","END:VCALENDAR","",
   ].map(fold).join("\r\n"),{headers:{"Content-Type":"text/calendar; charset=utf-8"}});

@@ -1,10 +1,12 @@
 ---
 import HubLayout from "../../layouts/HubLayout.astro";
 import AtlasHero from "../../components/shared/AtlasHero.astro";
+import CuratedWatch from "../../components/shared/CuratedWatch.astro";
+import { curated } from "../../data/curated-watch.mjs";
 const base=import.meta.env.BASE_URL;
 ---
-<HubLayout title="Path of Exile 2 | Project Avinoc" description="Path of Exile 2 league build picks for fresh starts, budget rerolls, and endgame.">
-  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="Find a build for your playstyle and where you are in the league." />
+<HubLayout title="Path of Exile 2 | Project Avinoc" description="Path of Exile 2 creator builds, farming setups, league updates, and event deadlines.">
+  <AtlasHero compact eyebrow="POE 2 / BUILD PLANNING" title="Path of Exile 2" summary="League builds, creator farming setups, and official updates." />
   <section class="container poe-feature" aria-label="Path of Exile 2 guides and tools">
     <a class="content-card" href={`${base}poe2/league-board/`}>
       <span class="eyebrow">WEEKLY LEAGUE PICKS</span><h2>League Build Board</h2>
@@ -12,6 +14,7 @@ const base=import.meta.env.BASE_URL;
       <strong>See this week’s picks →</strong>
     </a>
   </section>
+  <CuratedWatch {...curated.poe2} />
   <section class="container poe-reference" aria-labelledby="poe-reference-title">
     <h2 id="poe-reference-title">Crafting reference</h2>
     <a href={`${base}poe2/crafting-notes/`}>Craft-or-buy calculator →</a>

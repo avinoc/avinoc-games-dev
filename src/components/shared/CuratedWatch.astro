@@ -1,0 +1,57 @@
+---
+type Entry = { title:string; by:string; detail:string; end?:string; links:{label:string;url:string}[] };
+interface Props { creators: Entry[]; official: Entry[]; }
+const {creators,official}=Astro.props;
+const lanes=[{title:"Creator picks",items:creators},{title:"Official updates",items:official}];
+const utc=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZone:"UTC"});
+---
+<section class="watch container" id="current-picks" aria-label="Current picks and updates" data-curated-watch>
+  {lanes.map(lane=><section class="watch-lane" aria-label={lane.title}>
+    <h2>{lane.title}</h2>
+    {lane.items.map(entry=><article data-watch-deadline={entry.end}>
+      <p class="watch-meta">{entry.by}</p>
+      <h3>{entry.title}</h3>
+      {entry.end&&<div class="watch-time"><time datetime={entry.end}>{utc.format(new Date(entry.end))} UTC</time> <span data-watch-remaining></span></div>}
+      <p class="watch-detail">{entry.detail}</p>
+      <div class="watch-links">{entry.links.map(l=><a href={l.url}>{l.label} ↗</a>)}</div>
+    </article>)}
+  </section>)}
+</section>
+<script>
+  import {minutesLeft} from "../../data/curated-watch.mjs";
+  const time=new Intl.DateTimeFormat(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"});
+  const refresh=()=>{
+    for(const card of document.querySelectorAll<HTMLElement>("[data-watch-deadline]")){
+      const raw=card.dataset.watchDeadline ?? "";
+      const left=minutesLeft(raw);
+      if(left===null)continue;
+      card.hidden=left===0;
+      if(!left)continue;
+      const clock=card.querySelector("time");
+      if(clock) clock.textContent=time.format(new Date(raw));
+      const remaining=card.querySelector("[data-watch-remaining]");
+      if(remaining){
+        const hours=Math.floor(left/60),days=Math.floor(hours/24);
+        remaining.textContent=days?`${days}d ${hours%24}h left`:hours?`${hours}h ${left%60}m left`:`${left}m left`;
+      }
+    }
+  };
+  refresh();
+  window.setInterval(refresh,20000);
+</script>
+<style>
+.watch{max-width:1190px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:0 auto 1rem;scroll-margin-top:8rem}
+.watch-lane{min-width:0;padding:clamp(.7rem,2vw,1rem);border:1px solid var(--line);border-radius:.8rem;background:linear-gradient(140deg,var(--edition-sheen,#b7835720),transparent 72%),var(--panel)}
+.watch h2{margin:0 0 .56rem;color:var(--ink);font:700 clamp(1.35rem,3vw,1.95rem)/1.1 "Space Grotesk",sans-serif}
+.watch article{padding:.62rem .7rem;border:1px solid var(--line);border-inline-start:3px solid var(--accent);border-radius:.45rem;background:var(--surface-1)}
+.watch article+article{margin-top:.47rem}
+.watch article[hidden]{display:none}
+.watch-meta{margin:0;color:var(--accent-strong);font-size:.69rem;font-weight:750}
+.watch h3{margin:.15rem 0;color:var(--ink);font-size:1.02rem;line-height:1.2}
+.watch-detail{font-size:.8rem;line-height:1.4;margin:.28rem 0;color:var(--text-soft)}
+.watch-time{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;font-size:.78rem;color:var(--ink);font-weight:700}
+.watch-time span:not(:empty){color:var(--accent-strong);background:var(--surface-3);padding:.1rem .3rem;border-radius:.25rem}
+.watch-links{display:flex;gap:.15rem .85rem;flex-wrap:wrap}
+.watch a{display:inline-flex;align-items:center;min-height:30px;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.18em;font-size:.78rem}
+@media(max-width:650px){.watch{grid-template-columns:1fr}}
+</style>
