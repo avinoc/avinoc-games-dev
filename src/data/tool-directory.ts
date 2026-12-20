@@ -6,8 +6,6 @@ export const toolGroups = [
   { id:"chaos", name:"Chaos Zero Nightmare", label:"Combat lab",art:"assets/chaoszero/portraits/sereniel.webp",
     tools:[{href:"chaoszero/builds/",name:"Character Builds",summary:"Pick Epiphanies, Memory Fragments, partners, and Chaos gear."},{href:"chaoszero/#event-deadlines",name:"Event Deadlines",summary:"See when events close in your local time."},
       {href:"chaoszero/full-scale-offensive/",name:"Full Scale Offensive",summary:"Reference mechanics and team roles for the mode."}] },
-  { id:"eft", name:"Escape from Tarkov", label:"PvE field guide", art:"",
-    tools:[{href:"eft/maps/",name:"Tarkov Map Links",summary:"Open any of the 13 interactive maps on Tarkov.dev."},{href:"eft/extract-finder/",name:"Ground Zero Extracts",summary:"Check exit conditions against the list shown in your raid."}] },
   { id:"poe2", name:"Path of Exile 2", label:"Crafting bench", art:"",
     tools:[{href:"poe2/builds/plant-oracle/",name:"Plant Oracle Upgrade Tracker",summary:"Track your next gear purchase, currency target, and recorded spend."},{href:"poe2/crafting-notes/",name:"Craft or Buy?",summary:"Compare your own trade price with the cost and risk of crafting."}] },
   { id:"lagrange", name:"Infinite Lagrange", label:"Preserved tool",art:"assets/home/lagrange-card.jpg",

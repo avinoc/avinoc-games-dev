@@ -5,7 +5,6 @@ const books=[
   {id:"osrs",name:"Old School RuneScape",type:"Character planner",text:"Turn your quest queue into training goals and an Ironman supply run.",href:"osrs/",action:"Explore OSRS",art:"assets/home/workbench-key-art.webp"},
   {id:"epic",name:"Epic Seven",type:"Hero builds",text:"Find Molagora priorities, gear, and tested PvP lineups.",href:"epicseven/",action:"Explore Epic Seven",art:"assets/home/epicseven-key-art.webp"},
   {id:"chaos",name:"Chaos Zero Nightmare",type:"Cards & builds",text:"Find combatant builds, event deadlines, and mode guides.",href:"chaoszero/",action:"Explore tools",art:"assets/chaoszero/portraits/sereniel.webp"},
-  {id:"eft",name:"Escape from Tarkov",type:"PvE pilot",text:"Ground Zero exit requirements, with a map link.",href:"eft/",action:"Explore Tarkov",art:""},
   {id:"poe2",name:"Path of Exile 2",type:"Build planning",text:"Follow the Plant Oracle upgrade path and track the currency for your next upgrade.",href:"poe2/",action:"Explore PoE 2",art:""},
 ];
 ---
@@ -64,14 +63,12 @@ const books=[
 .av-game.osrs{--tint:#bb904a;--accent-card:#fbd499}
 .av-game.epic{--tint:#8668bd;--accent-card:#e4d4ff}
 .av-game.chaos{--tint:#ab567b;--accent-card:#ffb4d0}
-.av-game.eft{--tint:#9da751;--accent-card:#e4eaa1}
 .av-game.poe2{--tint:#bd8458;--accent-card:#f9dba0}
 .av-game-art{position:absolute;inset:0;z-index:-2;background:var(--game-art) center/cover no-repeat;transition:transform .25s ease}
 .av-game:hover .av-game-art{transform:scale(1.05)}
 .av-game.osrs .av-game-art{background-position:15% center}
 .av-game.epic .av-game-art{background-position:72% 36%;background-color:#31234e}
 .av-game.chaos .av-game-art{background-size:auto 120%;background-position:right -5px;background-color:#4c2948}
-.av-game.eft .av-game-art{background:repeating-linear-gradient(115deg,transparent 0 29px,#d5dead25 30px 31px,transparent 32px 53px),linear-gradient(145deg,#344c3d,#727a43)}
 .av-game.poe2 .av-game-art{background:radial-gradient(ellipse at 82% 0,#a86c42,transparent 76%),repeating-radial-gradient(circle at 78% 8%,#f6c57a24 0 1px,transparent 2px 22px),#392431}
 .av-game:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#070c16 2%,#0a1120db 40%,transparent 93%),linear-gradient(90deg,#080e1a7d 12%,transparent 90%)}
 .av-game-body{padding:1.25rem;position:relative}
@@ -79,7 +76,8 @@ const books=[
 .av-game h3{margin:.28rem 0;font:700 clamp(1.22rem,2.5vw,1.65rem)/1.04 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:#fff8eb}
 .av-game p{font-size:.93rem;color:#e2e5ed;margin:.45rem 0 .55rem;max-width:32ch}
 .av-game strong{color:var(--accent-card);font-size:.89rem}
-@media(max-width:980px){.av-game{flex-basis:calc((100% - 1rem) / 2)}}
+@media(min-width:1100px){.av-cards:has(> .av-game:nth-child(4):last-child) > .av-game{flex-basis:calc((100% - 3rem) / 4)}}
+@media(max-width:1099px){.av-game{flex-basis:calc((100% - 1rem) / 2)}}
 @media(max-width:660px){.av-hero{min-height:24rem}.av-hero-frame{inset:10px}.av-hero-copy{padding:3.6rem 1rem}.av-hero:before{background-position:52% 48%}.av-game{flex-basis:100%;min-height:13rem}.av-game.chaos .av-game-art{background-size:auto 125%}}
 @media(prefers-reduced-motion:reduce){.av-game-art{transition:none}}
 </style>

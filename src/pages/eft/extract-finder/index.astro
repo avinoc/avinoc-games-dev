@@ -1,17 +1,15 @@
 ---
 import HubLayout from "../../../layouts/HubLayout.astro";
-import {eftMapLinks} from "../../../data/eft-map-links";
 const base=import.meta.env.BASE_URL;
-const groundMap=eftMapLinks.find(map=>map.key==="ground-zero")!;
 const exits=[
-  {id:"nakatani",name:"Nakatani Basement Stairs",tag:"Basement",note:"Use the Nakatani building basement landmark on the map."},
+  {id:"nakatani",name:"Nakatani Basement Stairs",tag:"Basement",note:"Use the Nakatani building basement landmark before heading underground."},
   {id:"emercom",name:"Emercom Checkpoint",tag:"Checkpoint",note:"Look for the checkpoint and medical tents."},
   {id:"mira",name:"Mira Ave",tag:"Flare",note:"Check the green-flare requirement before committing."},
   {id:"cordon",name:"Police Cordon V-Ex",tag:"Vehicle",note:"Bring the fee and check that the vehicle hasn’t left."},
   {id:"coop",name:"Scav Checkpoint",tag:"Co-op",note:"Check co-op eligibility in-game. Don’t assume an AI Scav counts."},
 ];
 ---
-<HubLayout title="Ground Zero extracts | Escape from Tarkov" description="A manual Ground Zero extract checklist for PvE PMC raids, with conditions and a link to the map.">
+<HubLayout noindex title="Ground Zero extracts | Escape from Tarkov" description="A manual Ground Zero extract checklist for PvE PMC raids, with exit conditions.">
   <section class="container eft-extract" data-extract-finder>
     <header class="brief">
       <p class="eyebrow">ESCAPE FROM TARKOV / PVE PMC PILOT</p>
@@ -32,12 +30,10 @@ const exits=[
       </form>
       <section class="report" aria-labelledby="eft-report-title">
         <h2 id="eft-report-title">Your extract notes</h2>
-        <p data-eft-count role="status" aria-live="polite">No exits selected. The map and notes below are still available.</p>
+        <p data-eft-count role="status" aria-live="polite">No exits selected. All notes are shown below.</p>
         <ul class="extract-notes" data-eft-notes>
           {exits.map(exit=><li data-extract-note={exit.id}><strong>{exit.name}</strong><p>{exit.note}</p></li>)}
         </ul>
-        <a class="map" href={groundMap.href}>Open Ground Zero map ↗</a>
-        <a class="all-maps" href={`${base}eft/maps/`}>All Tarkov maps →</a>
         <p class="lasting">Use landmarks to place yourself. This pilot doesn’t determine your spawn or confirm that an extract is open.</p>
       </section>
     </div>
@@ -54,7 +50,7 @@ const exits=[
       if(!form||!count)return;
       const selected=new Set(new FormData(form).getAll("extract"));
       for(const line of notes)line.hidden=selected.size>0&&!selected.has(line.dataset.extractNote??"");
-      count.textContent=selected.size===0?"No exits selected. The map and notes below are still available.":
+      count.textContent=selected.size===0?"No exits selected. All notes are shown below.":
         `${selected.size} ${selected.size===1?"exit":"exits"} marked. Check the conditions in-game.`;
     }
     form.addEventListener("change",render);
@@ -86,8 +82,6 @@ legend,h2{font:750 1.3rem/1.18 "Space Grotesk",sans-serif;color:var(--ink);margi
 .extract-notes li p{margin:.12rem 0 0}
 button,.map{display:inline-flex;align-items:center;min-height:44px;margin-top:.55rem;padding:.4rem .8rem;border-radius:.42rem;font:inherit;font-weight:750}
 button{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);cursor:pointer}
-.all-maps{display:inline-flex;align-items:center;min-height:44px;margin:.55rem .55rem 0;color:var(--accent-strong);text-decoration:underline;text-underline-offset:.18em}
-.map{color:#242916;background:#dfe79c;border:1px solid #dbe98c}
 .sources a{text-decoration:underline;text-underline-offset:.18em}
 kbd{border:1px solid var(--line);border-radius:.22rem;padding:0 .26rem}
 @media(max-width:740px){.finder-grid{grid-template-columns:1fr}}
