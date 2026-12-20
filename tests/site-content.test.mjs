@@ -79,19 +79,21 @@ test("the Dahlia preset shows exact variants and copyable code without adding a 
   assert.match(rendered,/Preset only, not Save Data or gear/);
 });
 
-test("Nil gives final skill levels, Mola cost, gear pieces and Guild War targets",()=>{
+test("Nil leads with practical Counter gear, final Mola, targets and play tips",()=>{
   const nil=epicBuilds.find(card=>card.slug==="nil");
-  assert.equal(nil.cardLabel,"Finished build");
+  assert.equal(nil.cardLabel,"Build to try");
   const [mola,gear,stats]=nil.rows;
   assert.match(mola.value,/S1 \+5 \/ S2 \+5 \/ S3 \+5/);
   assert.match(mola.value, new RegExp(3*11+" Mola"));
   assert.match(mola.detail,/11 per skill/);
-  assert.match(gear.value,/2 Hit sets \(4 pieces\) \+ 2 flex pieces/);
-  assert.match(gear.detail,/Effectiveness ring.*DEF% necklace.*HP% boots/);
-  assert.match(stats.value,/300% Effectiveness.*125 Speed/);
-  assert.match(stats.detail,/2,000 ATK.*1,800 DEF.*12,000 HP/);
-  assert.equal(nil.confidence,"Guild War defense");
-  assert.equal(nil.reference.url,"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s");
+  assert.match(gear.value,/4 Counter \+ 2 Immunity/);
+  assert.match(gear.detail,/HP% neck and ring.*Speed boots/);
+  assert.match(stats.value,/25–28k HP.*1.7–1.9k DEF.*150–180 Speed/);
+  assert.match(stats.detail,/Don’t chase Effectiveness/);
+  assert.equal(nil.confidence,"Turn-two PvP");
+  assert.equal(nil.playTips.length,2);
+  assert.match(nil.playTips[0],/Mist lowers allies’ Attack/);
+  assert.match(nil.playTips[1],/strip two buffs before Fear/);
   assert.ok(nil.uses.slice(0,2).every(use=>use.mode.startsWith("Guild War offense")));
   const hub=readFileSync(new URL("../src/pages/epicseven/index.astro",import.meta.url),"utf8");
   assert.doesNotMatch(hub,/Start with 3 Molagora/);

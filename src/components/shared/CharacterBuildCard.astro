@@ -29,11 +29,15 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
           <dd><strong>{row.value}</strong>{row.detail&&<span>{row.detail}</span>}</dd>
         </div>)}
       </dl>
-      <p class="build-note">{build.note}{build.reference&&<> <a href={build.reference.url}>{build.reference.label} ↗</a></>}</p>
+      <p class="build-note">{build.note}</p>
+      {build.playTips&&<section class="build-play" aria-labelledby="build-play-title">
+        <h2 id="build-play-title">How to play</h2>
+        <ul>{build.playTips.map(tip=><li>{tip}</li>)}</ul>
+      </section>}
       {build.slug==="dahlia"&&<DahliaEquipment />}
-      {build.slug==="nil"&&<NilCreatorComparison />}
       {build.uses&&<section class="build-uses" aria-labelledby="build-uses-title">
-        <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":build.slug==="nil"?"Offense teams & other modes":"Where to use her"}</h2>
+        <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":build.slug==="nil"?"Teams to try":"Where to use her"}</h2>
+        {build.slug==="nil"&&<p class="build-team-note">The Guild War replays show matchups and teammates, not proof of this exact Counter setup.</p>}
         <div class="use-grid">{build.uses.map((use,i)=><article class:list={["use-card",build.slug==="nil" && i<2 && "nil-war"]}>
           <h3>{use.mode}</h3>
           {use.names.length>0&&<ul>{use.names.map(team=><li>{team}</li>)}</ul>}
@@ -41,6 +45,7 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
           <div>{use.source.map(src=><a href={src.url}>{src.label} ↗</a>)}</div>
         </article>)}</div>
       </section>}
+      {build.slug==="nil"&&<NilCreatorComparison />}
       <footer class="build-credits">
         <div class="build-sources" aria-label="Build sources">
           {build.sources.map(source=><a href={source.url}>{source.label} ↗</a>)}
@@ -71,7 +76,11 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
 .build-facts dd span{display:block;color:var(--text-soft);font-size:.78rem;margin:.12rem 0 0;line-height:1.36}
 .build-body .build-note{color:var(--ink);font-size:.82rem;margin:.48rem 0 .7rem}
 .build-uses{border-top:1px solid var(--line);padding-top:.5rem;margin:.42rem 0 .65rem}
-.build-uses h2{font-size:1rem;font-weight:750;color:var(--ink);margin:0 0 .35rem}
+.build-uses h2,.build-play h2{font-size:1rem;font-weight:750;color:var(--ink);margin:0 0 .35rem}
+.build-play{margin:.5rem 0 .65rem}
+.build-play ul{margin:0;padding-inline-start:1.12rem;font-size:.82rem;color:var(--text-soft)}
+.build-play li+li{margin-top:.24rem}
+.build-team-note{font-size:.76rem;color:var(--text-soft);margin:0 0 .55rem}
 .use-grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr) minmax(0,.82fr);gap:.35rem}
 @media(min-width:621px){
   [data-build="nil"] .use-grid{grid-template-columns:repeat(2,minmax(0,1fr))}

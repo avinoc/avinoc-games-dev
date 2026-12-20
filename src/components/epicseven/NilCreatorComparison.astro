@@ -14,7 +14,7 @@ const stats=[
 ---
 <section class="creator-compare" id="compare-builds" aria-labelledby="nil-compare-heading">
   <h2 id="nil-compare-heading">Compare creator builds</h2>
-  <p><strong>Shared:</strong> 24–33k HP and 0–14% sheet Effectiveness outside Guild War defense. <strong>RTA split:</strong> Tristen goes slow at 111 Speed, light runs Counter at 180, and Valky recommends Speed at 204.</p>
+  <p><strong>Shared:</strong> 24–33k HP and 0–14% sheet Effectiveness outside Guild War defense. <strong>RTA split:</strong> Tristen goes slow at 111 Speed, light runs Counter at 180, and Valky recommends Speed at 204. Vikchun’s 313% Effectiveness is a separate anti-resistance defense build.</p>
   {groups.map(({className,label,columns})=><table class={className} aria-label={label}>
     <thead><tr><th scope="col">Gear &amp; stats</th>{columns.map(build=><th scope="col">
       <strong>{build.creator}</strong><span>{className==="compact-compare"&&build.mode==="RTA recommendation"?"RTA guide":build.mode}</span><a href={build.url} aria-label={build.linkLabel}>{build.mode==="RTA"?"Replay":build.mode==="RTA recommendation"?"Guide":build.mode==="RTA review"?"38:59":build.linkLabel.replace("Gear at ","")}</a>

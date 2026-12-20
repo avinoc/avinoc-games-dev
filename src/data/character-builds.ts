@@ -1,7 +1,7 @@
 export type CharacterBuild = {
   slug:string; name:string; tone:"epic"|"chaos"; gameName:string; archetype:string; context:string; patch:string;
   reviewed:string; confidence:string; note:string; cardLabel?:string;
-  reference?:{label:string;url:string};
+  playTips?:string[];
   portrait:{src:string;alt:string;width:number;height:number;credit:string;source:string;officialReference:string};
   rows:{label:string;value:string;detail?:string}[];
   uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]}[];
@@ -11,9 +11,12 @@ export type CharacterBuild = {
 export const epicBuilds:CharacterBuild[] = [{
   slug:"nil",name:"Nil",tone:"epic",gameName:"Epic Seven",
   archetype:"Earth Soul Weaver",context:"PvP attrition",patch:"8.8",
-  reviewed:"2026-12-20",confidence:"Guild War defense",cardLabel:"Finished build",
-  note:"Rounded targets. Prioritize Effectiveness rolls.",
-  reference:{label:"Vikchun’s defense build at 2:42",url:"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s"},
+  reviewed:"2026-12-20",confidence:"Turn-two PvP",cardLabel:"Build to try",
+  note:"Bulk first. Save high Effectiveness for specific Guild War defenses.",
+  playTips:[
+    "Bring sustain or HP/DEF-scaling damage; Mist lowers allies’ Attack too.",
+    "If you can absorb the opener, save S3 to strip two buffs before Fear.",
+  ],
   portrait:{
     src:"assets/builds/nil.webp",alt:"Nil from Epic Seven",width:870,height:940,
     credit:"Smilegate / Super Creative, via Epic7Tools",
@@ -22,8 +25,8 @@ export const epicBuilds:CharacterBuild[] = [{
   },
   rows:[
     {label:"Final Molagora",value:"S1 +5 / S2 +5 / S3 +5 · 33 Mola",detail:"11 per skill before Friendship points. S3 cooldown: 4 turns."},
-    {label:"Gear sets",value:"2 Hit sets (4 pieces) + 2 flex pieces",detail:"Suggested mains: Effectiveness ring · DEF% necklace · HP% boots."},
-    {label:"Target stats",value:"300% Effectiveness · 125 Speed",detail:"2,000 ATK · 1,800 DEF · 12,000 HP. Skip crit."},
+    {label:"Gear sets",value:"4 Counter + 2 Immunity",detail:"HP% neck and ring. Speed boots if needed. Health instead of Immunity for bulk."},
+    {label:"Target stats",value:"25–28k HP · 1.7–1.9k DEF · 150–180 Speed",detail:"Skip Crit. Don’t chase Effectiveness."},
     {label:"Artifact option",value:"Dreamless Sleep",detail:"Can cleanse an ally and push Nil’s turn."},
   ],
   uses:[
