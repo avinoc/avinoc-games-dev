@@ -17,4 +17,10 @@ export const nilCreatorBuilds = [
     sets:"4 Counter pieces + 2 Health pieces",
     stats:{atk:1231,def:1961,hp:28851,speed:180,eff:0,res:15,crit:23},
   },
+  {
+    creator:"Valky", mode:"RTA recommendation", linkLabel:"Valky’s PvP guide",
+    url:"https://www.youtube.com/watch?v=FLIeDrZBAX4",
+    sets:"4 Speed pieces + 2 Immunity pieces",
+    stats:{atk:1209,def:2399,hp:24003,speed:204,eff:7,res:77,crit:20},
+  },
 ] as const;

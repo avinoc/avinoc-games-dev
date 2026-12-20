@@ -1,6 +1,11 @@
 ---
 import { nilCreatorBuilds as builds } from "../../data/nil-creator-builds";
 const numbers=new Intl.NumberFormat("en-US");
+const groups=[
+  {className:"wide-compare",label:"All four creator builds",columns:builds},
+  {className:"compact-compare",label:"Guild War defense and Arena offense",columns:builds.slice(0,2)},
+  {className:"compact-compare",label:"RTA showcase and RTA recommendation",columns:builds.slice(2)},
+];
 const stats=[
   {id:"atk", label:"Attack"}, {id:"def", label:"Defense"}, {id:"hp", label:"Health"},
   {id:"speed", label:"Speed"}, {id:"eff", label:"Effectiveness", short:"EFF", unit:"%"},
@@ -9,16 +14,16 @@ const stats=[
 ---
 <section class="creator-compare" id="compare-builds" aria-labelledby="nil-compare-heading">
   <h2 id="nil-compare-heading">Compare creator builds</h2>
-  <p><strong>Arena and RTA:</strong> Counter, 28–29k HP, and 0% sheet Effectiveness. Light adds Speed; Grass Angel favors Resistance and Immunity. <strong>Guild War defense:</strong> Vikchun stacks Effectiveness for Fear.</p>
-  <table aria-label="Nil’s exact stats from creator footage">
-    <thead><tr><th scope="col">Gear &amp; stats</th>{builds.map(build=><th scope="col">
-      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url} aria-label={build.linkLabel}>{build.mode==="RTA"?"Replay":build.linkLabel.replace("Gear at ","")}</a>
+  <p><strong>Shared:</strong> the three non-defense builds have 24–29k HP and 0–7% sheet Effectiveness. <strong>Choose:</strong> Counter for return hits, Speed for earlier turns, or Vikchun’s Hit sets to threaten high-Resistance attackers.</p>
+  {groups.map(({className,label,columns})=><table class={className} aria-label={label}>
+    <thead><tr><th scope="col">Gear &amp; stats</th>{columns.map(build=><th scope="col">
+      <strong>{build.creator}</strong><span>{build.mode}</span><a href={build.url} aria-label={build.linkLabel}>{build.mode==="RTA"?"Replay":build.mode==="RTA recommendation"?"Guide":build.linkLabel.replace("Gear at ","")}</a>
     </th>)}</tr></thead>
     <tbody>
-      <tr><th scope="row">Sets</th>{builds.map(build=><td>{build.sets}</td>)}</tr>
-      {stats.map(s=><tr><th scope="row">{"short" in s?<><span class="full-stat">{s.label}</span><abbr class="short-stat" title={s.label} aria-label={s.label}>{s.short}</abbr></>:s.label}</th>{builds.map(build=><td>{numbers.format(build.stats[s.id])}{"unit" in s?s.unit:""}</td>)}</tr>)}
+      <tr><th scope="row">Sets</th>{columns.map(build=><td>{build.sets}</td>)}</tr>
+      {stats.map(s=><tr><th scope="row">{"short" in s?<><span class="full-stat">{s.label}</span><abbr class="short-stat" title={s.label} aria-label={s.label}>{s.short}</abbr></>:s.label}</th>{columns.map(build=><td>{numbers.format(build.stats[s.id])}{"unit" in s?s.unit:""}</td>)}</tr>)}
     </tbody>
-  </table>
+  </table>)}
 </section>
 <style>
 .creator-compare{margin:.9rem 0;padding:.66rem max(.45rem,1.3%) .55rem;border:1px solid var(--line);border-radius:.55rem;background:linear-gradient(120deg,var(--edition-sheen),transparent 85%),var(--surface-1);scroll-margin-top:7rem}
@@ -34,6 +39,7 @@ const stats=[
 .creator-compare thead a{color:var(--accent-strong);text-decoration:underline;text-underline-offset:.18em}
 .creator-compare tbody th{font-weight:600;color:var(--text-soft);overflow-wrap:anywhere}
 .creator-compare tbody tr:last-child>*{border-block-end:none}
-.short-stat{display:none;text-decoration:none}
+.creator-compare .compact-compare,.short-stat{display:none;text-decoration:none}
+@media(max-width:660px){.creator-compare .wide-compare{display:none}.creator-compare .compact-compare{display:table}.compact-compare+.compact-compare{margin-top:.75rem}}
 @media(max-width:470px){.short-stat{display:inline}.full-stat{display:none}.creator-compare table{font-size:.74rem}.creator-compare th,.creator-compare td{padding:.24rem .2rem}.creator-compare thead a,.creator-compare thead span{font-size:.69rem}}
 </style>
