@@ -482,3 +482,11 @@ img { max-width: 100%; display: block; }
 a.content-card{transition:background-color .18s,border-color .18s;display:block}
 a.content-card:hover{border-color:var(--accent);background:var(--surface-3)}
 main :focus-visible{outline:2px solid var(--accent-ice);outline-offset:3px}
+
+.osrs-export-paths{margin:.55rem 0 .85rem;font-size:.83rem;color:var(--text-soft)}
+.cb>.osrs-export-paths{padding:.75rem .9rem;border:1px solid var(--cb-line);background:var(--cb-paper);color:var(--cb-soft);border-radius:.65rem}
+.osrs-export-paths summary{cursor:pointer;font-weight:700}
+.osrs-export-paths ul{padding-left:1.2rem;margin:.4rem 0}
+.osrs-export-paths li{margin:.35rem 0}
+.osrs-export-paths li code{display:block;font-size:.77rem;overflow-wrap:anywhere;margin-top:.1rem}
+

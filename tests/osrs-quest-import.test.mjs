@@ -34,3 +34,24 @@ test("manual status override does not remove other synced quests",()=>{
  parsed.ignored=["knight"];
  assert.deepEqual(importedQuestIds(parsed,quests),["druid"]);
 });
+
+test("full imports preserve in-progress and not-started states beyond the planner",async()=>{
+ const {questProgress}=await import("../src/lib/osrs-quest-import.mjs");
+ const parsed=readQuestExport(JSON.stringify(data));
+ const result=questProgress(parsed);
+ assert.equal(result.full,true);
+ assert.equal(result.completed,3);
+ assert.equal(result.rows.length,5);
+ assert.equal(result.rows.find(q=>q.name==="The Dig Site").state,"IN_PROGRESS");
+ assert.equal(result.rows.find(q=>q.name==="Bone Voyage").state,"NOT_STARTED");
+ assert.equal(result.rows.find(q=>q.name==="Cook's Assistant").state,"FINISHED");
+});
+test("existing saved imports display their completed names without inventing remaining quests",async()=>{
+ const {questProgress}=await import("../src/lib/osrs-quest-import.mjs");
+ const saved={finished:["cooks assistant","druidic ritual"],reportedCount:2};
+ const result=questProgress(saved);
+ assert.equal(result.full,false);
+ assert.equal(result.completed,2);
+ assert.deepEqual(result.rows.map(q=>q.name),["Cooks Assistant","Druidic Ritual"]);
+ assert(result.rows.every(q=>q.state==="FINISHED"));
+});

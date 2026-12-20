@@ -19,7 +19,7 @@ export function readQuestExport(raw, activeName) {
   if (activeName && characterKey(name)!==characterKey(activeName)) {
     throw new Error(`This file is for ${name}, not ${activeName}. Load the matching character’s skills first.`);
   }
-  const seen=new Set(), finished=new Set();
+  const seen=new Set(), finished=new Set(), rows=[];
   for (const entry of data.quests.entries) {
     if (typeof entry?.id!=="string" || !entry.id || seen.has(entry.id)
       || typeof entry.name!=="string" || entry.name.length>120 || !questKey(entry.name)
@@ -27,9 +27,10 @@ export function readQuestExport(raw, activeName) {
       throw new Error("The quest export has invalid or duplicate entries.");
     }
     seen.add(entry.id);
+    rows.push({id:entry.id,name:entry.name,state:entry.state});
     if (entry.state==="FINISHED") finished.add(questKey(entry.name));
   }
-  return {name, finished:[...finished], reportedCount:data.quests.entries.filter(x=>x.state==="FINISHED").length,
+  return {name, rows, finished:[...finished], reportedCount:data.quests.entries.filter(x=>x.state==="FINISHED").length,
     recorded:typeof data.timestampIso==="string" && Number.isFinite(Date.parse(data.timestampIso)) ? new Date(data.timestampIso).toISOString() : null, ignored:[]};
 }
 
@@ -37,4 +38,13 @@ export function importedQuestIds(snapshot, quests) {
   if (!snapshot || !Array.isArray(snapshot.finished)) return [];
   const keys=new Set(snapshot.finished);
   return quests.filter(q=>keys.has(questKey(q.name)) && !snapshot.ignored?.includes(q.id)).map(q=>q.id);
+}
+
+export function questProgress(snapshot) {
+  const full=Array.isArray(snapshot.rows);
+  const rows=full?snapshot.rows:(snapshot.finished??[]).map((name,index)=>({
+    id:String(index), name:name.replace(/(^| )([a-z])/g,(_,space,letter)=>space+letter.toUpperCase()), state:"FINISHED"
+  }));
+  const completed=full?rows.filter(q=>q.state==="FINISHED").length:snapshot.reportedCount??rows.length;
+  return {full,completed,rows:[...rows].sort((a,b)=>a.name.localeCompare(b.name))};
 }

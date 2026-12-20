@@ -1,3 +1,4 @@
+import ExportPaths from "./ExportPaths.jsx";
 import {useMemo,useState} from "react";
 import {readLocalFile,readCombatExport,readBankExport,valueBank} from "../../lib/osrs-character-export.mjs";
 import {routes,suggestedRoutes} from "../../data/osrs-ca-routes.mjs";
@@ -39,6 +40,7 @@ export default function CharacterWorkbench({base}){
  }
  return <div className="cb">
    <p className="cb-privacy">In RuneLite, install <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/character-export">Character Export</a> and use <strong>Sync Available</strong> and <strong>Open Folder</strong>. Choose only the files below. They stay in this tab and aren’t uploaded or saved by the site.</p>
+   <ExportPaths />
    <section className="cb-panel" id="combat" aria-labelledby="combat-title">
     <div className="cb-head"><div><p className="eyebrow">01 / COMBAT</p><h2 id="combat-title">What should I tackle next?</h2></div>{combat&&<button type="button" onClick={()=>{setCombat(null);setCaError("");}}>Clear Combat Achievements</button>}</div>
     <p>Import <code>combat_achievements.json</code>. Get a shortlist of unfinished tasks you can combine into one trip. The starter pool covers six accessible activities, not the full game.</p>

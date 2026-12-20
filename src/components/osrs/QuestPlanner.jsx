@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import catalog from "../../data/osrs-quests.json";
 import { MAX_QUEST_FILE, characterKey, importedQuestIds, readQuestExport } from "../../lib/osrs-quest-import.mjs";
 import { pairQuestExport, readLocalFile } from "../../lib/osrs-character-export.mjs";
+import ExportPaths from "./ExportPaths.jsx";
+import QuestJournal from "./QuestJournal.jsx";
 import QuestSupplies from "./QuestSupplies.jsx";
 import { cleanName, validName, officialUrl, lookupPlayer, parseOfficial } from "../../lib/osrs-hiscores.mjs";
 import { defaultLampSkill, levelAt, plan, resolveLampSkill, restoreLampPreference, skills, xpAt } from "../../lib/osrs-plan.mjs";
@@ -208,15 +210,16 @@ export default function QuestPlanner() {
         <div><h3>Import completed quests</h3>
           <p>Hiscores only provide skills. From RuneLite’s <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/character-export">Character Export</a> plugin, choose both <code>quests.json</code> and <code>character.json</code> from the same character folder. The original <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/quest-state-exporter">Quest State Exporter</a> still works with its single JSON. Files stay in your browser.</p>
         </div>
-        <label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" multiple onChange={importQuests} disabled={lookup.pending||questPending}/></label>
+        <div><label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" multiple onChange={importQuests} disabled={lookup.pending||questPending}/></label><ExportPaths legacy /></div>
         <div aria-live="polite">
-          {activeQuestImport && <p><strong>{activeQuestImport.name}</strong> · {synced.size} {synced.size===1?"match":"matches"} in this planner · {activeQuestImport.reportedCount} completed in export{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""} <button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></p>}
+          {activeQuestImport && <div className="qp-import-success"><p><strong>Imported for {activeQuestImport.name}: {activeQuestImport.reportedCount} completed</strong>{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""}</p><p>{synced.size} marked complete in the planning catalog ({quests.length} supported). The quest journal below shows progress outside the catalog too.</p><button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></div>}
           {model.questImport&&!activeQuestImport && <p>Showing a different character. {model.questImport.name}’s imported completions are not applied.</p>}
           {questPending&&<p>Reading quest export…</p>}
           {questNotice&&<p className="qp-warning">{questNotice}</p>}
         </div>
       </div>
     </section>
+    {activeQuestImport&&<QuestJournal key={activeQuestImport.name+"-"+activeQuestImport.recorded+"-"+Boolean(activeQuestImport.rows)} snapshot={activeQuestImport} quests={quests} staged={queued} onPlan={id=>choose(id,"plan")} />}
     <nav className="qp-jump" aria-label="Planner sections"><a href="#qp-load"><b>01</b> Character</a><a href="#qp-quests"><b>02</b> Quest queue</a><a href="#qp-plan"><b>03</b> Training plan</a></nav>
     <div className="qp-bar">
       <p>{storageOk?"Your quest queue and last character stay in this browser. A skills lookup sends only your character name.":"Browser storage is unavailable. This plan will not be saved."}</p>
@@ -234,7 +237,7 @@ export default function QuestPlanner() {
       <section className="qp-panel" aria-labelledby="qp-quests">
         <p className="qp-kicker">02 / QUEST QUEUE</p><h2 id="qp-quests">Pick your quests</h2>
         <label className="qp-field">Find a quest<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="e.g. Tower of Life" /></label>
-        <div className="qp-queue-tools"><span>{completed.length} completed · {result.ordered.length} in plan</span><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
+        <div className="qp-queue-tools"><span>{completed.length} complete in catalog · {result.ordered.length} in plan</span><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
         <ul className="qp-list">
           {visibleQuests.map(q=><li key={q.id} data-status={completed.includes(q.id)?"done":queued.has(q.id)?"plan":"skip"}>
             <span>{q.source ? <a href={q.source}>{q.name}</a> : q.name}
