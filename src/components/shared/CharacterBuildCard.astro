@@ -2,6 +2,7 @@
 import AtlasHero from "./AtlasHero.astro";
 import DahliaDeck from "../chaoszero/DahliaDeck.astro";
 import DahliaEquipment from "../chaoszero/DahliaEquipment.astro";
+import NilCreatorComparison from "../epicseven/NilCreatorComparison.astro";
 import type { CharacterBuild } from "../../data/character-builds";
 interface Props { build: CharacterBuild; back: string; }
 const { build, back } = Astro.props;
@@ -30,6 +31,7 @@ const review=new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"
       </dl>
       <p class="build-note">{build.note}{build.reference&&<> <a href={build.reference.url}>{build.reference.label} ↗</a></>}</p>
       {build.slug==="dahlia"&&<DahliaEquipment />}
+      {build.slug==="nil"&&<NilCreatorComparison />}
       {build.uses&&<section class="build-uses" aria-labelledby="build-uses-title">
         <h2 id="build-uses-title">{build.slug==="dahlia"?"Team pairings":build.slug==="nil"?"Offense teams & other modes":"Where to use her"}</h2>
         <div class="use-grid">{build.uses.map((use,i)=><article class:list={["use-card",build.slug==="nil" && i<2 && "nil-war"]}>

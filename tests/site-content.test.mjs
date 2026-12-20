@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { epicBuilds, chaosBuilds } from "../src/data/character-builds.ts";
 import { curated, minutesLeft } from "../src/data/curated-watch.mjs";
 import { deadlines } from "../src/data/chaoszero/event-deadlines.ts";
+import { nilCreatorBuilds } from "../src/data/nil-creator-builds.ts";
 
 const words=(value)=>value.trim().split(/\s+/u).filter(token=>/[\p{L}\p{N}]/u.test(token)).length;
 const all=[...epicBuilds,...chaosBuilds];
@@ -94,6 +95,16 @@ test("Nil gives final skill levels, Mola cost, gear pieces and Guild War targets
   assert.ok(nil.uses.slice(0,2).every(use=>use.mode.startsWith("Guild War offense")));
   const hub=readFileSync(new URL("../src/pages/epicseven/index.astro",import.meta.url),"utf8");
   assert.doesNotMatch(hub,/Start with 3 Molagora/);
+});
+
+test("Nil compares exact creator screens without treating Arena offense as Guild War",()=>{
+  const [defense,arena]=nilCreatorBuilds;
+  assert.deepEqual([defense.mode,arena.mode],["Guild War defense","Arena offense"]);
+  assert.deepEqual(defense.stats,{atk:2177,def:1812,hp:12862,speed:126,eff:313,res:0,crit:15});
+  assert.deepEqual(arena.stats,{atk:1241,def:1847,hp:28314,speed:152,eff:0,res:82,crit:15});
+  assert.equal(arena.sets,"4 Counter pieces + 2 Immunity pieces");
+  assert.equal(arena.url,"https://www.youtube.com/watch?v=lAQas4fUiGg&t=695s");
+  assert.equal(defense.url,"https://www.youtube.com/watch?v=QtdZqGf_Igs&t=162s");
 });
 
 test("Nil mode notes stay compact and distinguish examples from farm advice",()=>{
