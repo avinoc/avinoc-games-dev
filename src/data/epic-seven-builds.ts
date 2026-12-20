@@ -50,6 +50,8 @@ export const recentEpicBuilds = [
     uses:[
       {mode:"Guild War offense · replayed",names:["Maid Cecilia + Lisette + Mafia Yufine"],reason:"Paladia won this round against Lone Wolf Peira / Kawerik / Rhianna and Luciella. Both Cecilia attacks shown use Lisette.",
        source:[{label:"White Heart, Blanc · lineup at 7:10",url:you("9zpWXDHMbis",430)}]},
+      {mode:"Guild War offense · without Lisette",names:["Maid Cecilia + Hecate + Desert Jewel Basar"],reason:"Won against Maid Cecilia / Lisette / Rhianna and Luciella. Cecilia used Final Feast early; Hecate helped finish Lisette.",
+       source:[{label:"Mythical Edits · round at 8:50",url:you("mgo2I-8hzS0",530)}]},
       {mode:"Guild War defense · tracked",names:["Maid Cecilia + Lisette + Midnight Gala Lilias"],reason:"A recorded high-Resistance trap matchup. This is a defense example, not the build above.",
        source:[{label:"E7GW · defense report and loadout",url:"https://e7gw.xyz/counters?d1=Bunny+Girl+Maid+Cecilia&d2=Lisette&d3=Midnight+Gala+Lilias"}]},
       {mode:"RTA · recorded pairing",names:["Maid Cecilia + School Nurse Yulha"],reason:"Grass Angel pairs them in RTA. This isn’t a Guild War trio.",
