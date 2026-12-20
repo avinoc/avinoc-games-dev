@@ -46,7 +46,7 @@ export const epicBuilds:CharacterBuild[] = [{
 export const chaosBuilds:CharacterBuild[] = [{
   slug:"dahlia",name:"Dahlia",tone:"chaos",gameName:"Chaos Zero Nightmare",
   archetype:"Justice Hunter",context:"Promise LUV · Main DPS",patch:"Season 5",
-  reviewed:"2026-12-20",confidence:"E0 starter",
+  reviewed:"2026-12-20",confidence:"Endgame target",
   note:"600 ATK unlocks a Potential bonus. You don’t need it to start.",
   portrait:{
     src:"assets/builds/dahlia.webp",alt:"Dahlia from Chaos Zero Nightmare",width:804,height:924,
@@ -56,8 +56,22 @@ export const chaosBuilds:CharacterBuild[] = [{
   },
   rows:[
     {label:"Fragments",value:"4 Veiled Radiance + 2 Executioner’s Tool",detail:"4: Crit · 5: Justice DMG or ATK% · 6: ATK%."},
-    {label:"Partner",value:"Edelyn / Carroty",detail:"Try Blazebell + Orlea alongside Dahlia."},
+    {label:"Partner",value:"Edelyn / Carroty"},
     {label:"Farm first",value:"Celestial Bulwark",detail:"Condensed Radiance, Crown of Corruption, Overloaded Power Engine."},
+  ],
+  uses:[
+    {mode:"Dahlia carry",names:["Dahlia + Blazebell + Orlea"],
+      reason:"Best fit for this preset: Blazebell supplies Bind, AP and draw; Orlea boosts the burst.",
+      source:[{label:"Recorded E0 run",url:"https://www.youtube.com/watch?v=sMK3eU7O80I"}]},
+    {mode:"Season 5 Justice trio",names:["Rossweisse + Blazebell + Dahlia"],
+      reason:"When Rossweisse carries, switch Dahlia to Full Bloom support instead of this LUV preset.",
+      source:[{label:"Recorded Justice trio",url:"https://www.youtube.com/watch?v=mhDVTtETxsU"},{label:"Support build notes",url:"https://www.prydwen.gg/chaos-zero-nightmare/characters/dahlia#decks"}]},
+    {mode:"Older-unit alternative",names:["Dahlia + Mika + Cassius"],
+      reason:"No Blazebell needed. Mika covers AP and healing; Cassius cycles cards.",
+      source:[{label:"Recorded budget run",url:"https://www.youtube.com/watch?v=1QCR_riaBig"}]},
+    {mode:"Upcoming · not tested",names:["Ethea · Dec 23"],
+      reason:"Void Status support. Not a confirmed upgrade for a Justice Bind team.",
+      source:[{label:"Official preview",url:"https://x.com/CZN_Official_EN/status/2133094783149355270"}]},
   ],
   sources:[
     {label:"Official kit",url:"https://page.onstove.com/chaoszeronightmare/en/view/14659038"},

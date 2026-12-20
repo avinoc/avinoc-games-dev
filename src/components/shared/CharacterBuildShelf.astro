@@ -11,7 +11,7 @@ const art=lead.tone==="epic"?"assets/home/epicseven-key-art.webp":"assets/chaosz
     {builds.map(build=><a class="content-card shelf-card" href={`${root}${build.slug}/`} aria-label={`View ${build.name} build`}>
       <span class="eyebrow">{build.archetype} · {build.patch}</span>
       <h2>{build.name} <span aria-hidden="true">→</span></h2>
-      <p>{build.context} · {build.slug==="dahlia"?"60-point preset":build.rows[0].value}</p>
+      <p>{build.context} · {build.slug==="dahlia"?"180-point preset":build.rows[0].value}</p>
     </a>)}
   </div>
   <a class="shelf-back" href={hub}>← {lead.gameName}</a>

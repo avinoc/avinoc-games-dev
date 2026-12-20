@@ -39,11 +39,15 @@ test("character cards use the site hero and panels with all build content visibl
 test("the Dahlia preset shows exact variants and copyable code without adding a text wall",async ()=>{
   const {dahliaPreset:deck}=await import("../src/data/dahlia-preset.ts");
   assert.match(deck.code,/^[\w-]{30,180}$/u);
-  assert.equal(deck.picks.reduce((n,pick)=>n+pick.qty,0),7);
-  assert.equal(deck.points,60);
+  assert.equal(deck.picks.reduce((n,pick)=>n+pick.qty,0),8);
+  assert.equal(deck.points,180);
   assert.equal(deck.picks.find(pick=>pick.name==="Promise VOW")?.qty,3);
-  assert.equal(deck.points,20*deck.removed.length);
-  for(const [name,variant] of [["Blooming Charge","Epiphany 3"],["Blast Bouquet","Epiphany 2"],["Bloom Booster","Epiphany 1"],["Wildflower","Epiphany 5"]]){
+  const divines=deck.picks.reduce((n,p)=>n+(p.divine?p.qty:0),0);
+  assert.equal(divines,4);
+  assert.equal(deck.picks.find(p=>p.name==="Blast Bouquet")?.qty,2);
+  assert.equal(deck.points,20*deck.removed.length+20*divines+deck.duplicateSurcharge);
+  assert.ok(deck.picks.filter(p=>p.divine).every(p=>p.ap===0));
+  for(const [name,variant] of [["Blooming Charge","Epiphany 3"],["Blast Bouquet","Epiphany 1"],["Bloom Booster","Epiphany 1"],["Wildflower","Epiphany 5"]]){
     assert.equal(deck.picks.find(pick=>pick.name===name)?.variant,variant);
   }
   assert.ok(words(deck.picks.map(p=>p.cue).join(" "))<=38);
@@ -65,4 +69,11 @@ test("Nil mode notes stay compact and distinguish examples from farm advice",()=
     assert.ok(words([use.mode,use.reason,...use.names].join(" "))<=32);
     assert.ok(use.source.length&&use.source.every(s=>s.url.startsWith("https://")));
   }
+});
+
+test("Dahlia separates this preset's carry team, Justice trio, older flex and upcoming units",()=>{
+  const dahlia=chaosBuilds.find(card=>card.slug==="dahlia");
+  assert.deepEqual(dahlia.uses.map(use=>use.mode),["Dahlia carry","Season 5 Justice trio","Older-unit alternative","Upcoming · not tested"]);
+  assert.match(dahlia.uses[1].reason,/instead of this LUV preset/);
+  assert.match(dahlia.uses[3].reason,/Not a confirmed upgrade/);
 });

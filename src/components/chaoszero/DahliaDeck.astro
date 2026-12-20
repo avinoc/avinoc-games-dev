@@ -1,10 +1,12 @@
 ---
 import { dahliaPreset as deck } from "../../data/dahlia-preset";
+const cards=deck.picks.reduce((count,pick)=>count+pick.qty,0);
+const divines=deck.picks.reduce((count,pick)=>count+(pick.divine?pick.qty:0),0);
 ---
 <section class="preset-board" aria-labelledby="dahlia-deck-title" data-deck-board>
   <header class="preset-head">
-    <div><p class="preset-kicker">E0 deck preset</p><h2 id="dahlia-deck-title">{deck.name}</h2></div>
-    <div class="preset-metrics"><span>7 cards</span><strong>{deck.points} / 180 PT</strong><span>No Divine rolls</span></div>
+    <div><p class="preset-kicker">Endgame deck preset</p><h2 id="dahlia-deck-title">{deck.name}</h2></div>
+    <div class="preset-metrics"><span>{cards} cards</span><strong>{deck.points} / 180 PT</strong><span>{divines} Divines</span></div>
   </header>
   <ul class="epiphany-grid" aria-label="Cards and Epiphanies">
     {deck.picks.map((pick)=><li class:list={["epiphany",pick.tone]}>
@@ -17,10 +19,12 @@ import { dahliaPreset as deck } from "../../data/dahlia-preset";
         {pick.tone==="wildflower"&&<><path d="M30 47V25m0 13c-12 0-16-6-17-12 8 0 14 4 17 12Zm0 5c12 0 16-6 17-12-8 0-14 4-17 12ZM30 12c7 5 7 10 0 14-7-4-7-9 0-14Z"/></>}
         {pick.tone==="vow"&&<><path d="m30 13 13 17-13 17-13-17zM15 30H8m44 0h-7"/><circle cx="30" cy="30" r="5"/></>}
       </svg>
-      <div><h3>{pick.name}</h3><p>{pick.cue}</p></div>
+      <div><h3>{pick.name}</h3><p>{pick.cue}</p>
+        <span class:list={["epiphany-ap",pick.divine&&"has-divine"]}>{pick.divine?`Divine −1 AP · ${pick.ap} AP`:`${pick.ap} AP`}</span>
+      </div>
     </li>)}
   </ul>
-  <p class="preset-cuts">Cut <strong>2 Blooming Shots</strong> and <strong>Petal Guard</strong>.</p>
+  <p class="preset-cuts">Roll <strong>Vytor −1 AP</strong> on Bouquet before copying it. Cut <strong>2 Blooming Shots</strong> and <strong>Petal Guard</strong>.</p>
   <div class="preset-copy">
     <label class="sr-only" for="dahlia-build-code">Dahlia deck code</label>
     <input id="dahlia-build-code" type="text" readonly value={deck.code} spellcheck="false" autocomplete="off" />
@@ -68,6 +72,8 @@ import { dahliaPreset as deck } from "../../data/dahlia-preset";
 .epiphany svg{display:block;margin:.12rem auto .04rem;color:var(--glint);filter:drop-shadow(0 0 10px color-mix(in srgb,var(--glint) 65%,transparent))}
 .epiphany h3{color:#faf2ff;font-size:.78rem;font-weight:750;line-height:1.15;margin:.13rem 0 .18rem}
 .epiphany p,.preset-board .preset-cuts,.preset-board .preset-help,.preset-board .preset-verification{color:#e3d3eb;margin:0;font-size:.7rem;line-height:1.33}
+ .epiphany-ap{color:#e6d7ec;font-size:.63rem;display:inline-block;margin-top:.24rem}
+.epiphany-ap.has-divine{color:var(--glint);font-weight:750}
 .preset-board .preset-cuts{margin:.42rem 0;color:#f6def4}
 .preset-copy{display:flex;gap:.34rem;align-items:center}
 .preset-copy input{width:100%;min-width:0;height:36px;background:#171523;color:#d9c4e1;font: .7rem ui-monospace,monospace;border:1px solid #8c6496;border-radius:.35rem;padding:.35rem .45rem}
