@@ -6,6 +6,7 @@ import ExportPaths from "./ExportPaths.jsx";
 import QuestJournal from "./QuestJournal.jsx";
 import FossilIslandPrep from "./FossilIslandPrep.jsx";
 import RouteTravel, { TravelSettings } from "./RouteTravel.jsx";
+import { retainTravelProfiles } from "../../lib/osrs-planner-storage.mjs";
 import { gauntletTravel, travelProfile } from "../../lib/osrs-route-travel.mjs";
 import { remainingQuestStops } from "../../lib/osrs-route-progress.mjs";
 import QuestSupplies from "./QuestSupplies.jsx";
@@ -50,6 +51,22 @@ export default function QuestPlanner() {
     if (!ready) return;
     try { localStorage.setItem(key, JSON.stringify(model)); } catch { setStorageOk(false); }
   }, [ready, model]);
+  useEffect(()=>{
+    function revealSection(){
+      const id=window.location.hash.slice(1);
+      if(!/^qp-[a-z-]+$/.test(id))return;
+      const target=document.getElementById(id);
+      if(!target)return;
+      let opened=false;
+      for(let node=target;node;node=node.parentElement){
+        if(node instanceof HTMLDetailsElement&&!node.open){node.open=true;opened=true;}
+      }
+      if(opened)target.scrollIntoView({block:"start"});
+    }
+    revealSection();
+    window.addEventListener("hashchange",revealSection);
+    return ()=>window.removeEventListener("hashchange",revealSection);
+  },[ready,model.account]);
   function applyImport(data, nameHint) {
     const knownName=data.imported.name==="Character" ? nameHint : data.imported.name;
     if (knownName) setCharacter(knownName);
@@ -203,62 +220,59 @@ export default function QuestPlanner() {
   }
   return <div className="qp">
     <section className="qp-import" aria-labelledby="qp-load">
-      <div className="qp-import-info">
-        <p className="qp-kicker">01 / CHARACTER SETUP</p><h2 id="qp-load">Start with your character</h2>
-        <p>Load XP by RuneScape name, or enter stats yourself. No game login required.</p>
+      <div className="qp-section-head qp-import-info"><h2 id="qp-load">Character</h2>
+        <span className="qp-muted">{storageOk?"Saved in this browser":"Browser storage unavailable"}</span>
       </div>
       <form onSubmit={importPlayer} className="qp-lookup">
         <label className="qp-field">RuneScape character name<input name="character" value={character} onChange={e=>setCharacter(e.target.value)} minLength={1} maxLength={12} autoComplete="off" placeholder="Enter character name" required /></label>
         <button className="qp-lookup-submit" type="submit" disabled={lookup.pending||questPending}>{lookup.pending?"Loading…":"Load skills →"}</button>
       </form>
       <div className="qp-import-meta">
-        <fieldset><legend>Account playstyle</legend>
+        <fieldset><legend className="sr-only">Account playstyle</legend>
           <label><input type="radio" name="account-mode" value="main" checked={model.account==="main"} onChange={switchAccount} /> Main</label>
           <label><input type="radio" name="account-mode" value="iron" checked={model.account==="iron"} onChange={switchAccount} /> Ironman</label>
         </fieldset>
-        <p>{model.accountOverride?"Manual mode selected.":"Lookup can select the mode for you."} {model.account==="iron"?"Supply routes won’t use the Grand Exchange.":"Supply routes can use the Grand Exchange."}</p>
+
       </div>
       <div className="qp-lookup-state" aria-live="polite">
         {model.imported && <p><strong>{model.imported.name}</strong> · {Object.keys(model.entries).length} skill entries · {model.imported.source}{dateText?" · "+dateText:""}{model.imported.edited?" · Manually edited":""}</p>}
         {lookup.message && <p className={lookup.error?"qp-warning":""}>{lookup.message}</p>}
       </div>
-      <details className="qp-official"><summary>Import directly from Jagex instead</summary>
-        <p>One-click lookup reads an existing <a href="https://docs.wiseoldman.net/api/players/player-endpoints">Wise Old Man snapshot</a>; it does not register or refresh characters. To use the latest data from the <a href="https://developer.runescape.com/platform/modules/hiscores/index-lite.html">official Hiscores</a>, open the JSON, copy it, then paste it below.</p>
+      {activeQuestImport && <p className="qp-import-line" aria-live="polite"><strong>Imported for {activeQuestImport.name}:</strong> {activeQuestImport.reportedCount} quests complete</p>}
+      {model.questImport&&!activeQuestImport && <p className="qp-muted" role="status">{model.questImport.name}’s quest import isn’t shown for this character.</p>}
+      <div className="qp-character-tools">
+      <details className="qp-secondary" id="qp-import-progress">
+        <summary>Import RuneLite progress</summary>
+        <div className="qp-quest-import">
+          <div><p>Select both <code>quests.json</code> and <code>character.json</code> from the same export folder. Files stay in this browser.</p></div>
+          <div><label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" multiple onChange={importQuests} disabled={lookup.pending||questPending}/></label><ExportPaths legacy /></div>
+          <div aria-live="polite">
+            {activeQuestImport && <button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button>}
+            {questPending&&<p>Reading quest export…</p>}
+            {questNotice&&<p className="qp-warning">{questNotice}</p>}
+          </div>
+        </div>
+      </details>
+      <details className="qp-official qp-secondary"><summary>Import Jagex XP</summary>
+        <p>Load skills uses a saved <a href="https://docs.wiseoldman.net/api/players/player-endpoints">Wise Old Man snapshot</a>. For the latest XP, copy and paste the Jagex JSON below.</p>
         {validName(cleaned)&&<p><a href={officialUrl(cleaned)} target="_blank" rel="noopener noreferrer">Open Jagex Hiscores JSON for {cleaned} ↗</a></p>}
         {!validName(cleaned)&&<p>Enter a valid character name above to show the official link.</p>}
         <label className="qp-field">Official Hiscores JSON<textarea value={officialText} onChange={e=>setOfficialText(e.target.value)} maxLength={500000} rows={3} /></label>
         <button type="button" onClick={pasteOfficial} disabled={lookup.pending||questPending||!officialText.trim()}>Import official XP</button>
       </details>
-      <div className="qp-quest-import" id="qp-import-progress">
-        <div><h3>Import completed quests</h3>
-          <p>Hiscores only provide skills. From RuneLite’s <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/character-export">Character Export</a> plugin, choose both <code>quests.json</code> and <code>character.json</code> from the same character folder. The original <a href="https://github.com/runelite/plugin-hub/blob/master/plugins/quest-state-exporter">Quest State Exporter</a> still works with its single JSON. Files stay in your browser.</p>
+      <details className="qp-secondary"><summary>Plan tools</summary>
+        <div className="qp-tool-actions">
+          <button type="button" onClick={()=>{set(m=>({...example,lastCharacter:m.lastCharacter,account:m.account,accountOverride:m.accountOverride,strategy:m.strategy,preferred:m.preferred,routeProfiles:m.routeProfiles}));setFilter("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}} disabled={lookup.pending||questPending}>Load example</button>
+          <button type="button" onClick={()=>{if(window.confirm("Clear the quest plan and import? Travel unlocks will stay saved.")) {set(m=>({...initial,routeProfiles:retainTravelProfiles(m.routeProfiles)}));setFilter("");setCharacter("");setOfficialText("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}}} disabled={lookup.pending||questPending}>Clear plan</button>
         </div>
-        <div><label className="qp-field">RuneLite quest export<input type="file" accept=".json,application/json" multiple onChange={importQuests} disabled={lookup.pending||questPending}/></label><ExportPaths legacy /></div>
-        <div aria-live="polite">
-          {activeQuestImport && <div className="qp-import-success"><p><strong>Imported for {activeQuestImport.name}: {activeQuestImport.reportedCount} completed</strong>{activeQuestImport.recorded ? " · "+activeQuestImport.recorded.slice(0,10) : ""}</p><p>{synced.size} marked complete in the planning catalog ({quests.length} supported). The quest queue shows all imported statuses, with planning available for the catalog quests.</p><button type="button" className="qp-unlink" onClick={()=>{change("questImport",null);setQuestNotice("");}}>Remove import</button></div>}
-          {model.questImport&&!activeQuestImport && <p>Showing a different character. {model.questImport.name}’s imported completions are not applied.</p>}
-          {questPending&&<p>Reading quest export…</p>}
-          {questNotice&&<p className="qp-warning">{questNotice}</p>}
-        </div>
+      </details>
       </div>
     </section>
-    <nav className="qp-jump" aria-label="Planner sections"><a href="#qp-load"><b>01</b> Character</a><a href="#qp-quests"><b>02</b> Quest queue</a><a href="#qp-plan"><b>03</b> Training plan</a></nav>
-    <div className="qp-bar">
-      <p>{storageOk?"Your quest queue and last character stay in this browser. A skills lookup sends only your character name.":"Browser storage is unavailable. This plan will not be saved."}</p>
-      <div><button type="button" onClick={()=>{set({...example, lastCharacter:model.lastCharacter, account:model.account, accountOverride:model.accountOverride,strategy:model.strategy,preferred:model.preferred});setFilter("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}} disabled={lookup.pending||questPending}>Load example</button>{" "}
-      <button type="button" onClick={()=>{if(window.confirm("Clear this browser’s quest plan, quest import, and remembered character?")) {set(initial);setFilter("");setCharacter("");setOfficialText("");setQuestNotice("");setHideDone(false);setLookup({pending:false,message:""});}}} disabled={lookup.pending||questPending}>Clear plan</button></div>
-    </div>
     {model.account==="iron"&&<section className="qp-routes" aria-label="Ironman route packs">
-      <div><p className="qp-kicker">IRONMAN ROUTE PACKS</p><h2>Prepare for the next stop</h2><p>These are quest-prep slices alongside the <a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius Ironman Guide</a>, not a copy of the full route.</p></div>
-      <div className="qp-route-actions">
-        {completed.includes("crest")?<p className="qp-muted">Family Crest is complete. Chaos gauntlets prep is skipped.</p>:
-          <a className="qp-route-link" href="#qp-gauntlet-travel" onClick={()=>{const route=document.getElementById("qp-gauntlet-travel");if(route instanceof HTMLDetailsElement) route.open=true;}}>Chaos gauntlets <small>{gauntlets.map(q=>q.name).join(" → ")}</small></a>}
-        {!completed.includes("bone")&&<a className="qp-route-link" href="#qp-fossil" onClick={()=>{const route=document.getElementById("qp-fossil");if(route instanceof HTMLDetailsElement) route.open=true;}}>Fossil Island <small>Pickup route, prerequisites &amp; kudos</small></a>}
-      </div>
+      <div className="qp-section-head"><h2>Ironman routes</h2><a href="https://oldschool.runescape.wiki/w/Guide:Mootrius_Ironman_Guide">Mootrius guide ↗</a></div>
       <TravelSettings profile={travel} settings={routeProfile.travel??{}} onUpdate={update=>updateRoute(p=>({...p,travel:update(p.travel??{})}))} />
-      {!completed.includes("crest")&&<details className="qp-fossil" id="qp-gauntlet-travel">
-        <summary>Chaos gauntlets: travel for remaining quests</summary>
-        <p className="qp-muted">These are landing spots and walking directions. Use Quest Helper for quest steps and combat.</p>
+      {completed.includes("crest")?<p className="qp-route-done">✓ Family Crest complete</p>:<details className="qp-fossil" id="qp-gauntlet-travel">
+        <summary>Chaos gauntlets <small>{gauntlets.length} quests left</small></summary>
         <div className="qp-fossil-band"><button type="button" onClick={()=>loadRoute(gauntlets.map(q=>q.id))}>Add unfinished quests to plan</button></div>
         <div className="qp-fossil-stops">{gauntlets.map(q=><article key={q.id}><h3>{q.name}</h3><RouteTravel stops={gauntletTravel[q.id]} profile={travel}/></article>)}</div>
       </details>}
@@ -269,14 +283,14 @@ export default function QuestPlanner() {
         onKudos={v=>{if(v===""||(/^\d{1,3}$/.test(v)))updateRoute(p=>({...p,kudos:v}));}}
         checks={routeProfile.checks} onCheck={id=>updateRoute(p=>({...p,checks:{...p.checks,[id]:!p.checks[id]}}))} />
     </section>}
-    <div className="qp-columns">
-      <section className="qp-panel" aria-labelledby="qp-quests">
-        <p className="qp-kicker">02 / QUEST QUEUE</p><h2 id="qp-quests">Pick your quests</h2>
+    <div className="qp-main">
+      <section className="qp-panel qp-quests-panel" aria-labelledby="qp-quests">
+        <div className="qp-section-head"><h2 id="qp-quests">Quests</h2><span className="qp-muted">{result.ordered.length} in plan</span></div>
         {activeQuestImport&&<QuestJournal key={activeQuestImport.name+"-"+activeQuestImport.recorded+"-"+Boolean(activeQuestImport.rows)} snapshot={activeQuestImport} quests={quests} staged={queued} onPlan={id=>choose(id,"plan")} />}
-        {activeQuestImport&&<h3 className="qp-catalog-heading">Planning catalog</h3>}
-        {model.account==="main"&&<p className="qp-muted">Use RuneLite Quest Helper for the walkthrough. Imported quests have a Wiki link for requirements and items.</p>}
+        {model.account==="main"&&<p className="qp-muted">Use RuneLite Quest Helper for the walkthrough.</p>}
+        <details className="qp-secondary" id="qp-catalog" open={!activeQuestImport}><summary>Planning catalog</summary>
         <label className="qp-field">Find a catalog quest<input type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="e.g. Tower of Life" /></label>
-        <div className="qp-queue-tools"><span>{completed.length} complete in catalog · {result.ordered.length} in plan</span><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
+        <div className="qp-queue-tools"><label><input type="checkbox" checked={hideDone} onChange={e=>setHideDone(e.target.checked)}/> Hide completed</label></div>
         <ul className="qp-list">
           {visibleQuests.map(q=><li key={q.id} data-status={completed.includes(q.id)?"done":queued.has(q.id)?"plan":"skip"}>
             <span>{q.source ? <a href={q.source}>{q.name}</a> : q.name}
@@ -289,7 +303,7 @@ export default function QuestPlanner() {
           </li>)}
           {visibleQuests.length===0&&<li>{hideDone&&!filter.trim()?"No unfinished quests in the planning catalog. Imported quests are listed above when available.":"No planning catalog quests match this search."}</li>}
         </ul>
-        <details className="qp-custom"><summary>Add a quest outside the starter catalog</summary>
+        <details className="qp-custom"><summary>Add a custom quest</summary>
           <form onSubmit={addCustom}>
             <label className="qp-field">Quest name<input name="name" maxLength={80} required /></label>
             <label className="qp-field">Required levels<input name="req" maxLength={400} placeholder="Agility 50, Crafting 40" /></label>
@@ -298,26 +312,22 @@ export default function QuestPlanner() {
             {customError&&<p role="alert">{customError}</p>}
           </form>
         </details>
+        </details>
       </section>
-      <section className="qp-panel" aria-labelledby="qp-skills">
-        <p className="qp-kicker">SKILL XP</p><h2 id="qp-skills">Enter your skills</h2>
+      <section className="qp-panel qp-result" aria-labelledby="qp-plan">
+        <div className="qp-section-head"><h2 id="qp-plan">Training plan</h2></div>
+        <details className="qp-secondary" id="qp-skills"><summary>Skills &amp; training settings</summary>
         <div className="qp-settings">
           <label className="qp-field">Enter as<select value={model.mode} onChange={e=>switchMode(e.target.value)}><option value="xp">Exact XP</option><option value="level">Base level</option></select></label>
           <label className="qp-field">Preferred lamp skill<select value={model.preferred} onChange={e=>change("preferred",e.target.value)}><option value="auto">Automatic · {defaultLampSkill(model.account)}</option>{skills.map(s=><option key={s}>{s}</option>)}</select></label>
         </div>
         <label className="qp-field">Training strategy<select value={model.strategy} onChange={e=>change("strategy",e.target.value)}><option value="first">Train before all quests</option><option value="as-needed">Train as each quest needs it</option></select></label>
-        <p className="qp-muted">{model.mode==="level"?"Level-only estimates use XP at the start of that level.":"Enter the XP shown in game for an exact training gap."} Blank skills use level 1 (Hitpoints 10).</p>
+        <p className="qp-muted">{model.mode==="level"?"Uses XP at the start of each level. ":""}Blank skills use level 1 (Hitpoints 10).</p>
         <div className="qp-inputs">{relevant.map(s=><label className="qp-field" key={s}>{s}<input aria-label={s+(model.mode==="xp"?" XP":" level")} type="number" inputMode="numeric" min={model.mode==="xp"?0:1} max={model.mode==="xp"?200000000:99} step="1" value={model.entries[s]??""} onChange={e=>editSkill(s,e.target.value)} placeholder={model.mode==="xp"?(s==="Hitpoints"?"1154":"0"):(s==="Hitpoints"?"10":"1")} /></label>)}</div>
         <label className="qp-field qp-cost">Optional: Construction cost in GP per XP<input type="number" inputMode="decimal" min="0" max="100000" step="any" placeholder="e.g. 5.5" value={model.rate} onChange={e=>change("rate",e.target.value)} /></label>
-        <small className="qp-muted">Uses your input, not a live market quote.</small>
-      </section>
-    </div>
-    <QuestSupplies ordered={result.ordered} mode={model.account} packed={routeProfile.packed} onPack={pack} />
-    <section className="qp-panel qp-result" aria-labelledby="qp-plan">
-      <p className="qp-kicker">03 / TRAINING PLAN</p><h2 id="qp-plan">{model.strategy==="first"?"Train first, quest second":"Quest-by-quest training route"}</h2>
-      <p className="qp-muted">Targets are base levels without boosts. {model.strategy==="first"?"Rewards never reduce the XP you need before the quest run.":"Earlier quest rewards count toward later level requirements."} Prerequisites in the catalog are added unless marked completed.</p>
-      {result.ordered.length===0 ? <p role="status">Select a quest to calculate your plan.</p> : <>
-        <div className="qp-summary" aria-live="polite"><strong>{result.ordered.length} planned quests</strong><span>{result.rows.filter(r=>r.train>0).length} skill targets need training</span><span>{comma(result.rows.reduce((a,r)=>a+r.lamp,0))} assigned lamp XP</span></div>
+        </details>
+      {result.ordered.length===0 ? <p className="qp-muted" role="status">Add a quest to see what to train.</p> : <>
+        <div className="qp-summary" aria-live="polite"><strong>{result.rows.filter(r=>r.train>0).length} skills to train</strong><span>{comma(result.rows.reduce((a,r)=>a+r.lamp,0))} lamp XP</span></div>
         {model.strategy==="first" && queued.has("druid") && result.rows.some(r=>r.skill==="Herblore" && r.train>0) && <p className="qp-warning">Complete Druidic Ritual before training Herblore in game. Mark it completed and refresh your Herblore XP here before using the remaining training target.</p>}
         {result.rows.length>0 && <div className="qp-table-wrap"><table><caption className="sr-only">Training gaps and projected quest rewards</caption>
           <thead><tr>{["Skill","Train to","Grind XP","Fixed XP","Lamp XP","Final level"].map(h=><th key={h} scope="col">{h}</th>)}</tr></thead>
@@ -325,12 +335,14 @@ export default function QuestPlanner() {
         </table></div>}
         {construction&&model.rate!==""&&Number(model.rate)>=0&&Number(model.rate)<=100000&&<p><strong>Construction training estimate:</strong> {comma(Math.round(construction.train*Number(model.rate)))} GP at your rate.</p>}
         {result.unassigned.length>0&&<p className="qp-warning">{comma(result.unassigned.reduce((sum,l)=>sum+l.xp,0))} lamp XP not assigned. {Array.from(new Set(result.unassigned.map(l=>l.name+" ("+(l.reason ?? "requires level "+l.min)+")"))).join(", ")}. Ineligible lamps aren’t counted in the projection.</p>}
-        <details open><summary>Quest order &amp; checks</summary>
+        <details className="qp-secondary"><summary>Quest order &amp; checks</summary>
+          <p className="qp-muted">Base levels, no boosts. {model.strategy==="first"?"Train before quest rewards.":"Earlier rewards count toward later requirements."} Check items and other requirements in Quest Helper.</p>
           <ol className="qp-order">{result.ordered.map(q=><li key={q.id}>{q.source?<a href={q.source}>{q.name}</a>:q.name}{result.before[q.id]?.map(t=><small key={t.skill}>Before this quest: train {t.skill} to {t.level} (+{comma(t.xp)} XP).</small>)}{q.notes.map(n=><small key={n}>{n}</small>)}</li>)}</ol>
         </details>
       </>}
-      <p className="qp-muted">XP projections assume the quests can be completed. Verify items, combat, quest points, and any requirements mentioned in the source guides.</p>
+      <QuestSupplies ordered={result.ordered} mode={model.account} packed={routeProfile.packed} onPack={pack} />
     </section>
+    </div>
   </div>;
 }
 

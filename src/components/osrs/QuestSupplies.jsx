@@ -5,11 +5,9 @@ export default function QuestSupplies({ordered,mode,packed,onPack}) {
   if (!ordered.length) return null;
   const iron=mode==="iron";
   const noList=ordered.filter(q=>!supplies[q.id]);
-  return <section className="qp-panel qp-supplies" aria-labelledby="qp-supplies">
-    <p className="qp-kicker">QUEST PREP / {iron?"IRONMAN":"MAIN"}</p>
-    <h2 id="qp-supplies">{iron?"Gather your quest supplies":"Pack or buy your quest supplies"}</h2>
-    <p className="qp-muted">{iron?"No Grand Exchange assumed. Shop, gather, or make the items below. Some routes have extra skill requirements.":"Use your bank first, then the Grand Exchange for tradeable items. Items obtained during a quest are listed separately."} These are starter checklists, not a full walkthrough.</p>
-    <div className="supply-groups">{covered.map(q=><details key={q.id} open>
+  return <details className="qp-secondary qp-supplies" id="qp-supplies">
+    <summary>Supply checklists <small>{covered.length} of {ordered.length} quests covered</small></summary>
+    <div className="supply-groups">{covered.map(q=><details key={q.id}>
       <summary>{q.name}</summary>
       <ul>{supplies[q.id].map(([item,qty,kind,route])=>{
         const id=q.id+":"+item;
@@ -18,6 +16,6 @@ export default function QuestSupplies({ordered,mode,packed,onPack}) {
       })}</ul>
       {q.source&&<a className="supply-source" href={q.source}>Check the quest guide ↗</a>}
     </details>)}</div>
-    {noList.length>0&&<p className="qp-muted">Item lists not yet included for {noList.map(q=>q.name).join(", ")}. Use their quest guides.</p>}
-  </section>;
+    {noList.length>0&&<p className="qp-muted">Use Quest Helper for quests without a checklist.</p>}
+  </details>;
 }
