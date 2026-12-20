@@ -199,3 +199,94 @@ html:is([data-game="epicseven"],[data-game="chaoszero"])[data-theme="light"] .su
 html:is([data-game="epicseven"],[data-game="chaoszero"])[data-theme="light"] .sub-nav-link {
   color:var(--ink);
 }
+
+/* Featured character art on the two full guides, not on unrelated pages. */
+html[data-game="epicseven"] main [data-build="nil"] {max-width:1080px;}
+html[data-game="epicseven"] main [data-build="nil"] .atlas-epic.atlas-with-portrait {
+  min-height:clamp(13.2rem,30vw,21rem);padding:clamp(1rem,5vw,3.15rem);
+}
+html[data-game="chaoszero"] main [data-build="dahlia"] .atlas-chaos.atlas-with-portrait {
+  min-height:clamp(11.25rem,24vw,16rem);padding:clamp(1rem,3.5vw,2.3rem);
+}
+html:is([data-game="epicseven"],[data-game="chaoszero"]) main [data-build] .atlas-with-portrait .atlas-portrait {
+  right:4%;top:-5%;height:164%;max-width:58%;object-position:right top;
+}
+html[data-game="epicseven"] main [data-build="nil"] .atlas-epic.atlas-hero.atlas-compact .atlas-copy h1 {
+  font-size:clamp(3.25rem,8.3vw,6.5rem);line-height:.84;
+}
+html[data-game="chaoszero"] main [data-build="dahlia"] .atlas-chaos.atlas-hero.atlas-compact .atlas-copy h1 {
+  font-size:clamp(2.35rem,6.6vw,4.8rem);line-height:.88;
+}
+html[data-game="epicseven"] main [data-build="nil"] .atlas-epic.atlas-with-portrait::before {
+  background:
+    linear-gradient(89deg,#29103be8,#321741ce 36%,#2b0f4652 61%,transparent 83%),
+    radial-gradient(circle at 74% 6%,#ffcae7,transparent 47%),
+    repeating-radial-gradient(ellipse at 80% 51%,transparent 0 44px,#fce0b58f 45px 46px,transparent 47px 63px),
+    linear-gradient(134deg,#351b4f 15%,#9b538e 62%,#8764c4 79%,#f7b6d5);
+}
+html[data-game="epicseven"] main [data-build="nil"] .atlas-epic .atlas-copy .atlas-desc {
+  font:700 clamp(.92rem,2.4vw,1.35rem)/1.25 Fraunces, Georgia, serif;
+  color:#fff4f9;margin-top:.7rem;
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-card {
+  border-color:var(--line);box-shadow:0 1.2rem 3.5rem var(--edition-shadow);
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-body {
+  padding:clamp(.85rem,2.6vw,1.6rem);
+  background:radial-gradient(ellipse at top right,var(--edition-flare),transparent 60%),var(--panel);
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-label strong,
+html[data-game="epicseven"] main [data-build="nil"] .build-uses h2 {
+  font:700 clamp(1.25rem,3vw,1.78rem)/1.1 Fraunces, Georgia, serif;
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-facts {
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:.7rem 0;
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-facts>div {
+  position:relative;border-radius:.65rem;padding:.58rem .7rem .75rem;
+  border-top:3px solid var(--fact-accent,var(--accent));
+  background:linear-gradient(150deg,var(--edition-sheen),transparent 81%),var(--surface-1);
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-facts>div:nth-child(2n) {
+  --fact-accent:var(--accent-ice);
+  background:linear-gradient(150deg,var(--edition-flare),transparent 81%),var(--surface-1);
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-facts dt {
+  display:flex;gap:.42rem;align-items:center;font-weight:700;font-size:.73rem;letter-spacing:.075em;text-transform:uppercase;
+}
+html[data-game="epicseven"] main [data-build="nil"] .nil-stat-icon {color:var(--accent-strong);flex:none;}
+html[data-game="epicseven"] main [data-build="nil"] .build-facts dd {font-size:1rem;margin:.35rem 0 0;}
+html[data-game="epicseven"] main [data-build="nil"] .build-note {
+  border-left:3px solid var(--accent-ice);padding:.34rem .6rem;margin:.6rem 0 .9rem;color:var(--ink);
+}
+html[data-game="epicseven"] main [data-build="nil"] .build-uses {margin:.8rem 0;border:0;padding:0;}
+html[data-game="epicseven"] main [data-build="nil"] .build-uses h2 {margin:0 0 .7rem;}
+html[data-game="epicseven"] main [data-build="nil"] .use-grid {gap:.55rem;}
+html[data-game="epicseven"] main [data-build="nil"] .use-card {padding:.6rem .75rem;}
+html[data-game="epicseven"] main [data-build="nil"] .use-card.nil-war {
+  border-left:3px solid var(--accent-ice);background:linear-gradient(120deg,var(--edition-flare),var(--edition-sheen)),var(--surface-1);
+}
+html[data-game="epicseven"] main [data-build="nil"] .nil-war h3 {
+  width:fit-content;border:1px solid var(--line);border-radius:2rem;
+  padding:.2rem .5rem;background:var(--surface-1);margin:0 0 .4rem;
+}
+html[data-game="epicseven"] main [data-build="nil"] .nil-war li {font-size:clamp(.85rem,1.8vw,1.04rem);line-height:1.2;}
+html[data-game="epicseven"] main [data-build="nil"] .use-card p {margin:.22rem 0 .28rem;font-size:.81rem;}
+
+@media(max-width:760px){
+  html[data-game="epicseven"] main [data-build="nil"] .build-facts {grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;}
+}
+@media(max-width:620px){
+  html:is([data-game="epicseven"],[data-game="chaoszero"]) main [data-build] .atlas-with-portrait .atlas-portrait {
+    right:0;top:-2%;height:135%;max-width:60%;
+  }
+  html[data-game="epicseven"] main [data-build="nil"] .atlas-epic.atlas-with-portrait {min-height:13rem;}
+  html[data-game="chaoszero"] main [data-build="dahlia"] .atlas-chaos.atlas-with-portrait {min-height:10.4rem;}
+  html:is([data-game="epicseven"],[data-game="chaoszero"]) main [data-build] .atlas-with-portrait .atlas-copy {max-width:56%;}
+}
+/* Dahlia's genuine cutout contains more transparent headroom than Nil's. */
+@media(min-width:621px) {
+  html[data-game="chaoszero"] main [data-build="dahlia"] .atlas-with-portrait .atlas-portrait {
+    top:-15%;right:6%;height:191%;
+  }
+}
