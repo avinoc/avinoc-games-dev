@@ -23,12 +23,12 @@ export const recentEpicBuilds = [
     ],
     playTips:["Don’t rely on allied turn-meter pushes before she transforms; her passive suppresses them.",
       "Try the Resist pair or an ER ring if HP and DEF hold. S3 ignores ER; Transcendent maxes Crit."],
-    notice:{label:"Psyche’s Revelation",detail:"Six-star awakening rewards 35 MolaGora. Ends Jan 7, 02:59 UTC.",url:"https://page.onstove.com/epicseven/global/view/14670033",end:"2027-01-07T02:59:00Z"},
+    notice:{label:"Psyche’s Revelation",detail:"Six-star awakening: 35 MolaGora. Reach 2,100 DEF: 10 Tribute of Genesis. Ends Jan 7, 02:59 UTC.",url:"https://page.onstove.com/epicseven/global/view/14670033",end:"2027-01-07T02:59:00Z"},
     uses:[
       {mode:"Guild War defense · recorded",names:["Aube + Frieren + Psyche"],reason:"Vikchun’s opposing defense. Nil / Lisette / Estelle beat it in this round.",
        source:[{label:"Vikchun · matchup at 1:30",url:you("O5ImPGTBvBQ",90)}]},
-      {mode:"Guild War offense · experiment",names:[],reason:"Grass Angel tests Lifesteal; it’s an alternate approach, not the default.",
-       source:[{label:"Grass Angel · GW replay",url:you("RCpFoZHpViA")}]},
+      {mode:"Guild War offense · community data",names:["Notos + Psyche + Wretched Rose"],reason:"307–5 vs Aubade Ludwig / Lisette / Midnight Gala Lilias in E7GW’s Dec. 18 report. Gear and guild rank aren’t documented.",
+       source:[{label:"E7GW · exact matchup",url:"https://e7gw.xyz/counters?d1=Aubade+Ludwig&d2=Lisette&d3=Midnight+Gala+Lilias"}]},
     ],
     samples:[
       {name:"azallea",mode:"RTA",detail:"2 Defense / 2 Health / 2 Immunity. 31,100 HP · 2,428 DEF · 107 Speed · 172% ER (SSS imprint). Noble Oath +30.",label:"Build at 1:26",url:you("AJlG-hnkRXU",86)},
