@@ -28,6 +28,7 @@ export const recentEpicBuilds = [
       {mode:"Guild War defense · recorded",names:["Aube + Frieren + Psyche"],reason:"Vikchun’s opposing defense. Nil / Lisette / Estelle beat it in this round.",
        source:[{label:"Vikchun · matchup at 1:30",url:you("O5ImPGTBvBQ",90)}]},
       {mode:"Guild War offense · community data",names:["Notos + Psyche + Wretched Rose"],reason:"307–5 vs Aubade Ludwig / Lisette / Midnight Gala Lilias in E7GW’s Dec. 18 report. Gear and guild rank aren’t documented.",
+       guildWar:{id:"notos-psyche-wretched-rose-vs-ludwig-lisette-lilias",attack:["Notos","Psyche","Wretched Rose"],knownDefense:["Aubade Ludwig","Lisette","Midnight Gala Lilias"],evidence:{kind:"tracked_matchup",reportDate:"2026-12-18",wins:307,losses:5}},
        source:[{label:"E7GW · exact matchup",url:"https://e7gw.xyz/counters?d1=Aubade+Ludwig&d2=Lisette&d3=Midnight+Gala+Lilias"}]},
     ],
     samples:[
@@ -48,9 +49,11 @@ export const recentEpicBuilds = [
     playTips:["At 50 Fighting Spirit, Soulburn S1 for a free team heal and cleanse; it also triggers Covert Service.",
       "If you don’t need the cleanse, bank Fighting Spirit for S3’s extra damage and two-buff strip."],
     uses:[
-      {mode:"Guild War offense · replayed",names:["Maid Cecilia + Lisette + Mafia Yufine"],reason:"Paladia won this round against Lone Wolf Peira / Kawerik / Rhianna and Luciella. Both Cecilia attacks shown use Lisette.",
+      {mode:"Guild War offense · replayed",names:["Maid Cecilia + Lisette + Mafia Yufine"],reason:"Paladia won this round against Lone Wolf Peira / Kawerik / Rhianna and Luciella.",
+       guildWar:{id:"cecilia-lisette-yufine-vs-peira-kawerik-rhianna",attack:["Bunny Girl Maid Cecilia","Lisette","Bunny Girl Mafia Yufine"],knownDefense:["Lone Wolf Peira","Kawerik","Rhianna and Luciella"],evidence:{kind:"recorded_win"}},
        source:[{label:"White Heart, Blanc · lineup at 7:10",url:you("9zpWXDHMbis",430)}]},
       {mode:"Guild War offense · without Lisette",names:["Maid Cecilia + Hecate + Desert Jewel Basar"],reason:"Won against Maid Cecilia / Lisette / Rhianna and Luciella. Cecilia used Final Feast early; Hecate helped finish Lisette.",
+       guildWar:{id:"cecilia-hecate-basar-vs-cecilia-lisette-rhianna",attack:["Bunny Girl Maid Cecilia","Hecate","Desert Jewel Basar"],knownDefense:["Bunny Girl Maid Cecilia","Lisette","Rhianna and Luciella"],evidence:{kind:"recorded_win"}},
        source:[{label:"Mythical Edits · round at 8:50",url:you("mgo2I-8hzS0",530)}]},
       {mode:"Guild War defense · tracked",names:["Maid Cecilia + Lisette + Midnight Gala Lilias"],reason:"A recorded high-Resistance trap matchup. This is a defense example, not the build above.",
        source:[{label:"E7GW · defense report and loadout",url:"https://e7gw.xyz/counters?d1=Bunny+Girl+Maid+Cecilia&d2=Lisette&d3=Midnight+Gala+Lilias"}]},
@@ -78,8 +81,9 @@ export const recentEpicBuilds = [
     playTips:["Hold S3 if your carry is about to need the cleanse; use it to remove two debuffs from both and push the carry.",
       "Counterattacks don’t trigger Settlement. Use S1 on her own turn while she has Determination."],
     uses:[
-      {mode:"Guild War offense · tracked",names:["Mafia Yufine + Dark Corvus + Lisette"],reason:"Reported against Genesis Ras / Rhianna and Luciella / School Nurse Yulha.",
-       source:[{label:"E7GW · tracked teams",url:"https://e7gw.xyz/hero/bunny-girl-mafia-yufine"}]},
+      {mode:"Guild War offense · tracked",names:["Mafia Yufine + Dark Corvus + Lisette"],reason:"72–0 against Genesis Ras / Rhianna and Luciella / School Nurse Yulha in E7GW’s Dec. 16 report.",
+       guildWar:{id:"yufine-dark-corvus-lisette-vs-ras-rhianna-yulha",attack:["Bunny Girl Mafia Yufine","Dark Corvus","Lisette"],knownDefense:["Genesis Ras","Rhianna and Luciella","School Nurse Yulha"],evidence:{kind:"tracked_matchup",reportDate:"2026-12-16",wins:72,losses:0}},
+       source:[{label:"E7GW · exact matchup",url:"https://e7gw.xyz/counters?d1=Genesis+Ras&d2=School+Nurse+Yulha&d3=Rhianna+and+Luciella"}]},
       {mode:"Guild War offense · without Lisette",names:["Mafia Yufine + Ruele of Light + Chaos Sect Axe"],reason:"Reported against Mafia Yufine / Notos / Rinak. Check the matchup before swapping in this trio.",
        source:[{label:"E7GW · tracked teams",url:"https://e7gw.xyz/hero/bunny-girl-mafia-yufine"}]},
       {mode:"RTA · recorded showcase",names:[],reason:"See azallea’s turn-two matches, then compare the equipped build.",

@@ -1,8 +1,8 @@
 ---
 import AtlasHero from "./AtlasHero.astro";
 import type { CharacterBuild } from "../../data/character-builds";
-interface Props { builds: CharacterBuild[]; root: string; hub: string; }
-const { builds, root, hub } = Astro.props;
+interface Props { builds: CharacterBuild[]; root: string; hub: string; dataHref?: string; }
+const { builds, root, hub, dataHref } = Astro.props;
 const lead=builds[0];
 const epic=lead.tone==="epic";
 const art=epic?"assets/home/epicseven-key-art.webp":undefined;
@@ -21,7 +21,10 @@ const base=import.meta.env.BASE_URL;
       </div>
     </a>)}
   </div>
-  <a class="shelf-back" href={hub}>← {lead.gameName}</a>
+  <div class="shelf-links">
+    <a class="shelf-back" href={hub}>← {lead.gameName}</a>
+    {dataHref && <a class="shelf-back" href={dataHref} type="application/json">Guild War matchup data (JSON)</a>}
+  </div>
 </div>
 <style>
   .build-shelf{max-width:1190px;padding-bottom:2.5rem}
@@ -34,5 +37,6 @@ const base=import.meta.env.BASE_URL;
   .shelf-card strong{display:block;margin-top:.65rem;color:var(--accent-strong);font-size:.85rem}
   .shelf-card:hover strong{text-decoration:underline}
   .shelf-art{position:absolute;z-index:-1;top:0;right:3%;height:133%;width:44%;object-fit:contain;object-position:right top;pointer-events:none;filter:drop-shadow(0 6px 10px var(--edition-shadow))}
+  .shelf-links{display:flex;flex-wrap:wrap;gap:0 1rem}
   .shelf-back{display:inline-block;margin-top:.85rem;font-size:.83rem;text-decoration:underline;text-underline-offset:.18em}
 </style>

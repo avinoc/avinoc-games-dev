@@ -1,5 +1,14 @@
 import { recentEpicBuilds } from "./epic-seven-builds.ts";
 
+export type GuildWarAttackEvidence = {
+  id: string;
+  attack: [string, string, string];
+  knownDefense: [string, string] | [string, string, string];
+  evidence: { kind: "recorded_win" } | {
+    kind: "tracked_matchup"; reportDate: string; wins: number; losses: number;
+  };
+};
+
 export type CharacterBuild = {
   slug:string; name:string; tone:"epic"|"chaos"; gameName:string; archetype:string; context:string; patch:string;
   reviewed:string; confidence:string; note:string; cardLabel?:string;
@@ -8,7 +17,7 @@ export type CharacterBuild = {
   samples?:{name:string;mode:string;detail:string;label:string;url:string}[];
   portrait:{src:string;alt:string;width:number;height:number;credit:string;source:string;officialReference:string};
   rows:{label:string;value:string;detail?:string}[];
-  uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]}[];
+  uses?:{mode:string;names:string[];reason:string;source:{label:string;url:string}[]; guildWar?:GuildWarAttackEvidence}[];
   sources:{label:string;url:string}[];
 };
 
@@ -36,9 +45,11 @@ export const epicBuilds:CharacterBuild[] = [{
   uses:[
     {mode:"Guild War offense · with Lisette",names:["Nil + Lisette + Estelle"],
       reason:"Round 1 win vs Aube / Frieren / Psyche. Lisette heals; Estelle shares damage.",
+      guildWar:{id:"nil-lisette-estelle-vs-aube-frieren-psyche",attack:["Nil","Lisette","Estelle"],knownDefense:["Aube","Frieren","Psyche"],evidence:{kind:"recorded_win"}},
       source:[{label:"1:30 replay",url:"https://www.youtube.com/watch?v=O5ImPGTBvBQ&t=90s"}]},
     {mode:"Guild War offense · no Lisette",names:["Nil + Mort + Perfumer Byblis"],
       reason:"Round 1 win into Psyche and Frieren. Matchup example, not win-rate data.",
+      guildWar:{id:"nil-mort-perfumer-byblis-vs-psyche-frieren",attack:["Nil","Mort","Perfumer Byblis"],knownDefense:["Psyche","Frieren"],evidence:{kind:"recorded_win"}},
       source:[{label:"11:20 replay",url:"https://www.youtube.com/watch?v=O5ImPGTBvBQ&t=680s"},{label:"Nil’s GW data",url:"https://e7gw.xyz/hero/nil#guild-war"}]},
     {mode:"RTA · situational late pick",names:["Nil + Shepherd of the Dark Diene + Bunny Girl Mafia Yufine"],
       reason:"Core from a recorded win. Flex to the matchup; don’t blind pick Nil.",

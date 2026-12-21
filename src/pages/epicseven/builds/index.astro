@@ -2,8 +2,9 @@
 import GameLayout from "../../../layouts/GameLayout.astro";
 import CharacterBuildShelf from "../../../components/shared/CharacterBuildShelf.astro";
 import {epicBuilds} from "../../../data/character-builds";
+import {guildWarFeedPath} from "../../../data/epic-seven-guild-war";
 const base=import.meta.env.BASE_URL;
 ---
 <GameLayout title="Epic Seven Character Builds" description="Molagora, gear, stat priorities, and artifacts for new Epic Seven heroes." game="epicseven" hideSubnav>
-  <CharacterBuildShelf builds={epicBuilds} root={`${base}epicseven/builds/`} hub={`${base}epicseven/`}/>
+  <CharacterBuildShelf builds={epicBuilds} root={`${base}epicseven/builds/`} hub={`${base}epicseven/`} dataHref={`${base}${guildWarFeedPath.slice(1)}`}/>
 </GameLayout>
