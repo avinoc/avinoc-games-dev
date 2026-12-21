@@ -10,7 +10,7 @@
 - **Path of Exile 2:** Added a League Build Board with one melee, ranged, magic, and summoning pick for each stage: fresh start, budget reroll, and endgame. Endgame cards separate pinnacle and high-difficulty gameplay footage, and link to the relevant footage. Added Explosive Concoction Pathfinder and Vaal Guard / Wasp Infernalist to the endgame lineup. Dated item estimates appear beside the items they refer to.
 - **Path of Exile 2:** The standalone Plant Oracle guide and tracker were removed. The League Build Board and crafting reference remain.
 - **CZN and PoE 2:** Added creator picks and official updates to both game hubs. Added the CZN Roadmap coupon deadline and PoE 2 Twitch Drop countdown.
-- **Site:** Added a sitemap and crawler settings.
+- **Site:** Added a sitemap and crawler settings. Added privacy checks that block site deployment when source or built pages contain likely secrets or private data.
 
 ## Production · 2026-12-20
 

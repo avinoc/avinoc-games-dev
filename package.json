@@ -12,8 +12,10 @@
     "new-game": "node ./scripts/new-game.mjs",
     "postbuild": "pagefind --site dist && node scripts/build-discovery.mjs",
     "test:osrs": "node --test tests/osrs-*.test.mjs",
-    "test:content": "node --test tests/site-content.test.mjs tests/craft-or-buy.test.mjs tests/poe2-next-item.test.mjs tests/poe2-league-board.test.mjs tests/epic-seven-guild-war.test.mjs",
-    "prebuild": "npm run test:osrs && npm run test:content"
+    "test:content": "node --test tests/site-content.test.mjs tests/craft-or-buy.test.mjs tests/poe2-next-item.test.mjs tests/poe2-league-board.test.mjs tests/epic-seven-guild-war.test.mjs tests/public-privacy.test.mjs",
+    "check:privacy": "node scripts/check-public-privacy.mjs --source .",
+    "check:privacy:output": "node scripts/check-public-privacy.mjs --output dist",
+    "prebuild": "npm run check:privacy && npm run test:osrs && npm run test:content"
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.3",
